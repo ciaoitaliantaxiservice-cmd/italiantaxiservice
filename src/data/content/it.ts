@@ -365,7 +365,7 @@ export const it = {
       phone: 'Inserite un numero di telefono al quale possiamo raggiungervi.',
       pickup: 'Indicate da dove parte il viaggio.',
       dropoff: 'Indicate dove termina il viaggio.',
-      date: 'Scegliete la data del viaggio.',
+      date: 'Scegliete la data del viaggio (da oggi in poi).',
       consent: 'Senza il vostro consenso non possiamo usare questi dati.',
       summary: 'Correggete questi punti prima di inviare:',
     },

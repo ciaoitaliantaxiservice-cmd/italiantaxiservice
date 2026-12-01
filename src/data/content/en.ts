@@ -361,7 +361,7 @@ export const en = {
       phone: 'Please enter a phone number we can reach you on.',
       pickup: 'Please tell us where the journey starts.',
       dropoff: 'Please tell us where the journey ends.',
-      date: 'Please choose the date you are travelling.',
+      date: 'Please choose the date you are travelling (today or later).',
       consent: 'We need your agreement before we can use these details.',
       summary: 'Please fix the following before sending:',
     },

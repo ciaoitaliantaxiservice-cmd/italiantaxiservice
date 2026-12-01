@@ -27,6 +27,29 @@ export default function QuoteFormScript() {
     const key = form.dataset.key || '';
     let sending = false;
 
+    // Travel date range, set from today's date in Italy when the page runs.
+    // The min="" in the HTML is only the build day, so on its own it lets
+    // visitors pick days that have already passed. The upper limit matches
+    // the database check (two years ahead). Set again on every submit, in
+    // case the page stays open past midnight.
+    const dateInput = form.querySelector<HTMLInputElement>('input[name="date"]');
+    const isoDay = (d: Date) => {
+      try {
+        // en-CA formats as YYYY-MM-DD.
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(d);
+      } catch {
+        const local = new Date(d.getTime() - d.getTimezoneOffset() * 60_000);
+        return local.toISOString().slice(0, 10);
+      }
+    };
+    const setDateRange = () => {
+      if (!dateInput) return;
+      const now = new Date();
+      dateInput.min = isoDay(now);
+      dateInput.max = isoDay(new Date(now.getTime() + 730 * 86_400_000));
+    };
+    setDateRange();
+
     const controls = Array.from(
       form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
         'input[required], select[required], textarea[required]'
@@ -157,6 +180,7 @@ export default function QuoteFormScript() {
       event.preventDefault();
       if (sending) return;
 
+      setDateRange();
       const invalid = controls.filter((el) => !el.checkValidity());
 
       controls.forEach((el) => showFieldError(el, invalid.includes(el)));
