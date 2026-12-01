@@ -34,7 +34,7 @@ export default function BlogHubBody({ lang }: { lang: Lang }) {
           </div>
 
           {cities.map((city) => (
-            <div className="blog-group" key={city}>
+            <div className="blog-group" id={`guides-${city}`} key={city}>
               <h2 className="title-sm blog-list__heading">{blogCityCopy[city][lang].listHeading}</h2>
               <ul className="rgrid rgrid--3">
                 {latestPosts(undefined, city).map((post) => (

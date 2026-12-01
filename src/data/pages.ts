@@ -12,12 +12,14 @@ import {
   contactPageSchema,
   romeServiceSchema,
   milanServiceSchema,
+  florenceServiceSchema,
   blogPostingSchema,
   type Crumb,
 } from './schema';
 import { t } from './content';
 import { romeCopy, withoutMarkers } from './rome';
 import { milanCopy } from './milan';
+import { florenceCopy } from './florence';
 import { posts, postPath, type BlogPost } from './blog';
 
 export type PageKind =
@@ -31,6 +33,7 @@ export type PageKind =
   | 'city'
   | 'rome'
   | 'milan'
+  | 'florence'
   | 'post';
 
 export interface PageDef {
@@ -57,11 +60,13 @@ export interface PageDef {
    * page has its own booking form (default: the Get a quote page's form).
    */
   book?: { href: string; label: string };
-  /** The page draws the breadcrumbs inside its own hero (the contact page). */
+  /** The page draws the breadcrumbs inside its own hero (contact, Florence). */
   crumbsInHero?: boolean;
+  /** Open Graph / Twitter title and description, when they differ from the meta ones. */
+  og?: { title: string; description: string };
 }
 
-function routePage(kind: Exclude<PageKind, 'city' | 'rome' | 'milan' | 'post'>, lang: Lang): PageDef {
+function routePage(kind: Exclude<PageKind, 'city' | 'rome' | 'milan' | 'florence' | 'post'>, lang: Lang): PageDef {
   const m = meta[kind][lang];
   const l = ui[lang];
   const crumbs =
@@ -156,6 +161,38 @@ function milanPage(city: City, lang: Lang): PageDef {
   };
 }
 
+/** The full Florence location page (src/data/florence.ts). Indexable. */
+function florencePage(city: City, lang: Lang): PageDef {
+  const path = cityPath(city, lang);
+  const paths = { en: cityPath(city, 'en'), it: cityPath(city, 'it') };
+  const c = florenceCopy[lang];
+  return {
+    kind: 'florence',
+    lang,
+    title: c.meta.title,
+    description: c.meta.description,
+    og: { title: c.meta.ogTitle, description: c.meta.ogDescription },
+    path,
+    alternates: alternatesFor(paths),
+    altPaths: paths,
+    current: 'locations',
+    noindex: false,
+    crumbs: [
+      { name: ui[lang].home, path: routes.home[lang] },
+      { name: ui[lang].locations, path: routes.locations[lang] },
+      { name: city.name[lang], path },
+    ],
+    extraSchema: [
+      florenceServiceSchema(lang, path),
+      // Exactly the visible questions and answers, minus markers and link syntax.
+      faqSchema(c.faq.items.map((f) => ({ q: f.q, a: withoutMarkers(f.a) }))),
+    ],
+    city,
+    book: { href: '#quote-form', label: c.bookNow },
+    crumbsInHero: true,
+  };
+}
+
 function postPage(post: BlogPost, lang: Lang): PageDef {
   const path = postPath(post, lang);
   const paths = { en: postPath(post, 'en'), it: postPath(post, 'it') };
@@ -182,6 +219,8 @@ function postPage(post: BlogPost, lang: Lang): PageDef {
         description: post.description[lang],
         date: post.date,
       }),
+      // Posts with a FAQ block: exactly the visible questions and answers.
+      ...(post.faq ? [faqSchema(post.faq[lang].map((f) => ({ q: f.q, a: withoutMarkers(f.a) })))] : []),
     ],
     post,
   };
@@ -190,6 +229,7 @@ function postPage(post: BlogPost, lang: Lang): PageDef {
 function cityPage(city: City, lang: Lang): PageDef {
   if (city.id === 'rome') return romePage(city, lang);
   if (city.id === 'milan') return milanPage(city, lang);
+  if (city.id === 'florence') return florencePage(city, lang);
   const path = cityPath(city, lang);
   const name = city.name[lang];
   const paths = { en: cityPath(city, 'en'), it: cityPath(city, 'it') };

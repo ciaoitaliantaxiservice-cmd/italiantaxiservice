@@ -18,6 +18,25 @@
       "1672": "/images/photos/amalfi-coast-private-transfer-positano.44d0c85f-1672.webp"
     }
   },
+  "florence-private-driver-duomo": {
+    "width": 1672,
+    "height": 941,
+    "srcset": [
+      360,
+      480,
+      720,
+      960,
+      1280
+    ],
+    "files": {
+      "360": "/images/photos/florence-private-driver-duomo.6a6353c8-360.webp",
+      "480": "/images/photos/florence-private-driver-duomo.6a6353c8-480.webp",
+      "720": "/images/photos/florence-private-driver-duomo.6a6353c8-720.webp",
+      "960": "/images/photos/florence-private-driver-duomo.6a6353c8-960.webp",
+      "1280": "/images/photos/florence-private-driver-duomo.6a6353c8-1280.webp",
+      "1672": "/images/photos/florence-private-driver-duomo.6a6353c8-1672.webp"
+    }
+  },
   "florence-private-transfer-duomo": {
     "width": 1672,
     "height": 941,

@@ -3,8 +3,9 @@
  * injected; the text stays escaped):
  *
  *   [anchor](target)  an internal link in the page's own language. Targets:
- *                     `rome`, `milan` (each optionally #<id>), `contact`,
- *                     `blog`, `post:<id>`.
+ *                     `rome`, `milan`, `florence` (each optionally #<id>),
+ *                     `contact`, `blog`, `post:<id>`, and `todo:<note>` for a
+ *                     page not built yet (href="#", listed in TODO-LINKS.md).
  *                     An unknown target fails the build.
  *   [[TYPE:ID]]       a typed placeholder (playbook §7), drawn as a Marker
  *                     with data-placeholder="TYPE:ID".
@@ -18,7 +19,8 @@ import { postById, postPath } from '../data/blog';
 function resolve(target: string, lang: Lang): string {
   const [base, hash] = target.split('#');
   let path: string;
-  if (base === 'rome' || base === 'milan') path = cityPath(cityById(base), lang);
+  if (base.startsWith('todo:')) return '#'; // TODO: page not built yet, see TODO-LINKS.md
+  if (base === 'rome' || base === 'milan' || base === 'florence') path = cityPath(cityById(base), lang);
   else if (base === 'contact') path = routes.contact[lang];
   else if (base === 'blog') path = routes.blog[lang];
   else if (base.startsWith('post:')) path = postPath(postById(base.slice(5)), lang);

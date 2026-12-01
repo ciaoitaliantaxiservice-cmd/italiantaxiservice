@@ -17,6 +17,11 @@ import {
 } from '../../data/blog';
 import { romeCopy } from '../../data/rome';
 import { milanCopy } from '../../data/milan';
+import { florenceCopy } from '../../data/florence';
+import { florenceRouteMap } from '../../data/route-maps';
+import { RouteMapFigure } from './RouteMap';
+
+const CITY_CTA = { rome: romeCopy, milan: milanCopy, florence: florenceCopy } as const;
 
 /**
  * One blog post: H1, date, lead image, the body (with in-text links to its
@@ -27,7 +32,8 @@ export default function BlogPostBody({ lang, post }: { lang: Lang; post: BlogPos
   const b = blogCopy[lang];
   const cc = blogCityCopy[post.city][lang];
   const cityHref = cityPath(cityById(post.city), lang);
-  const cta = (post.city === 'milan' ? milanCopy : romeCopy)[lang].cta;
+  const cta = CITY_CTA[post.city][lang].cta;
+  const faq = post.faq?.[lang];
   const related = latestPosts(undefined, post.city)
     .filter((p) => p.id !== post.id)
     .slice(0, 3);
@@ -75,6 +81,47 @@ export default function BlogPostBody({ lang, post }: { lang: Lang; post: BlogPos
             {post.body[lang].map((block, i) => {
               if ('h2' in block) return <h2 key={i}>{block.h2}</h2>;
               if ('h3' in block) return <h3 key={i}>{block.h3}</h3>;
+              if ('map' in block) {
+                return (
+                  <div className="post__map" key={i}>
+                    <RouteMapFigure map={florenceRouteMap} lang={lang} />
+                  </div>
+                );
+              }
+              if ('table' in block) {
+                return (
+                  <div className="post__table" key={i}>
+                    <table>
+                      <thead>
+                        <tr>
+                          {block.table.head.map((h) => (
+                            <th scope="col" key={h}>
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {block.table.rows.map((row) => (
+                          <tr key={row[0]}>
+                            {row.map((cell, k) =>
+                              k === 0 ? (
+                                <th scope="row" key={k}>
+                                  <RichText text={cell} lang={lang} />
+                                </th>
+                              ) : (
+                                <td key={k}>
+                                  <RichText text={cell} lang={lang} />
+                                </td>
+                              )
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              }
               if ('ul' in block) {
                 return (
                   <ul key={i}>
@@ -93,6 +140,20 @@ export default function BlogPostBody({ lang, post }: { lang: Lang; post: BlogPos
               );
             })}
           </div>
+
+          {faq && faq.length > 0 && (
+            <section className="post__faq" aria-labelledby="post-faq-heading">
+              <h2 id="post-faq-heading">{b.faqHeading}</h2>
+              {faq.map((item) => (
+                <div className="post__qa" key={item.q}>
+                  <h3>{item.q}</h3>
+                  <p>
+                    <RichText text={item.a} lang={lang} />
+                  </p>
+                </div>
+              ))}
+            </section>
+          )}
 
           <aside className="post__cta" aria-labelledby="post-cta-heading">
             <h2 className="title-sm" id="post-cta-heading">

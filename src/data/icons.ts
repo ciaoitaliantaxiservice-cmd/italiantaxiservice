@@ -46,4 +46,11 @@ export type IconName =
   | 'briefcase' // business travel
   | 'building' // trade fairs, business district
   | 'shirt' // fashion
-  | 'plus'; // accordion: closed
+  | 'plus' // accordion: closed
+  | 'plane-landing' // arrivals airport
+  | 'shield-alert' // restricted traffic zone
+  | 'footprints' // pedestrian streets
+  | 'signpost' // drop-off point
+  | 'wine' // wine country
+  | 'gem' // leather and gold
+  | 'scissors'; // artisan workshops

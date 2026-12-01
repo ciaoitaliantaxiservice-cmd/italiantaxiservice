@@ -10,9 +10,11 @@ interface Props {
   body?: string;
   /** The red action: defaults to the Get a quote page's form. */
   quote?: { href: string; label: string };
+  /** The email action: defaults to info@ with the usual label. */
+  email?: { href: string; label: string };
 }
 
-export default function CtaBand({ lang, heading, body, quote }: Props) {
+export default function CtaBand({ lang, heading, body, quote, email }: Props) {
   const l = ui[lang];
   const c = t(lang).cta;
   return (
@@ -28,9 +30,9 @@ export default function CtaBand({ lang, heading, body, quote }: Props) {
             <Icon name="tag" />
             {quote?.label ?? l.getQuote}
           </a>
-          <a className="btn btn--on-dark btn--lg" href={emailHref}>
+          <a className="btn btn--on-dark btn--lg" href={email?.href ?? emailHref}>
             <Icon name="mail" />
-            {l.emailUs}
+            {email?.label ?? l.emailUs}
           </a>
         </div>
       </div>

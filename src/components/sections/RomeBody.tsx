@@ -23,6 +23,7 @@ import { ImagePlaceholder, Marker, PricePlaceholder } from '../Placeholders';
 import { fleet, vehiclePlaceholderIds } from '../../data/fleet';
 import { altFor } from '../../data/image-alt';
 import { routes, type Lang } from '../../data/i18n';
+import { cities, cityPath } from '../../data/cities';
 import {
   romeCopy,
   romeGateways,
@@ -292,8 +293,9 @@ export default function RomeBody({ lang }: { lang: Lang }) {
 
           <ul className="rgrid rgrid--4">
             {romeNearby.map((city) => {
-              // TODO: link city page when created (listed in TODO-LINKS.md)
-              const href = '#';
+              // Cities with a full page link to it; the rest are TODO (listed in TODO-LINKS.md).
+              const page = cities.find((c) => c.id === city.id && c.fullPage);
+              const href = page ? cityPath(page, lang) : '#';
               return (
                 <li key={city.id}>
                   <a className="link-card" href={href}>

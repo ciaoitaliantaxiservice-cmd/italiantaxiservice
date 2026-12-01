@@ -2,24 +2,35 @@
  * The travel blog: the hub at /en/blog/ and /it/blog/, and one page per post
  * at /en/blog/{slug}/ and /it/blog/{slug}/. Each post belongs to one city
  * (`city`), links back to that city's page and ends with a booking call to
- * action for it. Rome posts are below; Milan posts are in ./blog-milan.ts.
+ * action for it. Rome posts are below; Milan posts are in ./blog-milan.ts,
+ * Florence posts in ./blog-florence.ts.
  *
  * Body text is plain strings. Two inline forms are understood (see
  * BlogPostBody.tsx):
- *   [anchor text](target)  an internal link. Targets: `rome`, `milan` (each
- *                          optionally with #<id>), `contact`, `blog`, `post:<id>`. Resolved to the
+ *   [anchor text](target)  an internal link. Targets: `rome`, `milan`, `florence`
+ *                          (each optionally with #<id>), `contact`, `blog`, `post:<id>`,
+ *                          `todo:<note>` (page not built yet: href="#"). Resolved to the
  *                          same-language URL, so a link can never cross languages.
  *   [[TYPE:ID]]            a placeholder (playbook §7), listed in docs/PLACEHOLDERS.md.
  */
 import type { Lang } from './i18n';
 import { milanPosts } from './blog-milan';
+import { florencePosts } from './blog-florence';
 
 type L = Record<Lang, string>;
 
-export type Block = { h2: string } | { h3: string } | { p: string } | { ul: string[] };
+export type Block =
+  | { h2: string }
+  | { h3: string }
+  | { p: string }
+  | { ul: string[] }
+  /** A comparison table; cells understand links and placeholders. */
+  | { table: { head: string[]; rows: string[][] } }
+  /** An illustrated route map from src/data/route-maps.ts. */
+  | { map: 'florence' };
 
 /** The city a post is about; its page gets the post's links and CTA. */
-export type BlogCity = 'rome' | 'milan';
+export type BlogCity = 'rome' | 'milan' | 'florence';
 
 export interface BlogPost {
   id: string;
@@ -39,6 +50,8 @@ export interface BlogPost {
    */
   image?: { altKey: string; photo?: boolean };
   body: Record<Lang, Block[]>;
+  /** Optional FAQ block, shown after the body and emitted as FAQPage JSON-LD. */
+  faq?: Record<Lang, { q: string; a: string }[]>;
 }
 
 export const BLOG_DATE = '2026-11-16';
@@ -361,8 +374,8 @@ const romePosts: BlogPost[] = [
   },
 ];
 
-/** Every post, Rome first then Milan (the hub sorts by date). */
-export const posts: BlogPost[] = [...romePosts, ...milanPosts];
+/** Every post, Rome first, then Milan, then Florence (the hub sorts by date). */
+export const posts: BlogPost[] = [...romePosts, ...milanPosts, ...florencePosts];
 
 /**
  * Newest first; same-day posts keep their order in `posts`. With `city`,
@@ -400,21 +413,23 @@ export function formatDate(iso: string, lang: Lang): string {
 export const blogCopy = {
   en: {
     eyebrow: 'Travel blog',
-    lead: 'Practical guides for arriving in Rome and Milan, getting around each city and planning trips beyond them, written by the people who drive those roads every day.',
+    lead: 'Practical guides for arriving in Rome, Milan and Florence, getting around each city and planning trips beyond them, written by the people who drive those roads every day.',
     read: 'Read the guide',
     minutes: '{n} min read',
     ctaHeading: 'Need a ride in Italy?',
     ctaBody: 'Send your route and date and we reply with one fixed price, tolls and waiting time included.',
     published: 'Published',
+    faqHeading: 'Frequently asked questions',
   },
   it: {
     eyebrow: 'Blog di viaggio',
-    lead: 'Guide pratiche per arrivare a Roma e a Milano, muoversi in città e organizzare le gite fuori porta, scritte da chi quelle strade le percorre ogni giorno.',
+    lead: 'Guide pratiche per arrivare a Roma, Milano e Firenze, muoversi in città e organizzare le gite fuori porta, scritte da chi quelle strade le percorre ogni giorno.',
     read: 'Leggi la guida',
     minutes: '{n} min di lettura',
     ctaHeading: 'Vi serve un’auto in Italia?',
     ctaBody: 'Inviateci tratta e data: rispondiamo con un unico prezzo fisso, pedaggi e attesa inclusi.',
     published: 'Pubblicato il',
+    faqHeading: 'Domande frequenti',
   },
 } satisfies Record<Lang, Record<string, string>>;
 
@@ -454,6 +469,24 @@ export const blogCityCopy: Record<BlogCity, Record<Lang, Record<'listHeading' | 
       ctaButton: 'Prenota il transfer a Milano',
       ctaCity: 'Transfer a Milano',
       related: 'Altre guide su Milano',
+    },
+  },
+  florence: {
+    en: {
+      listHeading: 'Florence guides',
+      ctaHeading: 'Need a driver in Florence?',
+      ctaBody: 'Send your flight, train or address and get one fixed price for your Florence transfer, airport pickup or Tuscany day trip.',
+      ctaButton: 'Get my fixed price',
+      ctaCity: 'See Florence transfers',
+      related: 'More Florence guides',
+    },
+    it: {
+      listHeading: 'Guide su Firenze',
+      ctaHeading: 'Ti serve un autista a Firenze?',
+      ctaBody: 'Mandaci volo, treno o indirizzo e ricevi un unico prezzo fisso per il transfer a Firenze, il ritiro in aeroporto o la gita in Toscana.',
+      ctaButton: 'Ricevi il prezzo fisso',
+      ctaCity: 'Transfer a Firenze',
+      related: 'Altre guide su Firenze',
     },
   },
 };

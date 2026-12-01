@@ -47,16 +47,16 @@ export const meta: Record<RouteKey, MetaByLang> = {
   },
   blog: {
     en: {
-      title: 'Italy Travel Blog: Rome & Milan Transfers | Ciao Italian Taxi Service',
+      title: 'Italy Travel Blog: Rome, Milan & Florence | Ciao Italian Taxi Service',
       description:
-        'Guides to Rome and Milan: airport transfers, taxi fares, getting around each city and the best day trips by car, from the people who drive them.',
-      h1: 'Travel blog: Rome and Milan transfers, fares and tips',
+        'Guides to Rome, Milan and Florence: airport transfers, taxi fares, getting around and the best day trips by car, from the people who drive them.',
+      h1: 'Travel blog: Rome, Milan and Florence transfers, fares and tips',
     },
     it: {
-      title: 'Blog di viaggio: transfer a Roma e Milano | Ciao Italian Taxi Service',
+      title: 'Blog di viaggio: Roma, Milano e Firenze | Ciao Italian Taxi Service',
       description:
-        'Guide su Roma e Milano: transfer dagli aeroporti, tariffe dei taxi, come muoversi in città e le gite più belle in auto, scritte da chi guida ogni giorno.',
-      h1: 'Blog di viaggio: transfer, tariffe e consigli su Roma e Milano',
+        'Guide su Roma, Milano e Firenze: transfer dagli aeroporti, tariffe dei taxi, come muoversi e le gite più belle in auto, scritte da chi guida ogni giorno.',
+      h1: 'Blog di viaggio: transfer, tariffe e consigli su Roma, Milano e Firenze',
     },
   },
   about: {

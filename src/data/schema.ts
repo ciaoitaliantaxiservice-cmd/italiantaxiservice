@@ -270,6 +270,35 @@ export function milanServiceSchema(lang: Lang, path: string) {
   };
 }
 
+/**
+ * The Florence location page's service (owner brief: a plain Service, with
+ * Florence, Tuscany and the two airports it names). No offers until real
+ * prices exist; no ratings, reviews or licence numbers.
+ */
+export function florenceServiceSchema(lang: Lang, path: string) {
+  return {
+    '@type': 'Service',
+    '@id': `${absolute(path)}#service`,
+    name: lang === 'en' ? 'Florence private driver and airport transfers' : 'Autista privato e transfer aeroporto a Firenze',
+    serviceType: lang === 'en' ? 'Private transfer and chauffeur service' : 'Transfer privato e servizio con autista',
+    url: absolute(path),
+    inLanguage: lang,
+    provider: { '@id': ORG_ID },
+    areaServed: [
+      { '@type': 'City', name: lang === 'en' ? 'Florence' : 'Firenze' },
+      { '@type': 'AdministrativeArea', name: lang === 'en' ? 'Tuscany' : 'Toscana' },
+      { '@type': 'Airport', name: 'Florence Airport', iataCode: 'FLR' },
+      { '@type': 'Airport', name: 'Pisa International Airport', iataCode: 'PSA' },
+    ],
+    hoursAvailable: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: DAYS,
+      opens: site.hours.opens,
+      closes: site.hours.closes,
+    },
+  };
+}
+
 /** One blog post. The publisher and author are the business itself. */
 export function blogPostingSchema(args: {
   lang: Lang;

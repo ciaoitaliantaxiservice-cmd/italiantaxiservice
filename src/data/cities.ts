@@ -75,6 +75,7 @@ export const cities: City[] = [
   },
   {
     id: 'florence',
+    fullPage: true,
     slug: { en: 'florence', it: 'firenze' },
     name: { en: 'Florence', it: 'Firenze' },
     gateways: { en: 'FLR · PSA · Santa Maria Novella', it: 'FLR · PSA · Santa Maria Novella' },

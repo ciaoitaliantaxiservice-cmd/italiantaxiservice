@@ -9,7 +9,6 @@ spot is marked `// TODO: link … page when created`.
 
 | City | EN page to create | IT page to create | Status |
 |---|---|---|---|
-| Florence | `/en/locations/florence/` (noindex stub today) | `/it/localita/firenze/` | `href="#"` |
 | Naples | `/en/locations/naples/` (noindex stub today) | `/it/localita/napoli/` | `href="#"` |
 | Pisa | `/en/locations/pisa/` | `/it/localita/pisa/` | `href="#"` |
 | Siena | `/en/locations/siena/` | `/it/localita/siena/` | `href="#"` |
@@ -79,6 +78,25 @@ Same open question as Rome: no URL pattern for sight pages yet.
 | Porta Nuova | `href="#"` |
 | Castello Sforzesco | `href="#"` |
 | Teatro alla Scala | `href="#"` |
+
+## Florence page (`src/components/sections/FlorenceBody.tsx`, data in `src/data/florence.ts`)
+
+Live links on the page: the Rome location page (Florence to Rome row), the
+Locations hub (breadcrumb and "See all the cities we cover") and the five
+Florence guides. Everything else is `href="#"` until its page exists.
+
+| Link text (EN / IT) | Target when live (EN / IT) | Where on the Florence page |
+|---|---|---|
+| Florence airport transfer options / transfer dall’aeroporto di Firenze | `/en/airport-transfers/florence-peretola/` · `/it/transfer-aeroporto/firenze-peretola/` | Airport section (`todo:florence-airport-page`) |
+| Pisa Airport transfer page / pagina dedicata ai transfer dall’aeroporto di Pisa | `/en/airport-transfers/pisa-galilei/` · `/it/transfer-aeroporto/pisa-galilei/` | Blog post "Pisa Airport to Florence" (`todo:pisa-airport-page`) |
+| Pisa, Siena, Lucca, Bologna, Arezzo, San Gimignano | `/en/locations/{city}/` · `/it/localita/{citta}/` | Nearby cities |
+| Route guide: Florence to Rome, Venice, Milan, Pisa, Siena, Bologna, Forte dei Marmi | `/en/routes/florence-to-{city}/` · `/it/tratte/firenze-{citta}/` | Day trips tab "One-way transfers" |
+| 10 attraction cards (Duomo, Uffizi, Accademia, Ponte Vecchio, Signoria, Piazzale Michelangelo, Pitti/Boboli, Mercato Centrale, Santa Croce, Medici Chapels) | future attraction pages | Top Destinations |
+| 6 hotel cards | future hotel pages (if any); today the button fills in the form | Top Hotels |
+| "All Florence guides" | today `/en/blog/#guides-florence` (live); posts 6 to 12 of `florence-blog-plan.md` join that list when written | Blog preview |
+
+The Rome page's "Florence" nearby card now links to the Florence page. The
+Milan page has no Florence card.
 
 ## Milan page: cards that should link to their own page once built
 

@@ -172,7 +172,7 @@ city page will compete.
 |---|---|---|
 | Rome | rome airport transfer / fiumicino to rome private transfer | transfer fiumicino roma centro |
 | Milan (**built 24 Nov 2026**, indexable; see below) | milan taxi service | taxi Milano / transfer privato Milano |
-| Florence | florence airport transfer / private driver tuscany wine tour | transfer aeroporto firenze / autista privato chianti |
+| Florence (**built 2 Dec 2026**, indexable; see below) | private driver florence | autista privato Firenze |
 | Venice | venice airport transfer piazzale roma | transfer aeroporto venezia piazzale roma |
 | Naples | naples airport transfer / naples to pompeii private driver | transfer aeroporto napoli / napoli pompei con autista |
 | Amalfi Coast | naples to positano transfer / amalfi coast private driver | transfer napoli positano / costiera amalfitana con autista |
@@ -200,6 +200,25 @@ One primary per URL, so the page and the five guides do not compete:
 | `taxi-or-uber-in-milan` · `taxi-o-uber-a-milano` | taxi or uber in milan | does uber operate in milan | taxi o Uber Milano |
 | `milan-taxi-fares-prices` · `tariffe-taxi-milano-prezzi` | are taxis expensive in milan | milan taxi fares, malpensa flat fare | tariffe taxi Milano |
 | `best-day-trips-from-milan-by-car` · `gite-da-milano-con-autista` | day trips from milan by car | lake como, outlets, lugano by chauffeur | gite da Milano con autista |
+
+### Florence page and Florence guides (owner brief, 2 Dec 2026)
+
+One primary per URL. Posts 6 to 12 of the plan are not written yet; their
+primaries (what to see in Florence in 3 days, what is Florence famous for,
+shopping, viewpoints, non-touristy, Florence airport to city centre, Florence
+ZTL) stay reserved for them.
+
+| URL (EN / IT) | EN primary | Also covers (EN) | IT primary |
+|---|---|---|---|
+| `/en/locations/florence/` · `/it/localita/firenze/` | private driver florence | florence taxi, florence airport transfer, taxi from florence airport, tuscany private driver, chauffeur florence | autista privato Firenze (also: transfer privato Firenze, taxi aeroporto Firenze, auto con autista Firenze, alternativa al taxi Firenze, autista privato Toscana) |
+| `florence-in-one-day` · `firenze-in-un-giorno` | places to visit in florence in 1 day | 10 things to do in florence in one day, top 5 things to see | cosa vedere a Firenze in un giorno |
+| `free-things-to-do-in-florence` · `firenze-gratis-cosa-fare` | places to visit in florence for free | is the duomo free | cosa fare gratis a Firenze |
+| `pisa-airport-to-florence` · `aeroporto-pisa-firenze` | pisa airport to florence | taxi pisa airport to florence, how far is pisa from florence | aeroporto di Pisa Firenze |
+| `top-things-to-do-in-florence` · `cose-da-fare-a-firenze` | top 10 things to do in florence italy | how long each sight takes | cose da fare a Firenze |
+| `day-trips-from-florence-by-car` · `gite-da-firenze-in-auto` | day trips from florence | florence to siena by car | gite da Firenze in auto |
+
+The Florence page answers "How do I get from Pisa Airport to Florence?" in
+two lines; the guide covers it in depth and owns that query.
 
 ---
 

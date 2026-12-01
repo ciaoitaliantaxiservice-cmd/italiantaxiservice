@@ -28,6 +28,8 @@ export const iconMetadata: Metadata = {
 
 export function pageMetadata(page: PageDef): Metadata {
   const { lang, title, description, path, alternates, noindex } = page;
+  const ogTitle = page.og?.title ?? title;
+  const ogDescription = page.og?.description ?? description;
   const canonical = absolute(path);
   const ogImageUrl = absolute(OG_IMAGE);
 
@@ -50,8 +52,8 @@ export function pageMetadata(page: PageDef): Metadata {
       alternateLocale: alternates
         .filter((a) => a.hreflang !== 'x-default' && a.hreflang !== lang)
         .map((a) => ogLocale[a.hreflang as Lang]),
-      title,
-      description,
+      title: ogTitle,
+      description: ogDescription,
       url: canonical,
       images: [
         {
@@ -59,14 +61,14 @@ export function pageMetadata(page: PageDef): Metadata {
           type: 'image/png',
           width: 1200,
           height: 630,
-          alt: `${site.brand} — ${description.slice(0, 80)}`,
+          alt: `${site.brand} — ${ogDescription.slice(0, 80)}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
-      description,
+      title: ogTitle,
+      description: ogDescription,
       images: [ogImageUrl],
     },
   };

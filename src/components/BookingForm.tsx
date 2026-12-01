@@ -4,6 +4,7 @@ import { type RomeCopy } from '../data/rome';
 import { fleet } from '../data/fleet';
 import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_TABLE } from '../data/site.mjs';
 import QuoteFormScript from './QuoteFormScript';
+import RichText from './RichText';
 import { EARLY_SUBMIT_GUARD } from './QuoteForm';
 
 /**
@@ -20,7 +21,10 @@ import { EARLY_SUBMIT_GUARD } from './QuoteForm';
  * Required fields are marked with an asterisk, explained by the note under
  * the heading; `required` itself is what assistive tech announces.
  */
-export type BookingFormCopy = RomeCopy['form'];
+export type BookingFormCopy = RomeCopy['form'] & {
+  /** Optional line under the submit button (Florence). */
+  submitNote?: string;
+};
 
 export default function BookingForm({ lang, copy }: { lang: Lang; copy: BookingFormCopy }) {
   const f = t(lang).form;
@@ -53,7 +57,7 @@ export default function BookingForm({ lang, copy }: { lang: Lang; copy: BookingF
         <div className="form__head">
           <h2 id="quote-form-heading">{r.heading}</h2>
           <span className="note">
-            {`${r.note} `}
+            <RichText text={r.note} lang={lang} />{' '}
             <span aria-hidden="true">{`* ${f.required}`}</span>
           </span>
         </div>
@@ -241,6 +245,7 @@ export default function BookingForm({ lang, copy }: { lang: Lang; copy: BookingF
           <button className="btn btn--primary btn--lg bookbar__submit" type="submit">
             {r.submit}
           </button>
+          {r.submitNote && <p className="note bookbar__submit-note">{r.submitNote}</p>}
         </div>
 
         {/* Honeypot: bots fill it, people never see it. */}

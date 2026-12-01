@@ -54,6 +54,13 @@ import {
   Building2,
   Shirt,
   Plus,
+  PlaneLanding,
+  ShieldAlert,
+  Footprints,
+  Signpost,
+  Wine,
+  Gem,
+  Scissors,
   type LucideIcon,
 } from 'lucide-react';
 import type { IconName } from '../data/icons';
@@ -100,6 +107,13 @@ const ICONS = {
   'building': Building2,
   'shirt': Shirt,
   'plus': Plus,
+  'plane-landing': PlaneLanding,
+  'shield-alert': ShieldAlert,
+  'footprints': Footprints,
+  'signpost': Signpost,
+  'wine': Wine,
+  'gem': Gem,
+  'scissors': Scissors,
 } satisfies Record<IconName, LucideIcon>;
 
 interface Props {

@@ -112,6 +112,54 @@ One lead image per post, 16:9, at least 1600×900. File name = key, in
 | `milan-taxi-fares-meter` | The lit taxi meter on the dashboard of a Milan taxi at night, with city lights blurred beyond the windscreen. | Il tassametro acceso sul cruscotto di un taxi milanese di notte, con le luci della città sfocate oltre il parabrezza. |
 | `milan-day-trip-lake-como-bellagio` | A black saloon on the lakeside road near Bellagio on Lake Como, with villas and mountains across the water. | Una berlina nera sulla strada del lago vicino a Bellagio, sul Lago di Como, con ville e montagne sull’altra sponda. |
 
+## Florence page hero
+
+The hero photo is the Florence card photo, saved again under the file name
+the Florence brief asks for (`src/assets/locations/florence-private-driver-duomo.webp`).
+Alt text from the brief.
+
+| Key | English | Italiano |
+|---|---|---|
+| `florence-private-driver-duomo` | Black sedan parked on a narrow stone street in Florence with Brunelleschi’s Duomo dome in the background | Berlina nera parcheggiata in una stretta via di Firenze con la cupola del Brunelleschi sullo sfondo |
+
+## Pending photos (Florence page: destinations, hotels)
+
+The fleet photos are the shared ones above. Each photo must match its row (or
+the row is updated with it). File name = key, WebP. Hotel photos only with
+the hotel’s permission; never their logos.
+
+| Key | English | Italiano |
+|---|---|---|
+| `florence-duomo-brunelleschi-dome` | Brunelleschi’s red-tiled dome and Giotto’s bell tower rising above the rooftops of Florence. | La cupola di cotto rosso del Brunelleschi e il Campanile di Giotto sopra i tetti di Firenze. |
+| `florence-uffizi-gallery-arno` | Uffizi Gallery colonnade seen from the Arno riverside in Florence | Il loggiato degli Uffizi visto dal lungarno, a Firenze |
+| `florence-accademia-david` | Michelangelo’s marble David under the skylit tribune of the Galleria dell’Accademia in Florence. | Il David di Michelangelo sotto la tribuna illuminata dall’alto della Galleria dell’Accademia, a Firenze. |
+| `florence-ponte-vecchio-sunset` | The Ponte Vecchio and its overhanging goldsmiths’ shops reflected in the Arno at sunset. | Ponte Vecchio con le botteghe degli orafi sospese sull’Arno, riflesse nel fiume al tramonto. |
+| `florence-piazza-della-signoria-palazzo-vecchio` | The stone tower of Palazzo Vecchio above Piazza della Signoria and the statues of the Loggia dei Lanzi. | La torre di pietra di Palazzo Vecchio sopra Piazza della Signoria e le statue della Loggia dei Lanzi. |
+| `florence-piazzale-michelangelo-view` | The view over Florence from Piazzale Michelangelo, with the bridges on the Arno and the cathedral dome. | Il panorama di Firenze da Piazzale Michelangelo, con i ponti sull’Arno e la cupola del Duomo. |
+| `florence-pitti-palace-boboli-gardens` | Terraced lawns and statues of the Boboli Gardens climbing the hill behind Palazzo Pitti in Florence. | I prati a terrazze e le statue del Giardino di Boboli che salgono la collina dietro Palazzo Pitti, a Firenze. |
+| `florence-mercato-centrale-food-market` | Stalls of cheese, cured meats and fresh produce inside the Mercato Centrale in Florence. | Banchi di formaggi, salumi e prodotti freschi dentro il Mercato Centrale di Firenze. |
+| `florence-basilica-santa-croce` | The white marble façade of the Basilica di Santa Croce across its wide square in Florence. | La facciata di marmo bianco della Basilica di Santa Croce oltre l’ampia piazza, a Firenze. |
+| `florence-medici-chapels-san-lorenzo` | The dome of the Medici Chapels behind the basilica of San Lorenzo in Florence. | La cupola delle Cappelle Medicee dietro la basilica di San Lorenzo, a Firenze. |
+| `florence-hotel-four-seasons` | The palace and private gardens of the Four Seasons Hotel Firenze in Borgo Pinti. | Il palazzo e il parco privato del Four Seasons Hotel Firenze, in Borgo Pinti. |
+| `florence-hotel-st-regis` | The riverside façade of The St. Regis Florence on Piazza Ognissanti. | La facciata sull’Arno di The St. Regis Florence, in Piazza Ognissanti. |
+| `florence-hotel-savoy` | The façade of Hotel Savoy on Piazza della Repubblica in Florence. | La facciata dell’Hotel Savoy in Piazza della Repubblica, a Firenze. |
+| `florence-hotel-portrait` | The Lungarno entrance of Portrait Firenze, a few steps from the Ponte Vecchio. | L’ingresso sul lungarno del Portrait Firenze, a pochi passi da Ponte Vecchio. |
+| `florence-hotel-helvetia-bristol` | The historic entrance of the Helvetia & Bristol hotel near Palazzo Strozzi in Florence. | L’ingresso storico dell’hotel Helvetia & Bristol vicino a Palazzo Strozzi, a Firenze. |
+| `florence-hotel-villa-san-michele` | The arcaded front of Belmond Villa San Michele among the cypresses on the Fiesole hillside. | Il loggiato di Belmond Villa San Michele tra i cipressi sulla collina di Fiesole. |
+
+## Pending photos (Florence blog posts)
+
+One lead image per post, 16:9, at least 1600×900. File name = key, in
+`src/assets/blog/`; then set `photo: true` on the post's `image` in
+`src/data/blog-florence.ts`.
+
+| Key | English | Italiano |
+|---|---|---|
+| `florence-one-day-duomo-square-morning` | Early-morning light on the Duomo and the Baptistery, with the cathedral square still quiet. | La luce del primo mattino sul Duomo e sul Battistero, con la piazza ancora tranquilla. |
+| `florence-free-view-san-miniato-steps` | Visitors sitting on the steps below San Miniato al Monte, looking over Florence at sunset. | Persone sedute sulla scalinata di San Miniato al Monte che guardano Firenze al tramonto. |
+| `pisa-airport-arrivals-chauffeur-sign` | A chauffeur holding a name sign in the arrivals hall of Pisa Airport. | Un autista con un cartello nominativo nella sala arrivi dell’aeroporto di Pisa. |
+| `florence-palazzo-vecchio-tower-signoria` | The tower of Palazzo Vecchio against a blue sky above the crowds in Piazza della Signoria. | La torre di Palazzo Vecchio contro il cielo azzurro sopra la folla di Piazza della Signoria. |
+| `tuscany-day-trip-cypress-road-val-dorcia` | A black saloon on a cypress-lined road winding through the green hills of the Val d’Orcia. | Una berlina nera su una strada di cipressi che sale tra le colline verdi della Val d’Orcia. |
 
 Images with no alt text on purpose (decorative, `alt=""` or `aria-hidden`):
 the inline header logo mark (the wordmark beside it names the link), the

@@ -110,6 +110,33 @@ Prices never go into JSON-LD.
 Alt text for every pending photo is already in `content/image-alt-text.md`
 (section "Pending photos (Milan page…)"); the file name is the row key.
 
+## Florence page (`loc-florence`): `/en/locations/florence/` and `/it/localita/firenze/`
+
+Facts and copy live in `src/data/florence.ts` (route map: `src/data/route-maps.ts`);
+each slot has a `// PLACEHOLDER(TYPE:ID)` comment. Fleet capacities use the
+shared fleet IDs above (`e-class-pax`, `v-class-bags`…). Prices never go
+into JSON-LD.
+
+| ID | Type | What's needed | Status |
+|---|---|---|---|
+| loc-florence-og | IMG | Social sharing image, 1200×630: black sedan with the Duomo dome behind (the page uses the default OG image until then) | open |
+| loc-florence-wait | VERIFY | Free waiting minutes at the airports (hero trust chip) | open |
+| response-time | DATA | How soon you reply with a quote (e.g. "2 hours"), under the form heading. Same answer as `contact-response-time` | open |
+| loc-florence-facts | VERIFY | Road km and drive times in the "at a glance" strip | open |
+| loc-florence-flr-sedan, loc-florence-psa-sedan, loc-florence-blq-sedan, loc-florence-smn-sedan, loc-florence-livorno-sedan | PRICE | "From" fare per arrival point, E-Class (PSA also shown in the Pisa Airport guide) | open |
+| loc-florence-livorno-policy | VERIFY | Wording of the ship-time promise for Livorno cruise transfers | open |
+| loc-florence-ztl-hotels | VERIFY | How hotel plate registration works for our cars in the ZTL | open |
+| loc-florence-fleet-wifi | VERIFY | Wi-Fi in the E-Class | open |
+| loc-florence-{e-class, s-class, v-class, 5-series, 7-series}-from | PRICE | "From" price per car in Florence | open |
+| loc-florence-dest-{duomo, uffizi, accademia, ponte-vecchio, signoria, piazzale, pitti, mercato, santa-croce, medici-chapels} | IMG | Destination photos, portrait/square/landscape crops, WebP; file names and alt text in `content/image-alt-text.md` | open |
+| loc-florence-trip-{siena-sg, chianti, pisa-lucca, orcia, cinque-terre, outlets} | PRICE | Day-trip price, driver waits | open |
+| loc-florence-routes | VERIFY | Road km and drive times for day trips and one-way transfers | open |
+| pricing-inclusions | VERIFY | What the fixed quote includes (tolls, waiting on the day) | open |
+| loc-florence-video | IMG | 16:9 pickup, ride and drop-off video, no sound | open |
+| loc-florence-hotel-{four-seasons, st-regis, savoy, portrait, helvetia-bristol, villa-san-michele} | IMG | Hotel photos you have the right to use (no logos) | open |
+| loc-florence-hotel-stars | VERIFY | Star ratings of the six hotels (shown as 5 stars each) | open |
+| child-seat-policy | VERIFY | Child seats on request and free of charge (FAQ, Pisa Airport guide) | open |
+
 ## Blog: `/en/blog/` and `/it/blog/`
 
 | ID | Type | What's needed | Status |
@@ -119,6 +146,15 @@ Alt text for every pending photo is already in `content/image-alt-text.md`
 | blog-milan-malpensa-flat-fare | VERIFY | Malpensa ↔ Milan taxi flat fare still in force (airport guide, fares guide) | open |
 | blog-milan-taxi-tariffs | VERIFY | Current Milan taxi tariff structure (starting charges by time of day, per-km and per-minute rates, supplements) matches the fares guide | open |
 | blog-milan-uber-options | VERIFY | Uber's current options in Milan, as described in "Taxi or Uber in Milan" | open |
+| post-florence-one-day, post-florence-free, post-florence-pisa-airport, post-florence-top-10, post-florence-day-trips | IMG | Lead photo per Florence guide, 16:9, at least 1600×900; brief and alt text in `content/image-alt-text.md` ("Pending photos (Florence blog posts)") | open |
+| post-florence-one-day-mondays | VERIFY | Uffizi and Accademia closing day (Monday) | open |
+| post-florence-free-san-miniato | VERIFY | San Miniato: free entry and the monks' afternoon chant | open |
+| post-florence-free-rose-garden | VERIFY | Rose Garden free entry and opening season | open |
+| post-florence-free-cascine-market | VERIFY | The Tuesday-morning market at Le Cascine | open |
+| post-florence-free-first-sunday | VERIFY | Current free-entry scheme for state museums (first Sunday of the month) | open |
+| post-florence-pisa-pisamover, post-florence-pisa-trains, post-florence-pisa-bus, post-florence-pisa-last-departures | VERIFY | PisaMover frequency and time; Pisa–Florence regional train times; direct bus time; last evening departures | open |
+| post-florence-top-10-dropoffs | VERIFY | Nearest car drop-off point for each of the ten sights | open |
+| post-florence-day-trips-arezzo-fair | VERIFY | Arezzo antiques fair, first weekend of each month | open |
 
 ## Location pages linked from the homepage but not built yet
 
@@ -138,7 +174,6 @@ need the full playbook build:
 
 | Area | EN | IT | Status |
 |---|---|---|---|
-| Florence | `/en/locations/florence/` | `/it/localita/firenze/` | stub (noindex) |
 | Venice | `/en/locations/venice/` | `/it/localita/venezia/` | stub (noindex) |
 | Naples | `/en/locations/naples/` | `/it/localita/napoli/` | stub (noindex) |
 | Amalfi Coast | `/en/locations/amalfi-coast/` | `/it/localita/costiera-amalfitana/` | stub (noindex) |
