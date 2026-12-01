@@ -557,8 +557,8 @@ export default function FlorenceBody({ lang, crumbs }: { lang: Lang; crumbs: Cru
             </h2>
             <p>{c.hotels.lead}</p>
           </div>
-          {/* Star ratings to confirm: PLACEHOLDER(VERIFY:loc-florence-hotel-stars) */}
-          <ul className="fl-hotels" data-placeholder={`VERIFY:${FLORENCE_ID}-hotel-stars`}>
+          {/* All six are 5-star (confirmed by the owner, 2 Dec 2026). */}
+          <ul className="fl-hotels">
             {florenceHotels.map((h) => {
               altFor(h.altKey, lang); // the row must exist before the photo does
               const dropoff = `${h.name}, ${h.area[lang]}, ${florence}`;
@@ -599,10 +599,7 @@ export default function FlorenceBody({ lang, crumbs }: { lang: Lang; crumbs: Cru
               );
             })}
           </ul>
-          <p className="note fl-note">
-            {`${c.hotels.listNote} `}
-            <Marker type="VERIFY" id={`${FLORENCE_ID}-hotel-stars`} />
-          </p>
+          <p className="note fl-note">{c.hotels.listNote}</p>
         </div>
       </section>
 

@@ -24,8 +24,7 @@
  * check ([[VERIFY:loc-florence-facts]], [[VERIFY:loc-florence-routes]]). Prices
  * are placeholders until the owner sets them; none is invented.
  *
- * Italian register: the brief asks for "tu" (the other Italian pages use
- * "voi"); kept as written.
+ * Italian register: "voi", like the rest of the Italian site (owner, 2 Dec 2026).
  *
  * `it` is typed as `typeof en`, so a key missing from either language fails
  * the build instead of falling back to the other one.
@@ -69,7 +68,7 @@ export const florenceGateways: FlorenceGateway[] = [
     name: { en: 'Florence Airport Amerigo Vespucci (FLR)', it: 'Aeroporto di Firenze Amerigo Vespucci (FLR)' },
     body: {
       en: 'The small city airport at Peretola, about 6 km from the Duomo. Your driver waits in arrivals with a name sign, and you’re at your hotel in around 20 minutes.',
-      it: 'Il piccolo aeroporto cittadino di Peretola, a circa 6 km dal Duomo. L’autista ti aspetta agli arrivi con il cartello nominativo e in una ventina di minuti sei in hotel.',
+      it: 'Il piccolo aeroporto cittadino di Peretola, a circa 6 km dal Duomo. L’autista vi aspetta agli arrivi con il cartello nominativo e in una ventina di minuti siete in hotel.',
     },
     facts: { en: '6 km · ~20 min', it: '6 km · ~20 min' },
     chips: { en: ['Meet & greet', 'Flight tracking'], it: ['Accoglienza agli arrivi', 'Monitoraggio volo'] },
@@ -111,7 +110,7 @@ export const florenceGateways: FlorenceGateway[] = [
     name: { en: 'Firenze Santa Maria Novella station (SMN)', it: 'Stazione di Firenze Santa Maria Novella (SMN)' },
     body: {
       en: 'High-speed trains from Rome, Milan and Venice arrive here. We meet you at the head of the platform and walk you to the car, which saves you the taxi rank queue.',
-      it: 'Qui arrivano i Frecciarossa e gli Italo da Roma, Milano e Venezia. Ti aspettiamo in testa al binario e ti accompagniamo all’auto, senza la coda al posteggio taxi.',
+      it: 'Qui arrivano i Frecciarossa e gli Italo da Roma, Milano e Venezia. Vi aspettiamo in testa al binario e vi accompagniamo all’auto, senza la coda al posteggio taxi.',
     },
     facts: null,
     chips: { en: ['Platform meeting', 'Luggage help'], it: ['Accoglienza al binario', 'Aiuto con i bagagli'] },
@@ -125,7 +124,7 @@ export const florenceGateways: FlorenceGateway[] = [
     name: { en: 'Livorno cruise port', it: 'Porto crociere di Livorno' },
     body: {
       en: 'Ships calling at Livorno often bill Florence as the excursion. We drive you from the quay to Florence and back in time for all-aboard, with a buffer built in.',
-      it: 'Molte navi che fanno scalo a Livorno propongono Firenze come escursione. Ti portiamo dalla banchina a Firenze e ritorno, con un margine di tempo per l’imbarco.',
+      it: 'Molte navi che fanno scalo a Livorno propongono Firenze come escursione. Vi portiamo dalla banchina a Firenze e ritorno, con un margine di tempo per l’imbarco.',
     },
     facts: { en: '100 km · ~1 h 15', it: '100 km · ~1 h 15' },
     chips: {
@@ -215,7 +214,7 @@ export const florenceDestinations: FlorenceDestination[] = [
       en: 'Botticelli’s Birth of Venus and Primavera, plus Leonardo, Michelangelo and Caravaggio, in the Medici family’s former offices on the Arno.',
       it: 'La Nascita di Venere e la Primavera di Botticelli, insieme a Leonardo, Michelangelo e Caravaggio, negli antichi uffici dei Medici sull’Arno.',
     },
-    chips: { en: ['Allow 2–3 hours', 'Book a time slot'], it: ['2–3 ore', 'Prenota la fascia oraria'] },
+    chips: { en: ['Allow 2–3 hours', 'Book a time slot'], it: ['2–3 ore', 'Prenotate la fascia oraria'] },
     altKey: 'florence-uffizi-gallery-arno',
   },
   {
@@ -225,7 +224,7 @@ export const florenceDestinations: FlorenceDestination[] = [
       en: 'Home of Michelangelo’s original David, and his unfinished Prisoners that seem to fight their way out of the marble.',
       it: 'Qui c’è il David originale di Michelangelo e i suoi Prigioni incompiuti, che sembrano lottare per uscire dal marmo.',
     },
-    chips: { en: ['Allow 1 hour', 'Arrive early'], it: ['1 ora', 'Arriva presto'] },
+    chips: { en: ['Allow 1 hour', 'Arrive early'], it: ['1 ora', 'Arrivate presto'] },
     altKey: 'florence-accademia-david',
   },
   {
@@ -253,9 +252,9 @@ export const florenceDestinations: FlorenceDestination[] = [
     name: { en: 'Piazzale Michelangelo and San Miniato al Monte', it: 'Piazzale Michelangelo e San Miniato al Monte' },
     line: {
       en: 'The classic panorama of Florence, with San Miniato’s Romanesque church a short climb above. Your driver can wait while you take photos.',
-      it: 'Il panorama più famoso di Firenze, con la chiesa romanica di San Miniato poco più in alto. L’autista ti aspetta mentre scatti le foto.',
+      it: 'Il panorama più famoso di Firenze, con la chiesa romanica di San Miniato poco più in alto. L’autista vi aspetta mentre scattate le foto.',
     },
-    chips: { en: ['Free', 'Ask us for a sunset stop'], it: ['Gratis', 'Chiedici una sosta al tramonto'] },
+    chips: { en: ['Free', 'Ask us for a sunset stop'], it: ['Gratis', 'Chiedeteci una sosta al tramonto'] },
     altKey: 'florence-piazzale-michelangelo-view',
   },
   {
@@ -366,7 +365,7 @@ export const florenceDayTrips: FlorenceDayTrip[] = [
     time: { en: '~2 h', it: '~2 h' },
     line: {
       en: 'We drive to La Spezia, you take the coastal train between the villages',
-      it: 'Ti portiamo a La Spezia, poi prendi il treno costiero tra i borghi',
+      it: 'Vi portiamo a La Spezia, poi prendete il treno costiero tra i borghi',
     },
     dropoff: { en: 'Day trip: Cinque Terre via La Spezia', it: 'Gita: Cinque Terre via La Spezia' },
   },
@@ -404,8 +403,8 @@ export const florenceTransfers: FlorenceTransfer[] = [
 
 // ---------------------------------------------------------------------------
 // Hotels we drive to every week. Listed for convenience only: no partnership
-// is implied, and no hotel logo or photo is used without permission. Star
-// ratings to confirm: PLACEHOLDER(VERIFY:loc-florence-hotel-stars). Photos:
+// is implied, and no hotel logo or photo is used without permission. All six
+// are 5-star (confirmed by the owner, 2 Dec 2026). Photos:
 // PLACEHOLDER(IMG:loc-florence-hotel-{id}).
 
 export interface FlorenceHotel {
@@ -440,7 +439,7 @@ export const florenceHotels: FlorenceHotel[] = [
     area: { en: 'Piazza della Repubblica', it: 'Piazza della Repubblica' },
     note: {
       en: 'In the pedestrian core. We stop at the nearest permitted point and help with bags',
-      it: 'In area pedonale: ci fermiamo nel punto consentito più vicino e ti aiutiamo con i bagagli',
+      it: 'In area pedonale: ci fermiamo nel punto consentito più vicino e vi aiutiamo con i bagagli',
     },
     stars: 5,
     altKey: 'florence-hotel-savoy',
@@ -758,8 +757,8 @@ const it: FlorenceCopy = {
     ],
   },
   form: {
-    heading: 'Ricevi il preventivo per Firenze',
-    note: 'Dicci dove e quando. Ti rispondiamo con un prezzo fisso, di solito entro [[DATA:response-time]].',
+    heading: 'Ricevete il preventivo per Firenze',
+    note: 'Diteci dove e quando. Vi rispondiamo con un prezzo fisso, di solito entro [[DATA:response-time]].',
     pickup: 'Partenza',
     pickupPh: 'es. Aeroporto di Firenze FLR o hotel in Oltrarno',
     dropoff: 'Destinazione',
@@ -767,13 +766,13 @@ const it: FlorenceCopy = {
     date: 'Data',
     time: 'Ora',
     vehicle: 'Veicolo',
-    vehicleNone: 'Consigliacelo tu',
+    vehicleNone: 'Consigliatecelo voi',
     phone: 'Telefono',
     notes: 'Note',
     notesPh: 'Numero di volo o di treno, seggiolini, soste',
     returnTrip: 'Viaggio di ritorno',
-    returnHint: 'indica data e ora del ritorno nelle note',
-    submit: 'Ricevi il prezzo fisso',
+    returnHint: 'indicate data e ora del ritorno nelle note',
+    submit: 'Ricevete il prezzo fisso',
     submitNote: 'Per il preventivo non serve alcun pagamento.',
   },
   facts: {
@@ -790,31 +789,31 @@ const it: FlorenceCopy = {
   airports: {
     eyebrow: 'Arrivi',
     heading: 'Transfer aeroporto a Firenze e accoglienza in stazione',
-    lead: 'Quasi tutti arrivano a Firenze da uno dei tre aeroporti o dalla stazione centrale. Ti aspettiamo in ognuno di questi punti.',
+    lead: 'Quasi tutti arrivano a Firenze da uno dei tre aeroporti o dalla stazione centrale. Vi aspettiamo in ognuno di questi punti.',
     from: 'Da',
-    book: 'Prenota il ritiro',
-    more: 'Scopri tutti i [transfer dall’aeroporto di Firenze](todo:florence-airport-page)',
+    book: 'Prenotate il ritiro',
+    more: 'Scoprite tutti i [transfer dall’aeroporto di Firenze](todo:florence-airport-page)',
   },
   ztl: {
     eyebrow: 'Solo a Firenze',
-    heading: 'In auto nel centro di Firenze: la ZTL e dove ti lasciamo',
-    lead: 'Il centro storico di Firenze è una Zona a Traffico Limitato. Le telecamere multano ogni auto senza permesso, quindi ecco come ti portiamo vicino alla porta.',
+    heading: 'In auto nel centro di Firenze: la ZTL e dove vi lasciamo',
+    lead: 'Il centro storico di Firenze è una Zona a Traffico Limitato. Le telecamere multano ogni auto senza permesso, quindi ecco come vi portiamo vicino alla porta.',
     rulesHeading: 'Come gestiamo la ZTL',
     rules: [
       {
         icon: 'hotel' as IconName,
         title: 'Hotel dentro la ZTL?',
-        body: 'Molti hotel possono comunicare al Comune la targa dell’auto in arrivo. Ce ne occupiamo noi con l’hotel prima del tuo viaggio. [[VERIFY:loc-florence-ztl-hotels]]',
+        body: 'Molti hotel possono comunicare al Comune la targa dell’auto in arrivo. Ce ne occupiamo noi con l’hotel prima del vostro viaggio. [[VERIFY:loc-florence-ztl-hotels]]',
       },
       {
         icon: 'footprints' as IconName,
         title: 'Strade pedonali?',
-        body: 'Alcune vie intorno al Duomo e a Piazza della Signoria sono chiuse a tutte le auto. Ci fermiamo nel punto consentito più vicino e, se serve, l’autista ti porta i bagagli fino alla porta.',
+        body: 'Alcune vie intorno al Duomo e a Piazza della Signoria sono chiuse a tutte le auto. Ci fermiamo nel punto consentito più vicino e, se serve, l’autista vi porta i bagagli fino alla porta.',
       },
       {
         icon: 'signpost' as IconName,
-        title: 'Non sei sicuro?',
-        body: 'Scrivi l’indirizzo nel modulo e con il preventivo ti indichiamo il punto esatto di arrivo.',
+        title: 'Non siete sicuri?',
+        body: 'Scrivete l’indirizzo nel modulo e con il preventivo vi indichiamo il punto esatto di arrivo.',
       },
     ],
     areasHeading: 'I quartieri che serviamo ogni giorno',
@@ -835,24 +834,24 @@ const it: FlorenceCopy = {
     bags: 'valigie',
     bestFor: 'Ideale per',
     from: 'Da',
-    book: 'Prenota quest’auto',
+    book: 'Prenotate quest’auto',
   },
   destinations: {
     eyebrow: 'Da vedere',
     heading: 'Le ==mete imperdibili== di Firenze',
-    lead: 'I luoghi dove i nostri clienti ci chiedono più spesso di accompagnarli, con un consiglio per ciascuno. In primavera, in estate e nei weekend prenota i biglietti dei musei in anticipo.',
+    lead: 'I luoghi dove i nostri clienti ci chiedono più spesso di accompagnarli, con un consiglio per ciascuno. In primavera, in estate e nei weekend prenotate i biglietti dei musei in anticipo.',
   },
   trips: {
     eyebrow: 'Fuori città',
     heading: 'Gite in giornata e transfer da Firenze',
-    lead: 'Firenze è al centro della Toscana: borghi in collina, colline del vino e mare sono tutti entro due ore. Scegli un itinerario o crea il tuo con le soste che vuoi.',
+    lead: 'Firenze è al centro della Toscana: borghi in collina, colline del vino e mare sono tutti entro due ore. Scegliete un itinerario o create il vostro con le soste che volete.',
     tabsLabel: 'Viaggi da Firenze',
     tabTrips: 'Gite in giornata',
     tabTransfers: 'Transfer di sola andata',
-    tripsNote: 'L’autista ti aspetta',
+    tripsNote: 'L’autista vi aspetta',
     from: 'Da',
-    bookTrip: 'Prenota questa gita',
-    bookRoute: 'Prenota questa tratta',
+    bookTrip: 'Prenotate questa gita',
+    bookRoute: 'Prenotate questa tratta',
     routePage: 'Guida alla tratta',
     fromFlorence: 'Firenze – {to}',
     distance: 'Distanza',
@@ -863,7 +862,7 @@ const it: FlorenceCopy = {
     eyebrow: 'Perché visitarla',
     heading: 'Per cosa è famosa Firenze?',
     lead:
-      'Firenze è la culla del Rinascimento. In una città raccolta trovi il David di Michelangelo, la Venere di Botticelli, la cupola del Brunelleschi e i palazzi dei Medici, che tutto questo l’hanno finanziato. È famosa anche per la cucina e il vino toscani, la pelletteria, i gioielli d’oro sul Ponte Vecchio, la carta marmorizzata e le antiche profumerie. Quasi tutto è a mezz’ora a piedi, ed è per questo che tanti abbinano qualche giorno in città a gite nella campagna toscana.',
+      'Firenze è la culla del Rinascimento. In una città raccolta trovate il David di Michelangelo, la Venere di Botticelli, la cupola del Brunelleschi e i palazzi dei Medici, che tutto questo l’hanno finanziato. È famosa anche per la cucina e il vino toscani, la pelletteria, i gioielli d’oro sul Ponte Vecchio, la carta marmorizzata e le antiche profumerie. Quasi tutto è a mezz’ora a piedi, ed è per questo che tanti abbinano qualche giorno in città a gite nella campagna toscana.',
     chips: [
       { icon: 'palette' as IconName, label: 'Arte rinascimentale' },
       { icon: 'landmark' as IconName, label: 'Architettura' },
@@ -880,7 +879,7 @@ const it: FlorenceCopy = {
       {
         icon: 'tag' as IconName,
         title: 'Prezzo fisso, niente tassametro.',
-        body: 'Il prezzo del preventivo è quello che paghi, pedaggi e attesa del giorno inclusi. [[VERIFY:pricing-inclusions]]',
+        body: 'Il prezzo del preventivo è quello che pagate, pedaggi e attesa del giorno inclusi. [[VERIFY:pricing-inclusions]]',
       },
       {
         icon: 'map-pin' as IconName,
@@ -895,33 +894,33 @@ const it: FlorenceCopy = {
       {
         icon: 'clock' as IconName,
         title: 'Prenotazioni 24 ore su 24.',
-        body: 'Chiedi un preventivo a qualsiasi ora con il modulo o via email.',
+        body: 'Chiedete un preventivo a qualsiasi ora con il modulo o via email.',
       },
     ],
     videoNote: 'Video 16:9: ritiro, viaggio e arrivo, senza audio',
-    caption: 'Dagli arrivi alla porta del tuo hotel.',
+    caption: 'Dagli arrivi alla porta del vostro hotel.',
   },
   hotels: {
     eyebrow: 'Hotel',
     heading: 'I ==migliori hotel== di Firenze per un arrivo senza pensieri',
-    lead: 'Accompagniamo ospiti da e per questi hotel ogni settimana. Dicci dove alloggi e organizziamo l’arrivo con la reception.',
+    lead: 'Accompagniamo ospiti da e per questi hotel ogni settimana. Diteci dove alloggiate e organizziamo l’arrivo con la reception.',
     driverNote: 'Nota dell’autista',
     starsLabel: 'Hotel {n} stelle',
-    book: 'Prenota il transfer per questo hotel',
+    book: 'Prenotate il transfer per questo hotel',
     listNote: 'Elenco a puro titolo di comodità, senza alcuna partnership.',
   },
   nearby: {
     eyebrow: 'Nei dintorni',
-    heading: 'Scopri il resto della Toscana e oltre',
+    heading: 'Scoprite il resto della Toscana e oltre',
     lead: 'I nostri autisti coprono tutta la regione. Le pagine di queste città arriveranno presto.',
     soon: 'In arrivo',
-    hub: 'Scopri tutte le città che serviamo',
+    hub: 'Scoprite tutte le città che serviamo',
   },
   blog: {
     eyebrow: 'Blog di viaggio',
-    heading: 'Organizza il tuo viaggio a Firenze',
+    heading: 'Organizzate il vostro viaggio a Firenze',
     lead: 'Guide brevi e pratiche, scritte da chi percorre queste strade ogni giorno.',
-    read: 'Leggi la guida',
+    read: 'Leggete la guida',
     all: 'Tutte le guide su Firenze',
   },
   faq: {
@@ -938,7 +937,7 @@ const it: FlorenceCopy = {
       },
       {
         q: 'Un’auto può entrare nella ZTL di Firenze?',
-        a: 'Le auto private senza permesso non possono entrare nella ZTL negli orari di attivazione e le telecamere registrano ogni targa. Organizziamo l’arrivo con il tuo hotel prima del viaggio e, dove le auto non possono passare, ci fermiamo nel punto consentito più vicino e ti aiutiamo con i bagagli.',
+        a: 'Le auto private senza permesso non possono entrare nella ZTL negli orari di attivazione e le telecamere registrano ogni targa. Organizziamo l’arrivo con il vostro hotel prima del viaggio e, dove le auto non possono passare, ci fermiamo nel punto consentito più vicino e vi aiutiamo con i bagagli.',
       },
       {
         q: 'Un autista privato costa più di un taxi a Firenze?',
@@ -946,37 +945,37 @@ const it: FlorenceCopy = {
       },
       {
         q: 'Quali sono le gite in giornata più belle da Firenze in auto?',
-        a: 'Siena e San Gimignano, una giornata in cantina nel Chianti, Pisa e Lucca e la Val d’Orcia con Montepulciano e Pienza sono le più richieste. In auto puoi aggiungere luoghi che il treno non raggiunge, come borghi in collina e piccole cantine di famiglia.',
+        a: 'Siena e San Gimignano, una giornata in cantina nel Chianti, Pisa e Lucca e la Val d’Orcia con Montepulciano e Pienza sono le più richieste. In auto potete aggiungere luoghi che il treno non raggiunge, come borghi in collina e piccole cantine di famiglia.',
       },
       {
         q: 'Potete venirci a prendere alla stazione di Santa Maria Novella?',
-        a: 'Sì. Mandaci il numero del treno e l’autista ti aspetterà al binario per accompagnarti all’auto.',
+        a: 'Sì. Mandateci il numero del treno e l’autista vi aspetterà al binario per accompagnarvi all’auto.',
       },
       {
         q: 'Avete seggiolini per bambini?',
-        a: 'Sì, su richiesta e senza costi aggiuntivi [[VERIFY:child-seat-policy]]. Indica l’età dei bambini quando chiedi il preventivo.',
+        a: 'Sì, su richiesta e senza costi aggiuntivi [[VERIFY:child-seat-policy]]. Indicate l’età dei bambini quando chiedete il preventivo.',
       },
       {
         q: 'Potete portarci dal porto crociere di Livorno a Firenze e ritorno?',
-        a: 'Sì. Ti aspettiamo alla nave, ti portiamo a Firenze e pianifichiamo il rientro con un margine di tempo, così sei a bordo ben prima della partenza.',
+        a: 'Sì. Vi aspettiamo alla nave, vi portiamo a Firenze e pianifichiamo il rientro con un margine di tempo, così siete a bordo ben prima della partenza.',
       },
     ],
   },
   routeMap: {
     eyebrow: 'Firenze e il cuore della Toscana',
-    heading: 'Dove può portarti il tuo autista a Firenze',
+    heading: 'Dove può portarvi il vostro autista a Firenze',
     summary:
-      'Firenze è proprio al centro della Toscana: borghi in collina, terre del vino, mare e tre aeroporti sono tutti a portata di mano. Le linee tratteggiate mostrano i percorsi più prenotati dai nostri clienti, con distanza e tempo di guida abituali. Scegline uno, combinane più di uno o indicaci la tua tappa.',
+      'Firenze è proprio al centro della Toscana: borghi in collina, terre del vino, mare e tre aeroporti sono tutti a portata di mano. Le linee tratteggiate mostrano i percorsi più prenotati dai nostri clienti, con distanza e tempo di guida abituali. Sceglietene uno, combinatene più di uno o indicateci la vostra tappa.',
     footnote: 'Mappa illustrativa, non in scala. Distanze e tempi indicativi, variano con il traffico.',
-    cta: 'Ricevi il prezzo fisso per il tuo viaggio',
+    cta: 'Ricevete il prezzo fisso per il vostro viaggio',
   },
   cta: {
-    heading: 'Pronti al tuo arrivo a Firenze',
-    body: 'Mandaci volo, treno o indirizzo e ricevi un prezzo fisso per il tuo transfer a Firenze, il ritiro in aeroporto o la gita in Toscana.',
-    book: 'Ricevi il prezzo fisso',
-    email: 'Scrivici',
+    heading: 'Pronti al vostro arrivo a Firenze',
+    body: 'Mandateci volo, treno o indirizzo e ricevete un prezzo fisso per il vostro transfer a Firenze, il ritiro in aeroporto o la gita in Toscana.',
+    book: 'Ricevete il prezzo fisso',
+    email: 'Scriveteci',
   },
-  bookNow: 'Prenota ora',
+  bookNow: 'Prenotate ora',
 };
 
 export const florenceCopy: Record<Lang, FlorenceCopy> = { en, it };

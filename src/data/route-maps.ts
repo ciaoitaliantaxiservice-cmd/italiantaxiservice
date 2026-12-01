@@ -63,7 +63,7 @@ export const routeMapUi: Record<
     legendRoute: 'Percorso richiesto',
     legendCar: 'La nostra auto in viaggio',
     legendPin: 'Destinazione',
-    swipe: 'Scorri per esplorare la mappa',
+    swipe: 'Scorrete per esplorare la mappa',
     listHeading: 'Percorsi da {hub}',
   },
 };

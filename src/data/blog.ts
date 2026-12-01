@@ -482,9 +482,9 @@ export const blogCityCopy: Record<BlogCity, Record<Lang, Record<'listHeading' | 
     },
     it: {
       listHeading: 'Guide su Firenze',
-      ctaHeading: 'Ti serve un autista a Firenze?',
-      ctaBody: 'Mandaci volo, treno o indirizzo e ricevi un unico prezzo fisso per il transfer a Firenze, il ritiro in aeroporto o la gita in Toscana.',
-      ctaButton: 'Ricevi il prezzo fisso',
+      ctaHeading: 'Vi serve un autista a Firenze?',
+      ctaBody: 'Mandateci volo, treno o indirizzo e ricevete un unico prezzo fisso per il transfer a Firenze, il ritiro in aeroporto o la gita in Toscana.',
+      ctaButton: 'Ricevete il prezzo fisso',
       ctaCity: 'Transfer a Firenze',
       related: 'Altre guide su Firenze',
     },

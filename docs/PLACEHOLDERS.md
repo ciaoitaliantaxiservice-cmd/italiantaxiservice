@@ -134,7 +134,6 @@ into JSON-LD.
 | pricing-inclusions | VERIFY | What the fixed quote includes (tolls, waiting on the day) | open |
 | loc-florence-video | IMG | 16:9 pickup, ride and drop-off video, no sound | open |
 | loc-florence-hotel-{four-seasons, st-regis, savoy, portrait, helvetia-bristol, villa-san-michele} | IMG | Hotel photos you have the right to use (no logos) | open |
-| loc-florence-hotel-stars | VERIFY | Star ratings of the six hotels (shown as 5 stars each) | open |
 | child-seat-policy | VERIFY | Child seats on request and free of charge (FAQ, Pisa Airport guide) | open |
 
 ## Blog: `/en/blog/` and `/it/blog/`
