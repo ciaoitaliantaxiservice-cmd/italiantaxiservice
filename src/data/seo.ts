@@ -81,10 +81,10 @@ export const meta: Record<RouteKey, MetaByLang> = {
       h1: 'Contact us',
     },
     it: {
-      title: 'Contattaci: email e assistenza 24/7 | Ciao Italian Taxi Service',
+      title: 'Contattateci: email e assistenza 24/7 | Ciao Italian Taxi Service',
       description:
-        'Contatta Ciao Italian Taxi Service: scriveteci con il modulo o all’indirizzo info@ o booking@, e vi rispondiamo per iscritto, 24 ore su 24, tutti i giorni.',
-      h1: 'Contattaci',
+        'Contattate Ciao Italian Taxi Service: scriveteci con il modulo o a info@ o booking@, e vi rispondiamo per iscritto, 24 ore su 24, tutti i giorni.',
+      h1: 'Contattateci',
     },
   },
   /** The quote form's page: the wording the contact page carried until 25 Nov 2026. */

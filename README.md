@@ -124,7 +124,7 @@ checked by diffing the builds):
 | Home, "How a booking goes", step 1 | "...or a WhatsApp message" is now "...or a short email" (IT: "...o con una breve email") |
 | Quote form, phone label | "Phone or WhatsApp number" is now "Phone number" (IT: "Telefono") |
 | Quote form, not-connected notice | points at email only |
-| Buttons | "Email us" / "Scrivici" replaces "WhatsApp" and the written-out address in the utility bar, hero, CTA band and sticky bar |
+| Buttons | "Email us" / "Scriveteci" replaces "WhatsApp" and the written-out address in the utility bar, hero, CTA band and sticky bar |
 
 **How the keywords are used.** "taxi", "24 hour taxi" and "taxi aeroporto
 Fiumicino" appear only as what a visitor searches for ("Skip the airport taxi
@@ -776,7 +776,7 @@ grep -rn '\[\[' src/
 - **Emails.** info@ciaoitaliantaxiservice.com for general enquiries and
   booking@ciaoitaliantaxiservice.com for bookings, both clickable `mailto:`
   links in the footer and on the contact page, and in the JSON-LD. Every
-  "Email us" / "Scrivici" button (utility bar, hero, CTA band, phone bar,
+  "Email us" / "Scriveteci" button (utility bar, hero, CTA band, phone bar,
   menu) opens info@.
 
 ---

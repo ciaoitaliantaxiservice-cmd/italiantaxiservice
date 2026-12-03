@@ -144,7 +144,7 @@ export const it = {
       carouselLabel: 'Zone servite',
       prev: 'Zone precedenti',
       next: 'Zone successive',
-      viewAll: 'Vedi tutte le zone servite',
+      viewAll: 'Vedete tutte le zone servite',
     },
 
     fleet: {
@@ -235,7 +235,7 @@ export const it = {
       message: 'Messaggio',
       counter: '{n} / 1500',
       consent: 'Acconsento all’uso di questi dati da parte di Ciao Italian Taxi Service per rispondermi.',
-      submit: 'Invia il messaggio',
+      submit: 'Inviate il messaggio',
       optional: 'facoltativo',
       errors: {
         firstName: 'Inserite il vostro nome.',
@@ -250,7 +250,7 @@ export const it = {
       success: 'Grazie, vi risponderemo entro [[TEXT:contact-response-time]].',
       failed: 'Ci dispiace, il messaggio non è stato inviato. Riprovate tra poco oppure scriveteci a',
       tooMany: 'Avete inviato diversi messaggi nell’ultima ora. Riprovate più tardi oppure scriveteci a',
-      verify: 'Il controllo di sicurezza non è stato completato. Attendete un istante e premete di nuovo “Invia il messaggio”.',
+      verify: 'Il controllo di sicurezza non è stato completato. Attendete un istante e premete di nuovo “Inviate il messaggio”.',
       unconfigured: 'Il modulo non è ancora collegato. Scriveteci a',
     },
     cards: {
@@ -261,7 +261,7 @@ export const it = {
       addressHeading: 'Indirizzo',
       quoteHeading: 'Vi serve un preventivo?',
       quoteBody: 'Per un prezzo fisso su un transfer, inviateci tratta e data con il modulo di preventivo.',
-      quoteCta: 'Richiedi un preventivo',
+      quoteCta: 'Richiedete un preventivo',
     },
     why: {
       eyebrow: 'Perché scriverci',
@@ -322,7 +322,7 @@ export const it = {
       cardTitle: 'Transfer da Fiumicino e Ciampino',
       cardBody:
         'Al posto della fila per il taxi all’aeroporto di Fiumicino, l’autista vi aspetta agli arrivi con un cartello col vostro nome, segue il volo e vi porta fino a destinazione.',
-      cardCta: 'Richiedi un preventivo',
+      cardCta: 'Richiedete un preventivo',
       mapLabel: 'Mappa dell’Italia con le città e gli aeroporti serviti',
       citiesLabel: 'Le città che serviamo',
       airportsLabel: 'Gli aeroporti che serviamo',
@@ -356,7 +356,7 @@ export const it = {
     returnHint: 'indicate data e ora del ritorno nelle note',
     optional: 'facoltativo',
     required: 'obbligatorio',
-    submit: 'Invia la richiesta',
+    submit: 'Inviate la richiesta',
     consent:
       'Acconsento all’uso di questi dati da parte di Ciao Italian Taxi Service per preparare e inviare il preventivo.',
     errors: {

@@ -62,7 +62,7 @@ export const fleet: Vehicle[] = [
     name: { en: 'Mercedes-Benz E-Class', it: 'Mercedes-Benz Classe E' },
     tier: { en: 'Business saloon', it: 'Berlina business' },
     formValue: 'Mercedes-Benz E-Class (or similar)',
-    cta: { en: 'Book the E-Class', it: 'Prenota la Classe E' },
+    cta: { en: 'Book the E-Class', it: 'Prenotate la Classe E' },
     categories: ['individual', 'groups', 'events'],
     description: {
       en: 'The all-rounder of our premium fleet. Comfortable for three hours on the autostrada, discreet outside a hotel or a client’s office, and with a boot that takes proper holiday luggage.',
@@ -85,7 +85,7 @@ export const fleet: Vehicle[] = [
     name: { en: 'BMW 5 Series', it: 'BMW Serie 5' },
     tier: { en: 'Business saloon', it: 'Berlina business' },
     formValue: 'BMW 5 Series (or similar)',
-    cta: { en: 'Book the 5 Series', it: 'Prenota la Serie 5' },
+    cta: { en: 'Book the 5 Series', it: 'Prenotate la Serie 5' },
     categories: ['individual', 'groups'],
     description: {
       en: 'A business saloon with a calm, composed ride and a cabin that stays quiet at motorway speed. A strong pick for the longer runs, like Milan to the lakes or Rome to Florence.',
@@ -108,7 +108,7 @@ export const fleet: Vehicle[] = [
     name: { en: 'Mercedes-Benz S-Class', it: 'Mercedes-Benz Classe S' },
     tier: { en: 'First-class saloon', it: 'Berlina di rappresentanza' },
     formValue: 'Mercedes-Benz S-Class (or similar)',
-    cta: { en: 'Book the S-Class', it: 'Prenota la Classe S' },
+    cta: { en: 'Book the S-Class', it: 'Prenotate la Classe S' },
     categories: ['individual', 'events'],
     description: {
       en: 'Our flagship saloon: a quiet, spacious rear cabin made for working, resting or simply watching Italy go by. It is the car we send when the journey should feel like part of the stay.',
@@ -131,7 +131,7 @@ export const fleet: Vehicle[] = [
     name: { en: 'BMW 7 Series', it: 'BMW Serie 7' },
     tier: { en: 'First-class saloon', it: 'Berlina di rappresentanza' },
     formValue: 'BMW 7 Series (or similar)',
-    cta: { en: 'Book the 7 Series', it: 'Prenota la Serie 7' },
+    cta: { en: 'Book the 7 Series', it: 'Prenotate la Serie 7' },
     categories: ['individual', 'events'],
     description: {
       en: 'A first-class saloon with generous rear legroom and a hushed cabin, for the guest who wants to arrive rested. Equally at home at a gala dinner or after an overnight flight.',
@@ -154,7 +154,7 @@ export const fleet: Vehicle[] = [
     name: { en: 'Mercedes-Benz V-Class', it: 'Mercedes-Benz Classe V' },
     tier: { en: 'Luxury van', it: 'Van di lusso' },
     formValue: 'Mercedes-Benz V-Class (or similar)',
-    cta: { en: 'Book the V-Class', it: 'Prenota la Classe V' },
+    cta: { en: 'Book the V-Class', it: 'Prenotate la Classe V' },
     categories: ['groups', 'events'],
     description: {
       en: 'A premium people carrier with facing seats and room for everyone’s luggage, so families and small groups travel together in one car instead of two. A favourite for ski trips, outlet days and Fashion Week teams.',

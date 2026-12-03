@@ -444,7 +444,7 @@ const it: RomeCopy = {
     notesPh: 'Numero di volo, seggiolini, soste',
     returnTrip: 'Viaggio di ritorno',
     returnHint: 'indicate data e ora del ritorno nelle note',
-    submit: 'Ricevi il prezzo fisso',
+    submit: 'Ricevete il prezzo fisso',
   },
   fleet: {
     eyebrow: 'Flotta',
@@ -456,7 +456,7 @@ const it: RomeCopy = {
     childSeat: 'Seggiolino su richiesta',
     bestFor: 'Ideale per',
     from: 'Da',
-    book: 'Prenota questo veicolo',
+    book: 'Prenotate questo veicolo',
     similar: 'Ogni auto è il modello indicato o un modello premium equivalente della stessa categoria.',
   },
   airports: {
@@ -464,7 +464,7 @@ const it: RomeCopy = {
     heading: 'Transfer dagli aeroporti di Roma',
     lead: 'L’autista segue l’arrivo e vi aspetta con un cartello col vostro nome: negli aeroporti, al porto crociere e a Termini.',
     fare: 'Tariffa fissa',
-    book: 'Prenota il ritiro',
+    book: 'Prenotate il ritiro',
   },
   routes: {
     eyebrow: 'Tra città',
@@ -473,7 +473,7 @@ const it: RomeCopy = {
     distance: 'Distanza',
     time: 'Tempo indicativo',
     from: 'Da',
-    book: 'Prenota',
+    book: 'Prenotate',
     note: 'Tempi di guida tipici con traffico normale. Calcolate un margine nelle ore di punta e nei weekend estivi.',
   },
   nearby: {
@@ -494,7 +494,7 @@ const it: RomeCopy = {
     ],
     estimateTitle: 'Preventivo rapido',
     estimateBody: 'Inviate la tratta con il modulo e ricevete un unico prezzo fisso, prima di impegnarvi.',
-    estimateCta: 'Chiedi il preventivo',
+    estimateCta: 'Chiedete il preventivo',
     videoNote: 'Video di presentazione, 16:9 (in arrivo)',
   },
   destinations: {
@@ -511,7 +511,7 @@ const it: RomeCopy = {
     lead: 'Alloggiate in uno di questi? Ditecelo e l’indirizzo viene inserito per voi. Elenco a puro titolo di comodità, senza alcuna partnership.',
     type: 'Hotel',
     starsLabel: 'Hotel {n} stelle',
-    book: 'Prenota il taxi per questo hotel',
+    book: 'Prenotate il taxi per questo hotel',
     prev: 'Hotel precedenti',
     next: 'Hotel successivi',
     label: 'I migliori hotel di Roma',
@@ -532,7 +532,7 @@ const it: RomeCopy = {
     eyebrow: 'Blog di viaggio',
     heading: 'Blog di viaggio su Roma',
     lead: 'Guide pratiche per arrivare a Roma e muoversi in città.',
-    read: 'Leggi la guida',
+    read: 'Leggete la guida',
     all: 'Tutte le guide su Roma',
   },
   faq: {
@@ -572,9 +572,9 @@ const it: RomeCopy = {
   cta: {
     heading: 'Prenotate il vostro taxi a Roma',
     body: 'Inviateci tratta e data del viaggio: rispondiamo con un unico prezzo fisso, pedaggi e attesa inclusi.',
-    book: 'Prenota ora',
+    book: 'Prenotate ora',
   },
-  bookNow: 'Prenota ora',
+  bookNow: 'Prenotate ora',
 };
 
 export const romeCopy: Record<Lang, RomeCopy> = { en, it };

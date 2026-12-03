@@ -457,7 +457,7 @@ const it: MilanCopy = {
     notesPh: 'Numero di volo, seggiolini, soste',
     returnTrip: 'Viaggio di ritorno',
     returnHint: 'indicate data e ora del ritorno nelle note',
-    submit: 'Ricevi il prezzo fisso',
+    submit: 'Ricevete il prezzo fisso',
   },
   fleet: {
     eyebrow: 'Flotta premium',
@@ -469,7 +469,7 @@ const it: MilanCopy = {
     childSeat: 'Seggiolino su richiesta',
     bestFor: 'Ideale per',
     from: 'Da',
-    book: 'Prenota quest’auto',
+    book: 'Prenotate quest’auto',
     similar: 'Ogni auto è il modello indicato o un modello premium equivalente della stessa categoria.',
   },
   airports: {
@@ -477,7 +477,7 @@ const it: MilanCopy = {
     heading: 'Taxi dagli aeroporti di Milano',
     lead: 'Un transfer dall’aeroporto con autista che segue il volo, vi aspetta agli arrivi con il vostro nome e vi porta fino alla porta. Anche da Bergamo Orio al Serio.',
     fare: 'Tariffa fissa per il centro di Milano',
-    book: 'Prenota il ritiro',
+    book: 'Prenotate il ritiro',
   },
   routes: {
     eyebrow: 'Fuori città',
@@ -486,7 +486,7 @@ const it: MilanCopy = {
     distance: 'Distanza',
     time: 'Tempo indicativo',
     from: 'Da',
-    book: 'Prenota',
+    book: 'Prenotate',
     note: 'Tempi di guida tipici con traffico normale. Calcolate un margine nelle ore di punta, il venerdì sera e nei weekend estivi verso i laghi. Lugano è in Svizzera: portate passaporto o carta d’identità.',
   },
   nearby: {
@@ -507,7 +507,7 @@ const it: MilanCopy = {
     ],
     estimateTitle: 'Preventivo rapido',
     estimateBody: 'Inviate la tratta e ricevete un unico prezzo fisso, prima di impegnarvi.',
-    estimateCta: 'Chiedi il preventivo',
+    estimateCta: 'Chiedete il preventivo',
     videoNote: 'Video di presentazione, 16:9 (in arrivo)',
   },
   destinations: {
@@ -521,7 +521,7 @@ const it: MilanCopy = {
     heading: 'I ==migliori hotel== di Milano',
     lead: 'Alloggiate in uno di questi? Premete il pulsante e l’indirizzo viene inserito per voi. Elenco a puro titolo di comodità, senza alcuna partnership.',
     starsLabel: 'Hotel {n} stelle',
-    book: 'Prenota l’auto per questo hotel',
+    book: 'Prenotate l’auto per questo hotel',
     label: 'I migliori hotel di Milano',
   },
   visit: {
@@ -558,7 +558,7 @@ const it: MilanCopy = {
     eyebrow: 'Blog di viaggio',
     heading: 'Guide di viaggio su Milano',
     lead: 'Come prendere un taxi a Milano, i transfer dagli aeroporti a confronto, le tariffe spiegate e le gite più belle in auto.',
-    read: 'Leggi la guida',
+    read: 'Leggete la guida',
     all: 'Tutte le guide di viaggio',
     featured: 'Da leggere prima',
   },
@@ -605,9 +605,9 @@ const it: MilanCopy = {
   cta: {
     heading: 'Prenotate il vostro transfer a Milano',
     body: 'Inviateci tratta e data del viaggio: rispondiamo con un unico prezzo fisso, pedaggi e attesa inclusi.',
-    book: 'Prenota ora',
+    book: 'Prenotate ora',
   },
-  bookNow: 'Prenota ora',
+  bookNow: 'Prenotate ora',
 };
 
 export const milanCopy: Record<Lang, MilanCopy> = { en, it };
