@@ -6330,3 +6330,459 @@ picture.fleet__photo,
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Homepage hero, dark (src/components/sections/HomeBody.tsx, 3 Dec 2026).
+   Scoped to .hero--dark, so the About page's light .hero is unchanged. The
+   trust strip below continues the same ground (.trust-strip--dark).
+   ========================================================================== */
+
+.hero--dark {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--s-14) var(--s-16);
+  color: var(--c-white);
+  background:
+    radial-gradient(56rem 28rem at 6% -12%, rgb(92 196 140 / 0.16), transparent 62%),
+    radial-gradient(36rem 24rem at 104% 108%, rgb(205 33 42 / 0.13), transparent 60%),
+    linear-gradient(172deg, var(--c-notte) 0%, var(--c-notte-soft) 100%);
+}
+
+/* A faint diagonal texture over the gradient, so the ground is not flat. */
+.hero--dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(244 245 240 / 0.03) 0 1px,
+    transparent 1px 14px
+  );
+  pointer-events: none;
+}
+
+.hero--dark :focus-visible {
+  outline-color: var(--c-verde-chiaro);
+}
+
+/* The tricolore as a thin rule above the label. */
+.hero--dark .hero__eyebrow {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+  color: var(--c-verde-chiaro);
+}
+
+.hero--dark .hero__eyebrow .tricolore {
+  width: 3.5rem;
+}
+
+.hero--dark .tricolore span:nth-child(2) {
+  border: 0;
+}
+
+.hero--dark h1 {
+  color: var(--c-bianco);
+}
+
+.hero__accent {
+  font-style: italic;
+  color: var(--c-verde-chiaro);
+}
+
+.hero--dark .lead {
+  color: var(--c-text-dark-bg);
+}
+
+.hero--dark .hero__trust {
+  color: var(--c-bianco);
+}
+
+.hero--dark .hero__trust svg {
+  color: var(--c-verde-chiaro);
+}
+
+/* The photo in a rounded, bordered card, with a caption chip floating on it. */
+.hero--dark .hero__media {
+  position: relative;
+}
+
+.hero__frame {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgb(244 245 240 / 0.18);
+  border-radius: calc(var(--radius) * 3);
+  box-shadow:
+    0 0 0 6px rgb(244 245 240 / 0.04),
+    0 32px 64px -32px rgb(0 0 0 / 0.65);
+}
+
+.hero__chip {
+  position: absolute;
+  left: var(--s-4);
+  bottom: var(--s-4);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  max-width: calc(100% - 2 * var(--s-4));
+  margin: 0;
+  padding: var(--s-2) var(--s-5) var(--s-2) var(--s-2);
+  background: rgb(255 255 255 / 0.96);
+  color: var(--c-carbone);
+  border-radius: 999px;
+  box-shadow: var(--shadow-lift);
+  font-size: var(--t-small);
+  line-height: 1.35;
+}
+
+.hero__chip-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--c-verde-profondo);
+  color: var(--c-white);
+}
+
+.hero__chip strong {
+  display: block;
+  font-weight: 700;
+}
+
+.hero__chip strong + span {
+  color: var(--c-pietra);
+}
+
+@media (min-width: 64rem) {
+  .hero__chip {
+    left: calc(-1 * var(--s-6));
+    bottom: var(--s-10);
+  }
+}
+
+/* The four reasons, on the hero's ground, split by thin dividers. */
+.trust-strip--dark {
+  background: var(--c-notte-soft);
+  border-top: 1px solid rgb(244 245 240 / 0.1);
+  border-bottom: 0;
+  color: var(--c-white);
+}
+
+.trust-strip--dark svg {
+  color: var(--c-verde-chiaro);
+}
+
+.trust-strip--dark .trust-strip__title {
+  color: var(--c-white);
+}
+
+.trust-strip--dark li p {
+  color: var(--c-text-dark-bg);
+}
+
+.trust-strip--dark li + li {
+  padding-top: var(--s-8);
+  border-top: 1px solid rgb(244 245 240 / 0.14);
+}
+
+@media (min-width: 48rem) {
+  .trust-strip--dark ul {
+    column-gap: 0;
+  }
+
+  .trust-strip--dark li,
+  .trust-strip--dark li + li {
+    padding: 0 var(--s-8);
+    border-top: 0;
+    border-left: 1px solid rgb(244 245 240 / 0.14);
+  }
+
+  .trust-strip--dark li:nth-child(2n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .trust-strip--dark li:nth-child(2n + 1) {
+    padding-left: var(--s-8);
+    border-left: 1px solid rgb(244 245 240 / 0.14);
+  }
+
+  .trust-strip--dark li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .trust-strip--dark li:last-child {
+    padding-right: 0;
+  }
+}
+
+/* ==========================================================================
+   Homepage: "Browse Italy's top attractions" (TopAttractions.tsx).
+   Three cards in view on desktop, two on tablets, one on phones; the
+   buttons and dots come from CarouselScript.
+   ========================================================================== */
+
+.attr__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: var(--s-6);
+  margin: 0;
+  padding: var(--s-1) 0 var(--s-4);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.attr__track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .attr__track {
+    grid-auto-columns: calc((100% - var(--s-6)) / 2);
+  }
+}
+
+@media (min-width: 64rem) {
+  .attr__track {
+    grid-auto-columns: calc((100% - 2 * var(--s-6)) / 3);
+  }
+}
+
+.attr-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: calc(var(--radius) * 2);
+  box-shadow: var(--shadow-soft);
+  transition:
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.attr-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.attr-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--c-placeholder);
+}
+
+.attr-card__media picture,
+.attr-card__media img,
+.attr-card__media .img-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.attr-card__media img {
+  transition: transform 600ms var(--ease);
+}
+
+.attr-card:hover .attr-card__media img {
+  transform: scale(1.04);
+}
+
+/* The location badge, bottom left (an image placeholder's tag sits top left). */
+.attr-card__place {
+  position: absolute;
+  left: var(--s-4);
+  bottom: var(--s-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-1) var(--s-3) var(--s-1) var(--s-2);
+  background: rgb(255 255 255 / 0.95);
+  color: var(--c-verde-profondo);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  font-size: var(--t-fine);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.attr-card__place .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.attr-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-6) var(--s-6);
+}
+
+.attr-card__name {
+  font-family: var(--font-sans);
+  font-size: var(--t-lead);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.attr-card__line {
+  font-size: var(--t-small);
+  line-height: 1.571;
+  color: var(--c-pietra);
+}
+
+.attr-card__rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  margin: 0;
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+}
+
+.attr-card__rating strong {
+  color: var(--c-carbone);
+}
+
+/* Five stars, filled to the rating (4.7 fills 94% of the row). */
+.attr-stars {
+  position: relative;
+  display: inline-flex;
+}
+
+.attr-stars__base,
+.attr-stars__fill {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.attr-stars__base {
+  color: var(--c-border);
+}
+
+.attr-stars__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--c-verde-felce);
+  white-space: nowrap;
+}
+
+.attr-stars .icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.attr-card__foot {
+  margin: auto 0 0;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-border);
+}
+
+/* The whole card opens the link. */
+.attr-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 700;
+  color: var(--c-verde-profondo);
+  text-decoration: none;
+}
+
+.attr-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.attr-card__link .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform var(--dur) var(--ease);
+}
+
+.attr-card:hover .attr-card__link {
+  text-decoration: underline;
+}
+
+.attr-card:hover .attr-card__link .icon {
+  transform: translateX(3px);
+}
+
+/* Dot pagination (any carousel with [data-carousel-dots]). Each dot is a
+   24px target around a 10px mark; the current page's mark is a bar. */
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--s-1);
+  min-height: 1.5rem;
+  margin-top: var(--s-4);
+}
+
+.carousel__dot {
+  display: grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.carousel__dot::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: var(--c-border-input);
+  transition:
+    width var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.carousel__dot[aria-current='true']::before {
+  width: 1.75rem;
+  background: var(--c-verde-profondo);
+}
+
+.attr__source {
+  margin-top: var(--s-3);
+  text-align: center;
+  font-size: var(--t-fine);
+  color: var(--c-pietra);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attr-card,
+  .attr-card__media img,
+  .attr-card__link .icon {
+    transition: none;
+  }
+
+  .attr-card:hover,
+  .attr-card:hover .attr-card__media img {
+    transform: none;
+  }
+}

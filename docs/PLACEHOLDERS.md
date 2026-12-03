@@ -35,6 +35,28 @@ Each photo's alt text (EN and IT) is already written in
 Put the file in `src/assets/` under the key from that table, for example
 `rome-service-area-colosseum.webp`.
 
+## Homepage: "Browse Italy's top attractions" / "Le migliori attrazioni d’Italia"
+
+Pages: `/en/` and `/it/`. Data in `src/data/attractions.ts`. Photo keys and
+alt text: `content/image-alt-text.md`, "Pending photos (homepage attractions)".
+
+| ID | Type | What's needed | Where to fill it | Status |
+|---|---|---|---|---|
+| home-attr-st-marks | IMG | St Mark’s Square, Venice | `photo` in `src/data/attractions.ts` | open |
+| home-attr-leaning-tower | IMG | The Leaning Tower, Piazza dei Miracoli | same | open |
+| home-attr-capri | IMG | Capri: the Faraglioni or the Blue Grotto | same | open |
+| home-attr-uffizi | IMG | The Uffizi Gallery, Florence | same | open |
+| home-attr-pompeii | IMG | The ruins of Pompeii with Vesuvius | same | open |
+| home-attr-trevi | IMG | The Trevi Fountain, Rome | same | open |
+| home-attr-vatican-museums | IMG | The Vatican Museums | same | open |
+| home-attr-capri-rating | VERIFY | Google Maps rating and review count of the place itself (the figure supplied, 3.9 from 100 reviews, is a boat tour’s rating) | `rating`, `reviews` in `src/data/attractions.ts` | open |
+| home-attr-uffizi-rating | VERIFY | Google Maps rating and review count of the Uffizi Gallery (the figure supplied, 4.0 from 48, is a guided tour’s) | same | open |
+| home-attr-pompeii-rating | VERIFY | Google Maps rating and review count of the Pompeii archaeological park (the figure supplied, 4.8 from 1.7K, is a day tour’s) | same | open |
+
+The Colosseum and Duomo di Milano cards use the Rome and Milan location
+photos. Ratings shown are Google Maps figures supplied by the owner on
+3 Dec 2026; refresh them now and then.
+
 ## The premium fleet (homepage "Vehicle types", Rome and Milan fleet sections, both booking forms)
 
 Pages: `/en/`, `/it/`, the Rome page and the Milan page. One shared fleet

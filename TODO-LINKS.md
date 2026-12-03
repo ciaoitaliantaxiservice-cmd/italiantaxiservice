@@ -19,8 +19,10 @@ spot is marked `// TODO: link … page when created`.
 
 ## Rome page: "Top destinations in Rome" (`romeDestinations`)
 
-No URL pattern for sight pages exists in the playbook yet; decide one before
-building them (for example a blog guide per sight).
+Sight pages now have a URL pattern (3 Dec 2026, see "Homepage: Browse
+Italy's top attractions" below): `/en/attractions/{sight}-{city}/` and
+`/it/attrazioni/{luogo}-{citta}/`. Use the same slugs here when the pages
+exist (Colosseum and Trevi Fountain already have theirs).
 
 | Destination | Status |
 |---|---|
@@ -115,3 +117,31 @@ The route and airport hubs (`/en/routes/`, `/en/airport-transfers/` and
 their IT versions) must go live first (playbook §2.2: children never exist
 without their hub). The homepage "Where We Serve" links to Lake Como, Pisa,
 Bologna and Verona are tracked in `docs/PLACEHOLDERS.md`.
+
+## Homepage: "Browse Italy's top attractions" (`src/components/sections/TopAttractions.tsx`, data in `src/data/attractions.ts` → `attractions`)
+
+URL pattern for attraction pages (decided 3 Dec 2026, playbook §2.2):
+`/en/attractions/{sight}-{city}/` and `/it/attrazioni/{luogo}-{citta}/`.
+
+These cards do **not** use `href="#"`. Until its page exists, each card links
+to the closest page that does (the "Links to now" column). The swap is
+automatic: `attractionHref()` links to the final URL as soon as a page with
+that path is in the registry (`src/data/pages.ts`). So building the page is
+enough; then delete its row here. To send a card somewhere else meanwhile,
+change its `fallback` in `src/data/attractions.ts`.
+
+| Attraction | EN page to create | IT page to create | Links to now |
+|---|---|---|---|
+| Colosseum, Forum & Palatine Hill | `/en/attractions/colosseum-rome/` | `/it/attrazioni/colosseo-roma/` | Rome page |
+| St Mark's Square | `/en/attractions/st-marks-square-venice/` | `/it/attrazioni/piazza-san-marco-venezia/` | Venice page (noindex stub) |
+| Leaning Tower of Pisa | `/en/attractions/leaning-tower-pisa/` | `/it/attrazioni/torre-di-pisa/` | Florence page |
+| Capri and the Blue Grotto | `/en/attractions/capri-blue-grotto/` | `/it/attrazioni/capri-grotta-azzurra/` | Amalfi Coast page (noindex stub) |
+| Uffizi Gallery | `/en/attractions/uffizi-gallery-florence/` | `/it/attrazioni/galleria-uffizi-firenze/` | Florence page |
+| Pompeii | `/en/attractions/pompeii-ruins/` | `/it/attrazioni/scavi-di-pompei/` | Guide "Best day trips from Rome by car" |
+| Trevi Fountain | `/en/attractions/trevi-fountain-rome/` | `/it/attrazioni/fontana-di-trevi-roma/` | Rome page |
+| Vatican Museums | `/en/attractions/vatican-museums/` | `/it/attrazioni/musei-vaticani/` | Rome page |
+| Duomo di Milano | `/en/attractions/milan-cathedral/` | `/it/attrazioni/duomo-di-milano/` | Milan page |
+
+Before building the first attraction page, add the attractions hub
+(`/en/attractions/`, `/it/attrazioni/`): the playbook's rule is that children
+never go live without their hub.

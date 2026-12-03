@@ -81,12 +81,15 @@ Reference brand values (only if you need to confirm the existing tokens, never t
 | Cross-border hub | `/en/cross-border-transfers/` | `/it/transfer-internazionali/` | | |
 | Cross-border route | `/en/cross-border-transfers/{from}-to-{to}/` | `/it/transfer-internazionali/{da}-{a}/` | `/en/cross-border-transfers/milan-to-lugano/` | `/it/transfer-internazionali/milano-lugano/` |
 | Static pages | existing | existing | `/en/about/`, `/en/contact/` | `/it/chi-siamo/`, `/it/contatti/` |
+| Attractions hub | `/en/attractions/` | `/it/attrazioni/` | | |
+| Attraction | `/en/attractions/{sight}-{city}/` | `/it/attrazioni/{luogo}-{citta}/` | `/en/attractions/colosseum-rome/` | `/it/attrazioni/colosseo-roma/` |
 
 Notes:
 
 - **Airport slug** = `{city}-{airport-name}`: `rome-fiumicino`, `rome-ciampino`, `milan-malpensa`, `milan-linate`, `venice-marco-polo`, `naples-capodichino`, `florence-peretola`, `pisa-galilei`. IT: `roma-fiumicino`, `milano-malpensa`, `venezia-marco-polo`, `napoli-capodichino`, `firenze-peretola`, `pisa-galilei`. Mention the IATA code (FCO, MXP, VCE...) in the H1/body, not the slug.
 - **Route direction:** create one page per direction **only** when there is unique content for both (different pickup logistics, different FAQs). Otherwise create the most-searched direction only, and mention the return trip on that page. Never make two near-identical pages.
 - **Airport vs route:** anything starting at an airport lives under airport transfers, not routes. Destinations that are both a location and an airport destination link to each other.
+- **Attraction slug** (added 3 Dec 2026) = `{sight}-{city}` in each language: `trevi-fountain-rome` / `fontana-di-trevi-roma`. Drop the city when the sight's name already places it: `vatican-museums` / `musei-vaticani`, `torre-di-pisa`. The homepage slider already uses these slugs (see TODO-LINKS.md).
 - **Ambiguous foreign names:** check before using an Italian exonym. "Monaco" in Italian means both Monaco and Munich; use `monaco-principato` vs `monaco-di-baviera` style slugs or choose clearer wording, and decide once.
 - Hubs list their children; children never exist without their hub being live.
 

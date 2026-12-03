@@ -7,6 +7,10 @@ export const en = {
   home: {
     heroLead:
       'One car, one driver, one agreed price. We arrange private transfers and chauffeured rides between Italian airports, cities and coastlines, so the travelling part of your trip stops being the part you worry about.',
+    /** The words of the H1 (seo.ts → meta.home.en.h1) set in green italics. */
+    heroAccent: 'across Italy',
+    /** The chip on the hero photo. Edit freely; keep the time in line with the routes table. */
+    heroChip: { title: 'Rome · Fiumicino airport transfer', meta: 'approx. 45 min' },
     heroTrust: [
       'Available 24/7',
       'Fixed quote before you book',

@@ -14,6 +14,7 @@
      --c-carbone        #1C1F1D  text (16.7:1 on white)
      --c-notte          #0F2A1E  dark bands
      --c-notte-deep     #0B2016  footer
+     --c-notte-soft     #143826  far end of the homepage hero gradient
      --c-pietra         #5A605C  secondary text (5.9:1 on Bianco)
 
    Corners use one radius, --radius (6px); set it to 0 for the concept's
@@ -34,6 +35,7 @@
   --c-pietra: #5a605c;
   --c-notte: #0f2a1e;
   --c-notte-deep: #0b2016;
+  --c-notte-soft: #143826;
 
   /* Lines and surfaces */
   --c-border: #dadcd5;

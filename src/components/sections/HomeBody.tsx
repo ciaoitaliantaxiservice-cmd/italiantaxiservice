@@ -3,6 +3,7 @@ import Icon from '../Icon';
 import CtaBand from '../CtaBand';
 import Tricolore from '../Tricolore';
 import ServiceAreas from './ServiceAreas';
+import TopAttractions from './TopAttractions';
 import Fleet from './Fleet';
 import { altFor } from '../../data/image-alt';
 import { t } from '../../data/content';
@@ -44,17 +45,30 @@ export default function HomeBody({ lang }: { lang: Lang }) {
 
   const heroAlt = altFor('private-chauffeur-transfer-italy', lang);
 
+  // The accent words of the H1 in green italics (the H1 text itself is unchanged).
+  const accentAt = h1.indexOf(c.heroAccent);
+  const heading =
+    accentAt < 0 ? (
+      h1
+    ) : (
+      <>
+        {h1.slice(0, accentAt)}
+        <em className="hero__accent">{c.heroAccent}</em>
+        {h1.slice(accentAt + c.heroAccent.length)}
+      </>
+    );
+
   return (
     <>
-      {/* Hero */}
-      <section className="hero">
+      {/* Hero: dark green, with the trust strip continuing it below. */}
+      <section className="hero hero--dark">
         <div className="wrap hero__grid">
           <div className="hero__col">
-            <p className="eyebrow">
+            <p className="eyebrow hero__eyebrow">
               <Tricolore />
               <span className="label">{labels.coverage}</span>
             </p>
-            <h1>{h1}</h1>
+            <h1>{heading}</h1>
             <p className="lead">{c.heroLead}</p>
 
             <div className="btn-row">
@@ -62,7 +76,7 @@ export default function HomeBody({ lang }: { lang: Lang }) {
                 <Icon name="tag" />
                 {l.getQuote}
               </a>
-              <a className="btn btn--outline" href={emailHref}>
+              <a className="btn btn--on-dark" href={emailHref}>
                 <Icon name="mail" />
                 {l.emailUs}
               </a>
@@ -81,14 +95,26 @@ export default function HomeBody({ lang }: { lang: Lang }) {
           <figure className="hero__media">
             {/* The chauffeur stands left of centre, so the crop is pulled left
                 to keep him and the open door in frame on narrow screens. */}
-            <HeroPhoto name="private-chauffeur-transfer-italy" alt={heroAlt} position="21% 50%" />
+            <div className="hero__frame">
+              <HeroPhoto name="private-chauffeur-transfer-italy" alt={heroAlt} position="21% 50%" />
+            </div>
+            {/* Editable: home.heroChip in content/en.ts and it.ts. */}
+            <p className="hero__chip">
+              <span className="hero__chip-icon" aria-hidden="true">
+                <Icon name="plane-landing" />
+              </span>
+              <span>
+                <strong>{c.heroChip.title}</strong>
+                <span>{c.heroChip.meta}</span>
+              </span>
+            </p>
           </figure>
         </div>
       </section>
 
       {/* Trust strip. The eyebrow and h2 are kept for the outline and screen
           readers but hidden visually. */}
-      <section className="trust-strip" aria-labelledby="why-heading">
+      <section className="trust-strip trust-strip--dark" aria-labelledby="why-heading">
         <div className="visually-hidden">
           <p>{labels.why}</p>
           <h2 id="why-heading">{c.whyHeading}</h2>
@@ -105,6 +131,8 @@ export default function HomeBody({ lang }: { lang: Lang }) {
           ))}
         </ul>
       </section>
+
+      <TopAttractions lang={lang} />
 
       {/* Services */}
       <section className="section" aria-labelledby="services-heading">

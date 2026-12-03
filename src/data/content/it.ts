@@ -12,6 +12,10 @@ export const it = {
   home: {
     heroLead:
       'Un’auto, un autista, una tariffa concordata prima di partire. Organizziamo transfer privati e servizi con autista fra aeroporti, città e coste italiane, con un preventivo scritto e nessun supplemento a sorpresa alla fine del viaggio.',
+    /** Le parole dell’H1 (seo.ts → meta.home.it.h1) in corsivo verde. */
+    heroAccent: 'in tutta Italia',
+    /** Il chip sulla foto dell’hero. Modificabile; il tempo resta in linea con la tabella delle tratte. */
+    heroChip: { title: 'Roma · transfer da Fiumicino', meta: 'circa 45 min' },
     heroTrust: [
       'Attivi 24 ore su 24',
       'Tariffa fissa concordata',

@@ -54,6 +54,21 @@ below in `src/assets/` and set `photo` in `src/data/service-areas.ts` or
 | `bmw-7-series-chauffeur-car` | A black BMW 7 Series saloon, seen from the front three-quarter angle. | Una berlina BMW Serie 7 nera, vista di tre quarti dal davanti. |
 | `mercedes-v-class-chauffeur-car` | A black Mercedes-Benz V-Class van with its sliding door open, showing the leather passenger seats. | Un van Mercedes-Benz Classe V nero con la porta scorrevole aperta, che lascia vedere i sedili in pelle. |
 
+## Pending photos (homepage attractions)
+
+For the "Browse Italy's top attractions" slider (`photo` in
+`src/data/attractions.ts`). Three slots can reuse photos already briefed
+elsewhere in this file: Leaning Tower → `pisa-service-area-leaning-tower`,
+Trevi Fountain → `rome-trevi-fountain`, Uffizi → `florence-uffizi-gallery-arno`.
+The others:
+
+| Key | English | Italiano |
+|---|---|---|
+| `venice-st-marks-square` | St Mark’s Basilica and the Campanile across St Mark’s Square in Venice, in early morning light. | La Basilica e il Campanile di San Marco sulla piazza, a Venezia, nella luce del primo mattino. |
+| `capri-faraglioni` | The three Faraglioni rocks rising from the clear blue sea off the coast of Capri. | I tre Faraglioni che emergono dal mare limpido al largo di Capri. |
+| `pompeii-ruins-vesuvius` | The columns of the Forum at Pompeii, with Mount Vesuvius on the horizon. | Le colonne del Foro di Pompei, con il Vesuvio all’orizzonte. |
+| `rome-vatican-museums-staircase` | The double spiral staircase of the Vatican Museums, seen from above. | La scala elicoidale a doppia spirale dei Musei Vaticani, vista dall’alto. |
+
 ## Pending photos (Rome page: fleet, destinations, hotels)
 
 Each photo must match its row (or the row is updated with it). File name = key.
