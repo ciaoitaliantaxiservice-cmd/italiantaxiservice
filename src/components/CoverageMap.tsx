@@ -21,7 +21,11 @@ import { coverageCities, coverageAirports, MAP_CENTER, MAP_ZOOM } from '../data/
 const NOSCRIPT_CSS =
   '<style>.coverage__map { display: none; } .coverage__lists { position: static; width: auto; height: auto; clip-path: none; white-space: normal; display: grid; gap: 1.5rem; margin-top: 2rem; color: #F4F5F0; } .coverage__lists h3 { color: #FFFFFF; }</style>';
 
-export default function CoverageMap({ lang }: { lang: Lang }) {
+/**
+ * `quoteHref`: where the card's button goes. The quote page links to its own
+ * form below; the contact page passes the quote page's URL.
+ */
+export default function CoverageMap({ lang, quoteHref = '#quote-form' }: { lang: Lang; quoteHref?: string }) {
   const c = t(lang).quote.coverage;
 
   const config = {
@@ -63,7 +67,7 @@ export default function CoverageMap({ lang }: { lang: Lang }) {
             </p>
             <h3>{c.cardTitle}</h3>
             <p>{c.cardBody}</p>
-            <a className="btn btn--primary" href="#quote-form">
+            <a className="btn btn--primary" href={quoteHref}>
               <Icon name="tag" />
               {c.cardCta}
             </a>

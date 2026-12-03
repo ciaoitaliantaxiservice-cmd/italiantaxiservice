@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import Icon from '../Icon';
 import Tricolore from '../Tricolore';
 import Breadcrumbs from '../Breadcrumbs';
+import CoverageMap from '../CoverageMap';
 import ContactForm from '../ContactForm';
 import Placeholders from '../Placeholders';
 import RichText from '../RichText';
@@ -14,8 +15,9 @@ import { site, emailHref, bookingHref } from '../../data/site.mjs';
 /**
  * The contact page (redesigned 25 Nov 2026). Section rhythm:
  *  1 dark hero (breadcrumbs, H1, intro) · 2 cream band: the message form in a
- *  white card overlapping the hero, info cards beside it · 3 "Why write to
- *  us" on a light tint · 4 a short FAQ on white.
+ *  white card overlapping the hero, info cards beside it · the coverage map
+ *  (Leaflet; also on the quote page) · 3 "Why write to us" on a light tint
+ *  · 4 a short FAQ on white.
  * The quote form has its own page (routes.quote); old links to
  * /contact/#quote-form or /contact/?vehicle=… are forwarded there.
  */
@@ -126,6 +128,10 @@ export default function ContactBody({ lang, crumbs }: { lang: Lang; crumbs: Crum
           </aside>
         </div>
       </section>
+
+      {/* Coverage map, restored 3 Dec 2026: it stood below the form here until
+          the 25 Nov redesign. Its quote button goes to the quote page. */}
+      <CoverageMap lang={lang} quoteHref={quoteHref} />
 
       {/* 3. Why write to us */}
       <section className="section ct-why" aria-labelledby="contact-why-heading">
