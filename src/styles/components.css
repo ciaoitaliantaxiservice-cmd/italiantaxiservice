@@ -6786,3 +6786,2105 @@ picture.fleet__photo,
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Venice page (src/components/sections/VeniceBody.tsx). Its own layouts,
+   built from the same tokens, and four Venice-only motifs (LagoonMotifs.tsx):
+   wave edges, ticket stubs with perforated edges, a drifting tide line under
+   the eyebrows, and a glass panel over the hero photo.
+   Motion: everything here is off under prefers-reduced-motion, and the
+   reveal is armed only by VeniceScript (data-motion="on"), so nothing is
+   hidden without script.
+   ========================================================================== */
+
+/* ---- Motifs ------------------------------------------------------------ */
+
+.wave-edge {
+  display: block;
+  width: 100%;
+  height: 2.25rem;
+  fill: currentColor;
+}
+
+@media (min-width: 48rem) {
+  .wave-edge {
+    height: 3.5rem;
+  }
+}
+
+.wave-edge--white {
+  color: var(--c-white);
+}
+
+.wave-edge--notte {
+  color: var(--c-notte);
+  /* Sit flush on the dark band below, with no hairline between. */
+  margin-bottom: -1px;
+}
+
+/* Tide line: a thin dotted line under the eyebrow that drifts slowly. */
+.eyebrow.tide {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.tide__line {
+  display: block;
+  width: 4.5rem;
+  height: 3px;
+  background-image: radial-gradient(circle, var(--c-verde-felce) 1.2px, transparent 1.6px);
+  background-size: 8px 3px;
+  background-repeat: repeat-x;
+  animation: vn-tide 3.2s linear infinite;
+}
+
+@keyframes vn-tide {
+  to {
+    background-position: 16px 0;
+  }
+}
+
+/* Glass: a translucent Bianco panel with a blur, for text over a photo. */
+.glass {
+  background: rgb(244 245 240 / 0.92);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgb(244 245 240 / 0.8);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+  }
+}
+
+/* Ticket: a stub and a body split by a perforated line, with a round notch
+   cut top and bottom where they meet. --notch-at is the stub's width. */
+.ticket {
+  --notch: 10px;
+  --notch-at: 7.5rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--notch-at) minmax(0, 1fr);
+  background: var(--c-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at var(--notch-at) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--notch-at) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at var(--notch-at) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--notch-at) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+.ticket__stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-3);
+  background: var(--c-notte);
+  border-radius: var(--radius) 0 0 var(--radius);
+  color: var(--c-verde-chiaro);
+  text-align: center;
+}
+
+/* The perforation: a dashed line down the join. */
+.ticket__stub::after {
+  content: '';
+  position: absolute;
+  top: var(--notch);
+  bottom: var(--notch);
+  right: -1px;
+  border-right: 2px dashed var(--c-border);
+}
+
+.ticket__code {
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--c-white);
+}
+
+.ticket__code--long {
+  font-size: 1.5rem;
+  letter-spacing: 0;
+}
+
+.ticket__facts {
+  font-size: var(--t-label);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--c-text-dark-bg);
+}
+
+.ticket__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-5) var(--s-5) var(--s-5) var(--s-6);
+}
+
+/* ---- Shared bits --------------------------------------------------------- */
+
+.vn-note {
+  margin-top: var(--s-5);
+}
+
+.vn-more {
+  margin-top: var(--s-6);
+}
+
+.vn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 700;
+}
+
+.vn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vn-chips li,
+.vn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  max-width: 100%;
+  margin: 0;
+  padding: 2px var(--s-3);
+  background: var(--c-bianco);
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  font-size: var(--t-fine);
+  font-weight: 600;
+  color: var(--c-carbone);
+}
+
+.vn-chips .icon,
+.vn-chip .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--c-verde-felce);
+}
+
+.vn-chips .vn-chip--free {
+  border-color: var(--c-verde-felce);
+}
+
+.vn-chip--soft {
+  margin-left: var(--s-2);
+  vertical-align: middle;
+  font-family: var(--font-sans);
+  font-size: var(--t-label);
+}
+
+/* ---- 1. Hero ------------------------------------------------------------- */
+
+.vn-hero {
+  position: relative;
+  background: var(--c-white);
+}
+
+.vn-hero__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--c-placeholder);
+}
+
+.vn-hero__media picture,
+.vn-hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 50%;
+}
+
+.vn-hero__wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+}
+
+.vn-hero__inner {
+  position: relative;
+  margin-top: calc(-1 * var(--s-6));
+}
+
+.vn-hero__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-6) var(--s-5);
+}
+
+.vn-hero__crumbs.breadcrumbs {
+  padding: 0;
+  background: transparent;
+  border-bottom: 0;
+}
+
+.vn-hero__crumbs .wrap {
+  padding-inline: 0;
+}
+
+.vn-hero__panel h1 {
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+}
+
+.vn-hero__lead {
+  max-width: 44rem;
+  font-size: var(--t-lead);
+  line-height: 1.556;
+  color: var(--c-carbone);
+}
+
+.vn-hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+
+.vn-hero__trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.vn-hero__trust .icon {
+  color: var(--c-verde-felce);
+}
+
+/* From 64rem the photo fills the hero and the glass panel floats over its
+   lower left, leaving room at the foot for the boarding-pass bar. */
+@media (min-width: 64rem) {
+  .vn-hero {
+    display: grid;
+    min-height: 44rem;
+    align-items: end;
+  }
+
+  .vn-hero__media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .vn-hero__media img {
+    object-position: 62% 40%;
+  }
+
+  .vn-hero__inner {
+    margin-top: 0;
+    padding-top: var(--s-20);
+    padding-bottom: var(--s-22);
+  }
+
+  .vn-hero__panel {
+    max-width: 44rem;
+    padding: var(--s-8);
+  }
+}
+
+/* ---- The boarding-pass booking bar --------------------------------------- */
+
+.vn-pass {
+  position: relative;
+  z-index: 2;
+  margin-top: var(--s-6);
+}
+
+@media (min-width: 64rem) {
+  .vn-pass {
+    margin-top: calc(-1 * var(--s-16));
+  }
+}
+
+.bookbar--pass {
+  border-width: 0;
+  border-top: 4px solid var(--c-verde-felce);
+}
+
+.pass__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.pass__row .field,
+.pass__grid .field {
+  min-width: 0;
+}
+
+.pass__go .bookbar__submit {
+  width: 100%;
+  min-height: 52px;
+}
+
+@container quote-form (min-width: 30rem) {
+  .pass__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pass__row .bk-wide,
+  .pass__go {
+    grid-column: span 2;
+  }
+}
+
+@container quote-form (min-width: 60rem) {
+  .pass__row {
+    grid-template-columns: 1.5fr 1.5fr 1fr 0.8fr 0.7fr auto;
+  }
+
+  .pass__row .bk-wide,
+  .pass__go {
+    grid-column: auto;
+  }
+
+  /* The button lines up with the inputs, under the labels' height. */
+  .pass__go {
+    padding-top: calc(1.625rem + var(--s-2));
+  }
+}
+
+.pass__more {
+  border-top: 2px dashed var(--c-border);
+  padding-top: var(--s-3);
+}
+
+.pass__more > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+  min-height: 44px;
+  padding-block: var(--s-2);
+  list-style: none;
+  cursor: pointer;
+}
+
+.pass__more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pass__more > summary::before {
+  content: '+';
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--c-verde-profondo);
+  border-radius: 50%;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--c-verde-profondo);
+}
+
+.pass__more[open] > summary::before {
+  content: '\2212';
+}
+
+.pass__more-label {
+  font-weight: 700;
+  color: var(--c-verde-profondo);
+}
+
+.pass__more-hint {
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+}
+
+.pass__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  margin-block: var(--s-4);
+}
+
+@container quote-form (min-width: 30rem) {
+  .pass__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container quote-form (min-width: 56rem) {
+  .pass__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pass__grid .bk-wide {
+    grid-column: auto;
+  }
+}
+
+/* ---- 2. Venice by the numbers -------------------------------------------- */
+
+.vn-numbers__wave {
+  margin-top: var(--s-14);
+}
+
+.vn-numbers {
+  padding-block: var(--s-8) var(--s-14);
+  background: var(--c-notte);
+  color: var(--c-text-dark-bg);
+}
+
+.vn-numbers :focus-visible {
+  outline-color: var(--c-verde-chiaro);
+}
+
+.vn-numbers__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-bottom: var(--s-8);
+}
+
+.vn-numbers__head .eyebrow {
+  color: var(--c-verde-chiaro);
+}
+
+.vn-numbers__head .tide__line {
+  background-image: radial-gradient(circle, var(--c-verde-chiaro) 1.2px, transparent 1.6px);
+}
+
+.vn-numbers__head h2 {
+  margin: 0;
+  color: var(--c-white);
+}
+
+.vn-numbers__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-8) var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64rem) {
+  .vn-numbers__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .vn-numbers__list li + li {
+    padding-left: var(--s-6);
+    border-left: 1px solid var(--c-border-dark);
+  }
+}
+
+.vn-numbers__list li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.vn-numbers__list .icon {
+  color: var(--c-verde-chiaro);
+}
+
+.vn-numbers__fig {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.75rem, 6vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--c-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.vn-numbers__label {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+
+.vn-numbers__note {
+  margin-top: var(--s-8);
+  color: var(--c-text-dark-bg);
+}
+
+/* ---- 3. Road meets water ------------------------------------------------- */
+
+.vn-steps {
+  position: relative;
+  display: grid;
+  gap: var(--s-6);
+  margin: 0 0 var(--s-12);
+  padding: 0;
+  list-style: none;
+}
+
+/* Phones: vertical, the dotted line runs down behind the circles. */
+.vn-steps::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 27px;
+  border-left: 2px dotted var(--c-verde-felce);
+}
+
+.vn-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: var(--s-4);
+  align-items: start;
+}
+
+.vn-step__dot {
+  grid-row: span 2;
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--c-verde-felce);
+  border-radius: 50%;
+  background: var(--c-white);
+  color: var(--c-verde-profondo);
+}
+
+.vn-step:nth-child(3) .vn-step__dot,
+.vn-step:nth-child(4) .vn-step__dot {
+  background: var(--c-notte);
+  border-color: var(--c-notte);
+  color: var(--c-verde-chiaro);
+}
+
+.vn-step__title {
+  margin: var(--s-2) 0 var(--s-1);
+  font-family: var(--font-sans);
+  font-size: var(--t-base);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.vn-step p {
+  margin: 0;
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+}
+
+/* From 56rem: horizontal, five columns, the line runs left to right. */
+@media (min-width: 56rem) {
+  .vn-steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--s-5);
+  }
+
+  .vn-steps::before {
+    top: 28px;
+    bottom: auto;
+    left: 10%;
+    right: 10%;
+    border-left: 0;
+    border-top: 2px dotted var(--c-verde-felce);
+  }
+
+  .vn-step {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .vn-step__dot {
+    grid-row: auto;
+    margin-bottom: var(--s-2);
+  }
+}
+
+.vn-tips__heading {
+  margin-bottom: var(--s-6);
+}
+
+.vn-tips {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .vn-tips {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.vn-tips li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-6);
+  background: var(--c-bianco);
+  border-radius: var(--radius);
+  border-bottom: 3px solid var(--c-verde-felce);
+}
+
+.vn-tips .icon-badge {
+  background: var(--c-white);
+}
+
+.vn-tips h4,
+.vn-tips p {
+  margin: 0;
+}
+
+.vn-tips p {
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+}
+
+/* ---- 4. Airports, stations and cruise terminals: tickets ----------------- */
+
+.vn-tickets {
+  display: grid;
+  gap: var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64rem) {
+  .vn-tickets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.vn-ticket__name {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.vn-ticket__body {
+  margin: 0;
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+}
+
+.vn-ticket__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: auto;
+  padding-top: var(--s-2);
+}
+
+/* Narrow phones: a slimmer stub. */
+@media (max-width: 26rem) {
+  .vn-ticket {
+    --notch-at: 5.75rem;
+  }
+
+  .ticket__code {
+    font-size: 2rem;
+  }
+
+  .ticket__code--long {
+    font-size: 1.125rem;
+  }
+
+  .ticket__main {
+    padding-inline: var(--s-4) var(--s-3);
+  }
+
+  .vn-ticket__foot .btn {
+    width: 100%;
+  }
+}
+
+/* ---- 5. Fleet viewer -------------------------------------------------------- */
+
+.vn-viewer__tabs {
+  display: none;
+}
+
+[data-tabs='on'] .vn-viewer__tabs {
+  display: flex;
+  gap: var(--s-2);
+  margin-bottom: var(--s-6);
+  padding-bottom: var(--s-1);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.vn-viewer__tab {
+  flex: none;
+  min-height: 44px;
+  padding: var(--s-2) var(--s-5);
+  border: 1.5px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-white);
+  font-family: var(--font-sans);
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--c-pietra);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.vn-viewer__tab:hover {
+  border-color: var(--c-verde-profondo);
+  color: var(--c-verde-profondo);
+}
+
+.vn-viewer__tab[aria-selected='true'] {
+  background: var(--c-notte);
+  border-color: var(--c-notte);
+  color: var(--c-white);
+}
+
+.vn-viewer__panel {
+  display: grid;
+  gap: var(--s-6);
+  align-items: center;
+  padding: var(--s-4);
+  background: var(--c-bianco);
+  border-radius: var(--radius);
+}
+
+.vn-viewer__panel + .vn-viewer__panel {
+  margin-top: var(--s-6);
+}
+
+[data-tabs='on'] .vn-viewer__panel + .vn-viewer__panel {
+  margin-top: 0;
+}
+
+.vn-viewer__panel[hidden] {
+  display: none;
+}
+
+[data-tabs='on'] .vn-viewer__panel:not([hidden]) {
+  animation: vn-fade 0.35s var(--ease);
+}
+
+@keyframes vn-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (min-width: 56rem) {
+  .vn-viewer__panel {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--s-10);
+    padding: var(--s-6);
+  }
+}
+
+.vn-viewer__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.vn-viewer__media picture,
+.vn-viewer__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vn-viewer__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.vn-viewer__tier {
+  margin: 0;
+  font-size: var(--t-label);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-verde-profondo);
+}
+
+.vn-viewer__name {
+  margin: 0;
+}
+
+.vn-viewer__best {
+  margin: 0;
+  color: var(--c-pietra);
+}
+
+.vn-chips--spec li {
+  background: var(--c-white);
+}
+
+.vn-viewer__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+/* ---- 6. Destinations with the district filter ---------------------------- */
+
+.vn-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-bottom: var(--s-8);
+}
+
+.vn-filters[hidden] {
+  display: none;
+}
+
+.vn-filter {
+  min-height: 40px;
+  padding: var(--s-2) var(--s-4);
+  border: 1.5px solid var(--c-verde-profondo);
+  border-radius: 999px;
+  background: var(--c-white);
+  font-family: var(--font-sans);
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--c-verde-profondo);
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.vn-filter:hover {
+  background: var(--c-bianco);
+}
+
+.vn-filter[aria-pressed='true'] {
+  background: var(--c-verde-profondo);
+  color: var(--c-white);
+}
+
+.vn-dests {
+  display: grid;
+  gap: var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .vn-dests {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .vn-dests {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.vn-dest[hidden] {
+  display: none;
+}
+
+.vn-dest__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--c-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition: transform var(--dur) var(--ease);
+}
+
+.vn-dest__link:hover {
+  transform: translateY(-3px);
+  color: inherit;
+}
+
+.vn-dest__media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+
+.vn-dest__area {
+  position: absolute;
+  left: var(--s-3);
+  bottom: var(--s-3);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 2px var(--s-3) 2px var(--s-2);
+  border-radius: 999px;
+  background: rgb(15 42 30 / 0.85);
+  font-size: var(--t-fine);
+  font-weight: 700;
+  color: var(--c-white);
+}
+
+.vn-dest__area .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--c-verde-chiaro);
+}
+
+.vn-dest__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--s-3);
+  padding: var(--s-5);
+}
+
+.vn-dest__name {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--c-verde-profondo);
+}
+
+.vn-dest__link:hover .vn-dest__name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.vn-dest__body p {
+  margin: 0;
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+}
+
+.vn-dest__body .vn-chips {
+  margin-top: auto;
+}
+
+/* ---- 7. The lagoon and experiences: zigzag -------------------------------- */
+
+.vn-lagoon {
+  display: grid;
+  gap: var(--s-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vn-exp {
+  display: grid;
+  gap: var(--s-5);
+  align-items: center;
+}
+
+.vn-exp__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.vn-exp__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.vn-exp__text h3,
+.vn-exp__text p {
+  margin: 0;
+}
+
+.vn-exp__text > p:not(.vn-chip) {
+  max-width: 34rem;
+  color: var(--c-pietra);
+}
+
+@media (min-width: 48rem) {
+  .vn-exp {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--s-10);
+  }
+
+  .vn-exp:nth-child(even) .vn-exp__media {
+    order: 2;
+  }
+}
+
+/* ---- 8. Weather strip and the access fee ---------------------------------- */
+
+.vn-months {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 5.5rem;
+  gap: var(--s-2);
+  margin: 0;
+  padding: var(--s-4) 0 var(--s-3);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 64rem) {
+  .vn-months {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    overflow: visible;
+  }
+}
+
+.vn-month {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-1) var(--s-3);
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  scroll-snap-align: center;
+  text-align: center;
+}
+
+.vn-month.is-now {
+  border: 2px solid var(--c-verde-felce);
+  box-shadow: var(--shadow-card);
+}
+
+.vn-month__name {
+  margin: 0;
+  font-size: var(--t-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vn-month__now {
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 var(--s-2);
+  border-radius: 999px;
+  background: var(--c-verde-profondo);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--c-white);
+}
+
+.vn-month__now[hidden] {
+  display: none;
+}
+
+.vn-month__icon {
+  color: var(--c-verde-profondo);
+}
+
+.vn-month__bar {
+  display: flex;
+  align-items: flex-end;
+  width: 10px;
+  height: 4.5rem;
+  border-radius: 999px;
+  background: var(--c-bianco);
+  overflow: hidden;
+}
+
+.vn-month__bar span {
+  display: block;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(to top, var(--c-verde-felce), var(--c-verde-chiaro));
+}
+
+.vn-month__temps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.vn-month__low {
+  font-weight: 500;
+  color: var(--c-pietra);
+}
+
+.vn-month__flags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  min-height: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vn-month__flags .icon,
+.vn-flags .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--c-rosso-shade);
+}
+
+.vn-weather__foot {
+  display: grid;
+  gap: var(--s-8);
+  margin-top: var(--s-6);
+}
+
+@media (min-width: 56rem) {
+  .vn-weather__foot {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.vn-weather__foot .note {
+  margin: 0;
+}
+
+.vn-weather__flags-heading {
+  margin: var(--s-4) 0 var(--s-3);
+  font-family: var(--font-sans);
+  font-size: var(--t-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-pietra);
+}
+
+.vn-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+}
+
+.vn-flags li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.vn-weather__tips {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-6) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+}
+
+.vn-weather__tips li {
+  display: flex;
+  gap: var(--s-3);
+}
+
+.vn-weather__tips .icon {
+  color: var(--c-verde-felce);
+}
+
+.vn-fee {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-6);
+  background: var(--c-white);
+  border-left: 4px solid var(--c-rosso);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: var(--shadow-card);
+}
+
+.vn-fee h3,
+.vn-fee p {
+  margin: 0;
+}
+
+.vn-fee p {
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+}
+
+.vn-fee .icon-badge {
+  color: var(--c-rosso-shade);
+}
+
+.vn-fee .vn-link .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ---- 9. Route ribbon: day trips / one-way rides ---------------------------- */
+
+.vn-rides__tabs {
+  display: none;
+}
+
+[data-tabs='on'] .vn-rides__tabs {
+  display: inline-flex;
+  gap: var(--s-1);
+  max-width: 100%;
+  margin-bottom: var(--s-8);
+  padding: var(--s-1);
+  overflow-x: auto;
+  background: var(--c-bianco);
+  border-radius: 999px;
+}
+
+.vn-rides__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: var(--s-2) var(--s-5);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--c-pietra);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.vn-rides__tab[aria-selected='true'] {
+  background: var(--c-notte);
+  color: var(--c-white);
+}
+
+.vn-rides__tab[aria-selected='true'] .icon {
+  color: var(--c-verde-chiaro);
+}
+
+.vn-rides__panel + .vn-rides__panel {
+  margin-top: var(--s-12);
+}
+
+[data-tabs='on'] .vn-rides__panel + .vn-rides__panel {
+  margin-top: 0;
+}
+
+.vn-rides__panel[hidden] {
+  display: none;
+}
+
+.vn-rides__heading {
+  margin-bottom: var(--s-6);
+  font-size: var(--t-h3);
+}
+
+.vn-rides__sub {
+  font-family: var(--font-sans);
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--c-pietra);
+}
+
+/* With tabs on, the tab names the panel; the heading stays for the outline. */
+[data-tabs='on'] .vn-rides__heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The ribbon: a vertical line with a stop for each ride. Two columns of
+   stops from 64rem, each column with its own line. */
+.vn-ribbon {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64rem) {
+  .vn-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-12);
+  }
+}
+
+.vn-stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  column-gap: var(--s-4);
+  padding-bottom: var(--s-6);
+}
+
+/* The line from this stop down to the next. */
+.vn-stop::before {
+  content: '';
+  position: absolute;
+  top: 0.6rem;
+  bottom: -0.6rem;
+  left: calc(0.75rem - 1px);
+  border-left: 2px solid var(--c-verde-felce);
+  opacity: 0.45;
+}
+
+.vn-stop:last-child::before {
+  display: none;
+}
+
+.vn-stop__dot {
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.1rem;
+  border: 3px solid var(--c-verde-felce);
+  border-radius: 50%;
+  background: var(--c-white);
+}
+
+.vn-stop__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.vn-stop__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) 0;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.vn-stop__facts {
+  margin: 0;
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--c-verde-profondo);
+}
+
+.vn-stop__line {
+  margin: 0;
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+}
+
+.vn-stop__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-5);
+  margin-top: var(--s-2);
+}
+
+.vn-stop__guide {
+  font-size: var(--t-small);
+}
+
+/* ---- 10. Why us: film banner and four points ------------------------------- */
+
+.vn-film {
+  margin: 0 0 var(--s-10);
+}
+
+.vn-film__slot {
+  aspect-ratio: 21 / 9;
+}
+
+@media (max-width: 40rem) {
+  .vn-film__slot {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.vn-film figcaption {
+  margin-top: var(--s-3);
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+}
+
+.vn-why {
+  display: grid;
+  gap: var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .vn-why {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .vn-why {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.vn-why li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding-top: var(--s-4);
+  border-top: 2px solid var(--c-verde-felce);
+}
+
+.vn-why .icon {
+  color: var(--c-verde-felce);
+}
+
+.vn-why h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--t-base);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.vn-why p {
+  margin: 0;
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+}
+
+/* ---- 11. Hotels: two columns with the arrival badge ------------------------ */
+
+.vn-hotels {
+  display: grid;
+  gap: var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 56rem) {
+  .vn-hotels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.vn-hotel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 30rem) {
+  .vn-hotel {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+}
+
+.vn-hotel__media {
+  min-height: 9rem;
+}
+
+.vn-hotel__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-5);
+}
+
+.vn-hotel__name {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.vn-hotel__area,
+.vn-hotel__note {
+  margin: 0;
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+}
+
+.vn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0;
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--radius);
+  font-size: var(--t-fine);
+}
+
+.vn-badge .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.vn-badge--boat {
+  background: var(--c-notte);
+  color: var(--c-white);
+}
+
+.vn-badge--boat .icon {
+  color: var(--c-verde-chiaro);
+}
+
+.vn-badge--walk {
+  background: var(--c-bianco);
+  border: 1px solid var(--c-border);
+  color: var(--c-carbone);
+}
+
+.vn-badge--walk .icon {
+  color: var(--c-verde-felce);
+}
+
+.vn-hotel__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  margin: 0;
+  font-size: var(--t-fine);
+}
+
+.vn-hotel__stars .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--c-verde-felce);
+}
+
+.vn-hotel__book {
+  margin-top: var(--s-2);
+}
+
+/* ---- 12. Nearby ------------------------------------------------------------ */
+
+.vn-nearby__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-6);
+  padding: 0;
+  list-style: none;
+}
+
+.vn-nearby__chips a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-3);
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.vn-nearby__chips .icon {
+  color: var(--c-verde-felce);
+}
+
+.vn-nearby__soon {
+  font-size: var(--t-label);
+  font-weight: 600;
+  color: var(--c-pietra);
+}
+
+/* ---- 13. Blog preview ------------------------------------------------------ */
+
+.vn-guides {
+  display: grid;
+  gap: var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .vn-guides {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.vn-guide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-6);
+  background: var(--c-bianco);
+  border-radius: var(--radius);
+  border-top: 3px solid var(--c-verde-felce);
+}
+
+.vn-guide__soon {
+  align-self: flex-start;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-white);
+  font-size: var(--t-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-pietra);
+}
+
+.vn-guide__title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.vn-guide__title a {
+  color: var(--c-carbone);
+  text-decoration: none;
+}
+
+.vn-guide__title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.vn-guide p {
+  margin: 0;
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+}
+
+.vn-guide__icon {
+  margin-top: auto;
+  color: var(--c-verde-felce);
+}
+
+/* ---- 14. FAQ ---------------------------------------------------------------- */
+
+.vn-faq {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.vn-qa {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+}
+
+.vn-qa[open] {
+  border-color: var(--c-verde-felce);
+}
+
+.vn-qa > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 56px;
+  padding: var(--s-4) var(--s-5);
+  list-style: none;
+  cursor: pointer;
+}
+
+.vn-qa > summary::-webkit-details-marker {
+  display: none;
+}
+
+.vn-qa__n {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--c-verde-felce);
+}
+
+.vn-qa__q {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--t-base);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.vn-qa__icon {
+  color: var(--c-verde-profondo);
+  transition: transform var(--dur) var(--ease);
+}
+
+.vn-qa[open] .vn-qa__icon {
+  transform: rotate(45deg);
+}
+
+.vn-qa__a {
+  padding: 0 var(--s-5) var(--s-5) calc(var(--s-5) + 2.25rem);
+}
+
+.vn-qa__a p {
+  margin: 0;
+  color: var(--c-pietra);
+}
+
+@media (max-width: 30rem) {
+  .vn-qa__a {
+    padding-left: var(--s-5);
+  }
+}
+
+/* ---- 15. Route map: the Venice backdrop ------------------------------------ */
+
+.rm-lagoon {
+  fill: var(--rm-sea);
+  opacity: 0.75;
+  stroke: var(--rm-coast);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.rm-island {
+  fill: var(--rm-land);
+  stroke: var(--rm-coast);
+  stroke-width: 1.5;
+}
+
+.rm-island--strip {
+  fill: none;
+  stroke: var(--rm-land);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.rm-island-lbl {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+  fill: var(--c-pietra);
+}
+
+.rm-lagoon-lbl {
+  font-style: italic;
+}
+
+.rm-causeway {
+  fill: none;
+  stroke: var(--c-pietra);
+  stroke-width: 3;
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+/* ---- 16. Where your driver meets you --------------------------------------- */
+
+.vn-meet__grid {
+  display: grid;
+  gap: var(--s-8);
+}
+
+@media (min-width: 64rem) {
+  .vn-meet__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+}
+
+.vn-meet__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.vn-meet__text h2 {
+  margin: 0;
+}
+
+.vn-meet__lead {
+  margin: 0;
+  color: var(--c-pietra);
+}
+
+.vn-meet__points,
+.vn-meet__places {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+}
+
+.vn-meet__points li {
+  display: flex;
+  gap: var(--s-3);
+}
+
+.vn-meet__points .icon {
+  color: var(--c-verde-felce);
+}
+
+.vn-meet__list-heading {
+  margin: var(--s-2) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--t-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-pietra);
+}
+
+.vn-meet__places li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.vn-meet__dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--c-white);
+  border-radius: 50%;
+  background: var(--c-verde-profondo);
+  box-shadow: 0 0 0 1px var(--c-verde-profondo);
+}
+
+.vn-meet__places .is-main {
+  font-weight: 700;
+}
+
+.vn-meet__places .is-main .vn-meet__dot {
+  background: var(--c-rosso);
+  box-shadow: 0 0 0 1px var(--c-rosso);
+}
+
+.vn-meet__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-placeholder);
+}
+
+@media (max-width: 40rem) {
+  .vn-meet__frame {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+.vn-meet__map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* The static placeholder sits under the map until Leaflet has drawn it. */
+.vn-meet__ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  padding: var(--s-6);
+  background-color: var(--c-placeholder);
+  background-image:
+    linear-gradient(115deg, transparent 47%, rgb(141 180 192 / 0.45) 47% 53%, transparent 53%),
+    repeating-linear-gradient(0deg, rgb(28 31 29 / 0.05) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgb(28 31 29 / 0.05) 0 1px, transparent 1px 28px);
+  text-align: center;
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+}
+
+.vn-meet__ph .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--c-rosso);
+}
+
+.vn-meet__ph p {
+  max-width: 24rem;
+  margin: 0;
+}
+
+.vn-meet__failed {
+  display: none;
+}
+
+.vn-meet__map.is-ready + .vn-meet__ph {
+  display: none;
+}
+
+.vn-meet__map.is-failed {
+  display: none;
+}
+
+.vn-meet__map.is-failed + .vn-meet__ph .vn-meet__loading {
+  display: none;
+}
+
+.vn-meet__map.is-failed + .vn-meet__ph .vn-meet__failed {
+  display: block;
+}
+
+/* ---- 17. CTA wave ----------------------------------------------------------- */
+
+.vn-cta__wave {
+  margin-top: var(--s-10);
+}
+
+/* ---- Motion ----------------------------------------------------------------- */
+
+.vn[data-motion='on'] [data-reveal] {
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.vn[data-motion='on'] [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* The journey's dotted line draws left to right (top to bottom on phones). */
+.vn[data-motion='on'] .vn-steps::before {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.4s var(--ease) 0.2s;
+}
+
+@media (min-width: 56rem) {
+  .vn[data-motion='on'] .vn-steps::before {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.vn[data-motion='on'] .vn-steps.is-in::before {
+  clip-path: inset(0 0 0 0);
+}
+
+.vn[data-motion='on'] .vn-steps .vn-step {
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.5s var(--ease);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+
+.vn[data-motion='on'] .vn-steps:not(.is-in) .vn-step {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* The steps list reveals its children one by one, not as a block. */
+.vn[data-motion='on'] .vn-steps[data-reveal]:not(.is-in) {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tide__line,
+  [data-tabs='on'] .vn-viewer__panel:not([hidden]) {
+    animation: none;
+  }
+
+  .vn-dest__link,
+  .vn-qa__icon {
+    transition: none;
+  }
+
+  .vn-dest__link:hover {
+    transform: none;
+  }
+}
+
+/* ---- Venice fixes after the visual check ------------------------------------ */
+
+/* Ticket stub facts: "13 km" over "~20 min", never broken mid-phrase. */
+.ticket__facts span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Journey steps: rows hug their content, so every title sits on one line. */
+.vn-step {
+  align-content: start;
+}
+
+/* Boarding pass: the button lines up with the bottom of the inputs. */
+@container quote-form (min-width: 60rem) {
+  .pass__go {
+    align-self: end;
+    padding-top: 0;
+  }
+
+  .pass__row:has([aria-invalid='true']) .pass__go {
+    align-self: start;
+    padding-top: calc(1.625rem + var(--s-2));
+  }
+}
+
+/* Ribbon: two columns filled top to bottom, so each line runs to the next
+   stop in the list. The last stop of each column ends its line. */
+@media (min-width: 64rem) {
+  .vn-ribbon {
+    grid-template-rows: repeat(var(--rows, 5), auto);
+    grid-auto-flow: column;
+  }
+
+  .vn-stop--end::before {
+    display: none;
+  }
+}

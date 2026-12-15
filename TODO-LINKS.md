@@ -100,6 +100,25 @@ Florence guides. Everything else is `href="#"` until its page exists.
 The Rome page's "Florence" nearby card now links to the Florence page. The
 Milan page has no Florence card.
 
+## Venice page (`src/components/sections/VeniceBody.tsx`, data in `src/data/venice.ts`)
+
+Live links on the page: the Florence and Milan location pages (one-way rides
+tab), the Locations hub, the blog hub and the access-fee site (external).
+Everything else is `href="#"` until its page exists.
+
+| Link text (EN / IT) | Target when live (EN / IT) | Where on the Venice page |
+|---|---|---|
+| Venice airport transfer options / transfer dall’aeroporto di Venezia | `/en/airport-transfers/venice-marco-polo/` · `/it/transfer-aeroporto/venezia-marco-polo/` | Airport tickets (`todo:venice-airport-page`) |
+| Padua, Treviso, Verona, Vicenza, Cortina d’Ampezzo, Trieste | `/en/locations/{city}/` · `/it/localita/{citta}/` | Nearby cities |
+| Route guide: Venice to Trieste, Bologna, Ljubljana, Florence, Milan, Lake Como | `/en/routes/venice-to-{city}/` · `/it/tratte/venezia-{citta}/` (Ljubljana: cross-border pattern, playbook §2) | Ride ribbon, tab "One-way rides" |
+| 12 sight cards (Piazza San Marco, Basilica and Campanile, Doge’s Palace, Rialto, Grand Canal, Accademia, Guggenheim, Salute, Bovolo, Acqua Alta, La Fenice, Frari) | `/en/attractions/{sight}-venice/` · `/it/attrazioni/{luogo}-venezia/` (St Mark’s Square is already in the homepage table below) | Top Destinations |
+| 3 planned guides: Venice in one day; Marco Polo Airport to Venice; Venice to the Dolomites by car | `/en/blog/{slug}/` · `/it/blog/{slug}/` | Blog preview ("Coming soon") |
+| 6 hotel cards | none: the button fills in the form ("Piazzale Roma, for {hotel}") | Top Hotels |
+
+The Florence page's "Venice" one-way row now links to the Venice page, and
+the homepage St Mark’s card (fallback `venice`) links to it too. The Rome
+page has no Venice card.
+
 ## Milan page: cards that should link to their own page once built
 
 Today these only fill in the booking form.
@@ -133,7 +152,7 @@ change its `fallback` in `src/data/attractions.ts`.
 | Attraction | EN page to create | IT page to create | Links to now |
 |---|---|---|---|
 | Colosseum, Forum & Palatine Hill | `/en/attractions/colosseum-rome/` | `/it/attrazioni/colosseo-roma/` | Rome page |
-| St Mark's Square | `/en/attractions/st-marks-square-venice/` | `/it/attrazioni/piazza-san-marco-venezia/` | Venice page (noindex stub) |
+| St Mark's Square | `/en/attractions/st-marks-square-venice/` | `/it/attrazioni/piazza-san-marco-venezia/` | Venice page |
 | Leaning Tower of Pisa | `/en/attractions/leaning-tower-pisa/` | `/it/attrazioni/torre-di-pisa/` | Florence page |
 | Capri and the Blue Grotto | `/en/attractions/capri-blue-grotto/` | `/it/attrazioni/capri-grotta-azzurra/` | Amalfi Coast page (noindex stub) |
 | Uffizi Gallery | `/en/attractions/uffizi-gallery-florence/` | `/it/attrazioni/galleria-uffizi-firenze/` | Florence page |

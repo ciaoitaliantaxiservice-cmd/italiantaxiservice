@@ -5,7 +5,7 @@
  * clicks, no libraries.
  *
  * One entry per city. Coordinates are in the map's own viewBox (1000 × 760
- * for Florence): `pin` is the destination, `ctrl` the control point of the
+ * for Florence and Venice): `pin` is the destination, `ctrl` the control point of the
  * quadratic curve from the hub, `label` where the name sits (the distance
  * line goes 20 units below it). `car` animates a small car along the route
  * (seconds); leave it out for very short routes.
@@ -36,7 +36,7 @@ export interface RouteMapData {
   /** Prefix for the SVG ids, unique per page. */
   idPrefix: string;
   viewBox: { w: number; h: number };
-  backdrop: 'florence';
+  backdrop: 'florence' | 'venice';
   hub: { x: number; y: number; name: L };
   /** The SVG's accessible name and description (role="img"). */
   title: L;
@@ -211,6 +211,125 @@ export const florenceRouteMap: RouteMapData = {
       ctrl: { x: 668, y: 514 },
       label: { x: 736, y: 704, anchor: 'start' },
       car: { dur: 9.2, begin: 4.9 },
+    },
+  ],
+};
+
+/**
+ * Venice: Piazzale Roma is the hub, the last point a car can reach. The
+ * lagoon, its islands and the Adriatic are drawn by VeniceBackdrop.
+ * [[VERIFY:loc-venice-distances]] covers the km and times.
+ */
+export const veniceRouteMap: RouteMapData = {
+  id: 'venice',
+  idPrefix: 'vn',
+  viewBox: { w: 1000, h: 760 },
+  backdrop: 'venice',
+  hub: { x: 540, y: 470, name: { en: 'Venice · Piazzale Roma', it: 'Venezia · Piazzale Roma' } },
+  title: { en: 'Illustrated map of rides from Piazzale Roma, Venice', it: 'Mappa illustrata dei percorsi da Piazzale Roma, Venezia' },
+  desc: {
+    en: 'Stylised, not-to-scale map of the Venetian lagoon with dotted routes from Piazzale Roma to the airports, the Veneto towns, the beach at Jesolo, the Prosecco hills and Cortina in the Dolomites.',
+    it: 'Mappa stilizzata, non in scala, della laguna di Venezia con i percorsi tratteggiati da Piazzale Roma agli aeroporti, alle città del Veneto, alla spiaggia di Jesolo, alle colline del Prosecco e a Cortina nelle Dolomiti.',
+  },
+  scrollStart: 0.5,
+  destinations: [
+    {
+      id: 'mestre',
+      name: { en: 'Mestre station', it: 'Stazione di Mestre' },
+      kind: 'town',
+      km: 9,
+      time: { en: '15 min', it: '15 min' },
+      pin: { x: 462, y: 424 },
+      ctrl: { x: 500, y: 456 },
+      label: { x: 444, y: 420, anchor: 'end' },
+    },
+    {
+      id: 'vce',
+      name: { en: 'Marco Polo Airport · VCE', it: 'Aeroporto Marco Polo · VCE' },
+      kind: 'airport',
+      km: 13,
+      time: { en: '20 min', it: '20 min' },
+      pin: { x: 600, y: 372 },
+      ctrl: { x: 560, y: 410 },
+      label: { x: 620, y: 368, anchor: 'start' },
+      car: { dur: 5.6, begin: 0 },
+    },
+    {
+      id: 'treviso',
+      name: { en: 'Treviso · TSF Airport', it: 'Treviso · Aeroporto TSF' },
+      kind: 'airport',
+      km: 40,
+      time: { en: '35 min', it: '35 min' },
+      pin: { x: 470, y: 250 },
+      ctrl: { x: 520, y: 352 },
+      label: { x: 452, y: 254, anchor: 'end' },
+      car: { dur: 7.0, begin: 1.4 },
+    },
+    {
+      id: 'jesolo',
+      name: { en: 'Jesolo beach', it: 'Spiaggia di Jesolo' },
+      kind: 'town',
+      km: 45,
+      time: { en: '50 min', it: '50 min' },
+      pin: { x: 800, y: 318 },
+      ctrl: { x: 640, y: 352 },
+      label: { x: 800, y: 290, anchor: 'middle' },
+      car: { dur: 7.4, begin: 2.6 },
+    },
+    {
+      id: 'padua',
+      name: { en: 'Padua', it: 'Padova' },
+      kind: 'town',
+      km: 40,
+      time: { en: '40 min', it: '40 min' },
+      pin: { x: 300, y: 530 },
+      ctrl: { x: 420, y: 528 },
+      label: { x: 300, y: 568, anchor: 'middle' },
+      car: { dur: 7.0, begin: 0.8 },
+    },
+    {
+      id: 'vicenza',
+      name: { en: 'Vicenza', it: 'Vicenza' },
+      kind: 'town',
+      km: 75,
+      time: { en: '1 h', it: '1 h' },
+      pin: { x: 200, y: 428 },
+      ctrl: { x: 360, y: 458 },
+      label: { x: 200, y: 386, anchor: 'middle' },
+      car: { dur: 8.0, begin: 3.4 },
+    },
+    {
+      id: 'verona',
+      name: { en: 'Verona', it: 'Verona' },
+      kind: 'town',
+      km: 120,
+      time: { en: '1 h 30', it: '1 h 30' },
+      pin: { x: 84, y: 500 },
+      ctrl: { x: 300, y: 470 },
+      label: { x: 84, y: 540, anchor: 'start' },
+      car: { dur: 9.0, begin: 1.9 },
+    },
+    {
+      id: 'prosecco',
+      name: { en: 'Prosecco hills', it: 'Colline del Prosecco' },
+      kind: 'wine',
+      km: 85,
+      time: { en: '1 h 15', it: '1 h 15' },
+      pin: { x: 380, y: 150 },
+      ctrl: { x: 450, y: 300 },
+      label: { x: 362, y: 154, anchor: 'end' },
+      car: { dur: 8.4, begin: 4.2 },
+    },
+    {
+      id: 'cortina',
+      name: { en: 'Cortina d’Ampezzo', it: 'Cortina d’Ampezzo' },
+      kind: 'town',
+      km: 160,
+      time: { en: '2 h 15', it: '2 h 15' },
+      pin: { x: 640, y: 66 },
+      ctrl: { x: 600, y: 260 },
+      label: { x: 660, y: 70, anchor: 'start' },
+      car: { dur: 9.6, begin: 3.0 },
     },
   ],
 };

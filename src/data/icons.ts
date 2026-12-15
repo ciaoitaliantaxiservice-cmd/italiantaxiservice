@@ -53,4 +53,18 @@ export type IconName =
   | 'signpost' // drop-off point
   | 'wine' // wine country
   | 'gem' // leather and gold
-  | 'scissors'; // artisan workshops
+  | 'scissors' // artisan workshops
+  // Venice page
+  | 'bridge' // bridges with steps
+  | 'waves' // the lagoon, acqua alta
+  | 'sailboat' // boats, gondola
+  | 'flame' // Murano glass furnaces
+  | 'umbrella' // the Lido beach
+  | 'sun' // weather: sunny
+  | 'cloud' // weather: cloudy
+  | 'cloud-sun' // weather: mixed
+  | 'cloud-fog' // weather: fog
+  | 'cloud-rain' // weather: rain
+  | 'drama' // Carnival masks
+  | 'ticket' // access fee, ticketed sights
+  | 'external-link'; // link to another site, new tab

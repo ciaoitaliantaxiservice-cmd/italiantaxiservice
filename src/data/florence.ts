@@ -388,12 +388,12 @@ export interface FlorenceTransfer {
   distance: string;
   time: string;
   /** Live location page on the other end, when there is one. */
-  cityLink?: 'rome';
+  cityLink?: 'rome' | 'venice';
 }
 
 export const florenceTransfers: FlorenceTransfer[] = [
   { id: 'rome', to: { en: 'Rome', it: 'Roma' }, distance: '~275 km', time: '~3 h', cityLink: 'rome' },
-  { id: 'venice', to: { en: 'Venice', it: 'Venezia' }, distance: '~260 km', time: '~3 h' },
+  { id: 'venice', to: { en: 'Venice', it: 'Venezia' }, distance: '~260 km', time: '~3 h', cityLink: 'venice' },
   { id: 'milan', to: { en: 'Milan', it: 'Milano' }, distance: '~300 km', time: '~3 h 15' },
   { id: 'pisa', to: { en: 'Pisa', it: 'Pisa' }, distance: '~85 km', time: '~1 h 10' },
   { id: 'siena', to: { en: 'Siena', it: 'Siena' }, distance: '~75 km', time: '~1 h 10' },

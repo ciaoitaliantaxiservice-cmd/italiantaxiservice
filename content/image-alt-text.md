@@ -176,6 +176,38 @@ One lead image per post, 16:9, at least 1600×900. File name = key, in
 | `florence-palazzo-vecchio-tower-signoria` | The tower of Palazzo Vecchio against a blue sky above the crowds in Piazza della Signoria. | La torre di Palazzo Vecchio contro il cielo azzurro sopra la folla di Piazza della Signoria. |
 | `tuscany-day-trip-cypress-road-val-dorcia` | A black saloon on a cypress-lined road winding through the green hills of the Val d’Orcia. | Una berlina nera su una strada di cipressi che sale tra le colline verdi della Val d’Orcia. |
 
+## Pending photos (Venice page: destinations, lagoon, hotels)
+
+The hero is `venezia-transfer-piazzale-roma` (above). St Mark’s Square and the
+Grand Canal reuse `venice-st-marks-square` and `venice-service-area-grand-canal`
+(above); the fleet photos are the shared ones. Each photo must match its row
+(or the row is updated with it). File name = key, WebP. Hotel photos only
+with the hotel’s permission; never their logos.
+
+| Key | English | Italiano |
+|---|---|---|
+| `venice-st-marks-basilica-campanile` | The gold mosaics and domes of St Mark’s Basilica, with the brick Campanile rising beside it. | I mosaici d’oro e le cupole della Basilica di San Marco, con il campanile di mattoni accanto. |
+| `venice-doges-palace-bridge-of-sighs` | The white stone Bridge of Sighs crossing a narrow canal between the Doge’s Palace and the old prisons. | Il Ponte dei Sospiri in pietra bianca sopra un rio stretto, tra Palazzo Ducale e le antiche prigioni. |
+| `venice-rialto-bridge-market` | The Rialto Bridge over the Grand Canal in morning light, with market stalls on the bank beside it. | Il Ponte di Rialto sul Canal Grande nella luce del mattino, con i banchi del mercato sulla riva. |
+| `venice-accademia-gallery-bridge` | The view from the wooden Accademia Bridge down the Grand Canal to the dome of the Salute. | La vista dal ponte di legno dell’Accademia lungo il Canal Grande fino alla cupola della Salute. |
+| `venice-peggy-guggenheim-collection` | The low white palazzo of the Peggy Guggenheim Collection seen from a boat on the Grand Canal. | Il palazzo bianco e basso della Collezione Peggy Guggenheim visto da una barca sul Canal Grande. |
+| `venice-santa-maria-della-salute` | The white domes of Santa Maria della Salute at the mouth of the Grand Canal, gondolas moored in front. | Le cupole bianche di Santa Maria della Salute all’imbocco del Canal Grande, con le gondole ormeggiate davanti. |
+| `venice-scala-contarini-del-bovolo` | The spiral staircase of white arches of the Scala Contarini del Bovolo, seen from its courtyard. | La scala a chiocciola ad archi bianchi della Scala Contarini del Bovolo, vista dalla corte. |
+| `venice-libreria-acqua-alta` | Books piled in a gondola and bathtubs inside the Libreria Acqua Alta bookshop in Castello. | Libri impilati in una gondola e nelle vasche da bagno della Libreria Acqua Alta, a Castello. |
+| `venice-teatro-la-fenice` | The gilded boxes and red velvet of the auditorium of Teatro La Fenice. | I palchi dorati e il velluto rosso della sala del Teatro La Fenice. |
+| `venice-frari-scuola-san-rocco` | Titian’s Assumption glowing above the high altar of the Frari basilica. | L’Assunta di Tiziano che risplende sopra l’altare maggiore della basilica dei Frari. |
+| `venice-murano-glassblowing` | A Murano glassmaker shaping a glowing bulb of molten glass at the mouth of a furnace. | Un maestro vetraio di Murano modella una bolla di vetro incandescente davanti alla fornace. |
+| `venice-burano-torcello` | Brightly painted houses reflected in a canal on the island of Burano. | Case dai colori vivaci che si specchiano in un canale dell’isola di Burano. |
+| `venice-lido-beach` | Striped beach cabins and umbrellas on the sand of the Lido, facing the Adriatic. | Capanne a righe e ombrelloni sulla spiaggia del Lido, davanti all’Adriatico. |
+| `venice-gondola-grand-canal` | A gondolier rowing a black gondola past palazzi on the Grand Canal. | Un gondoliere rema su una gondola nera davanti ai palazzi del Canal Grande. |
+| `venice-cicchetti-rialto-market` | Small cicchetti on bread and a glass of wine on the counter of a bàcaro near the Rialto Market. | Cicchetti su pane e un’ombra di vino sul banco di un bàcaro vicino al Mercato di Rialto. |
+| `venice-hotel-gritti-palace` | The façade of The Gritti Palace on the Grand Canal, with its landing stage in front. | La facciata del Gritti Palace sul Canal Grande, con il pontile davanti. |
+| `venice-hotel-danieli` | The pink Gothic façade of Hotel Danieli on the Riva degli Schiavoni waterfront. | La facciata gotica rosa dell’Hotel Danieli sulla Riva degli Schiavoni. |
+| `venice-hotel-aman` | The palazzo of Aman Venice on the Grand Canal, with its garden by the water. | Il palazzo dell’Aman Venice sul Canal Grande, con il giardino sull’acqua. |
+| `venice-hotel-cipriani` | Belmond Hotel Cipriani on Giudecca island, with St Mark’s across the water. | Il Belmond Hotel Cipriani sull’isola della Giudecca, con San Marco sull’altra riva. |
+| `venice-hotel-papadopoli` | The entrance of Hotel Papadopoli Venezia beside the Papadopoli gardens in Santa Croce. | L’ingresso dell’Hotel Papadopoli Venezia accanto ai Giardini Papadopoli, a Santa Croce. |
+| `venice-hotel-santa-chiara` | Hotel Santa Chiara on Piazzale Roma, at the head of the Grand Canal. | L’Hotel Santa Chiara su Piazzale Roma, all’inizio del Canal Grande. |
+
 Images with no alt text on purpose (decorative, `alt=""` or `aria-hidden`):
 the inline header logo mark (the wordmark beside it names the link), the
 Lucide icons (each sits next to a text label) and the map tiles.

@@ -299,6 +299,35 @@ export function florenceServiceSchema(lang: Lang, path: string) {
   };
 }
 
+/**
+ * The Venice location page's service (owner plan, 15 Dec 2026): Venice, the
+ * Veneto and the two airports it names. No offers until real prices exist;
+ * no ratings, reviews or licence numbers.
+ */
+export function veniceServiceSchema(lang: Lang, path: string) {
+  return {
+    '@type': 'Service',
+    '@id': `${absolute(path)}#service`,
+    name: lang === 'en' ? 'Venice chauffeur service and airport transfers' : 'Autista privato e transfer aeroporto a Venezia',
+    serviceType: lang === 'en' ? 'Private transfer and chauffeur service' : 'Transfer privato e servizio con autista',
+    url: absolute(path),
+    inLanguage: lang,
+    provider: { '@id': ORG_ID },
+    areaServed: [
+      { '@type': 'City', name: lang === 'en' ? 'Venice' : 'Venezia' },
+      { '@type': 'AdministrativeArea', name: 'Veneto' },
+      { '@type': 'Airport', name: 'Venice Marco Polo Airport', iataCode: 'VCE' },
+      { '@type': 'Airport', name: 'Treviso Airport', iataCode: 'TSF' },
+    ],
+    hoursAvailable: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: DAYS,
+      opens: site.hours.opens,
+      closes: site.hours.closes,
+    },
+  };
+}
+
 /** One blog post. The publisher and author are the business itself. */
 export function blogPostingSchema(args: {
   lang: Lang;

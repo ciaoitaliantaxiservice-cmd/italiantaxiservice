@@ -13,6 +13,7 @@ import {
   romeServiceSchema,
   milanServiceSchema,
   florenceServiceSchema,
+  veniceServiceSchema,
   blogPostingSchema,
   type Crumb,
 } from './schema';
@@ -20,6 +21,7 @@ import { t } from './content';
 import { romeCopy, withoutMarkers } from './rome';
 import { milanCopy } from './milan';
 import { florenceCopy } from './florence';
+import { veniceCopy } from './venice';
 import { posts, postPath, type BlogPost } from './blog';
 
 export type PageKind =
@@ -34,6 +36,7 @@ export type PageKind =
   | 'rome'
   | 'milan'
   | 'florence'
+  | 'venice'
   | 'post';
 
 export interface PageDef {
@@ -60,13 +63,13 @@ export interface PageDef {
    * page has its own booking form (default: the Get a quote page's form).
    */
   book?: { href: string; label: string };
-  /** The page draws the breadcrumbs inside its own hero (contact, Florence). */
+  /** The page draws the breadcrumbs inside its own hero (contact, Florence, Venice). */
   crumbsInHero?: boolean;
   /** Open Graph / Twitter title and description, when they differ from the meta ones. */
   og?: { title: string; description: string };
 }
 
-function routePage(kind: Exclude<PageKind, 'city' | 'rome' | 'milan' | 'florence' | 'post'>, lang: Lang): PageDef {
+function routePage(kind: Exclude<PageKind, 'city' | 'rome' | 'milan' | 'florence' | 'venice' | 'post'>, lang: Lang): PageDef {
   const m = meta[kind][lang];
   const l = ui[lang];
   const crumbs =
@@ -193,6 +196,38 @@ function florencePage(city: City, lang: Lang): PageDef {
   };
 }
 
+/** The full Venice location page (src/data/venice.ts). Indexable. */
+function venicePage(city: City, lang: Lang): PageDef {
+  const path = cityPath(city, lang);
+  const paths = { en: cityPath(city, 'en'), it: cityPath(city, 'it') };
+  const c = veniceCopy[lang];
+  return {
+    kind: 'venice',
+    lang,
+    title: c.meta.title,
+    description: c.meta.description,
+    og: { title: c.meta.ogTitle, description: c.meta.ogDescription },
+    path,
+    alternates: alternatesFor(paths),
+    altPaths: paths,
+    current: 'locations',
+    noindex: false,
+    crumbs: [
+      { name: ui[lang].home, path: routes.home[lang] },
+      { name: ui[lang].locations, path: routes.locations[lang] },
+      { name: city.name[lang], path },
+    ],
+    extraSchema: [
+      veniceServiceSchema(lang, path),
+      // Exactly the visible questions and answers, minus markers and link syntax.
+      faqSchema(c.faq.items.map((f) => ({ q: f.q, a: withoutMarkers(f.a) }))),
+    ],
+    city,
+    book: { href: '#quote-form', label: c.bookNow },
+    crumbsInHero: true,
+  };
+}
+
 function postPage(post: BlogPost, lang: Lang): PageDef {
   const path = postPath(post, lang);
   const paths = { en: postPath(post, 'en'), it: postPath(post, 'it') };
@@ -230,6 +265,7 @@ function cityPage(city: City, lang: Lang): PageDef {
   if (city.id === 'rome') return romePage(city, lang);
   if (city.id === 'milan') return milanPage(city, lang);
   if (city.id === 'florence') return florencePage(city, lang);
+  if (city.id === 'venice') return venicePage(city, lang);
   const path = cityPath(city, lang);
   const name = city.name[lang];
   const paths = { en: cityPath(city, 'en'), it: cityPath(city, 'it') };

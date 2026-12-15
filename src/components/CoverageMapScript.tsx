@@ -20,13 +20,13 @@ interface MapConfig {
   airports: MapPlace[];
 }
 
-const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-const ATTRIBUTION =
+export const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+export const ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 /** Copied from node_modules by scripts/build-assets.mjs. */
-const LEAFLET_CSS = '/vendor/leaflet/leaflet.css';
+export const LEAFLET_CSS = '/vendor/leaflet/leaflet.css';
 
-function loadCss(href: string): Promise<void> {
+export function loadCss(href: string): Promise<void> {
   const existing = document.querySelector<HTMLLinkElement>(`link[href="${href}"]`);
   if (existing) return Promise.resolve();
   return new Promise((resolve, reject) => {

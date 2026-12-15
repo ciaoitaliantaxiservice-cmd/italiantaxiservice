@@ -185,6 +185,13 @@ export default function QuoteFormScript() {
 
       controls.forEach((el) => showFieldError(el, invalid.includes(el)));
 
+      // A required field inside a closed "More options" panel (the Venice
+      // form's <details data-more>) can't be seen or focused: open it.
+      invalid.forEach((el) => {
+        const panel = el.closest('details');
+        if (panel && !panel.open) panel.open = true;
+      });
+
       if (invalid.length > 0) {
         if (summary && summaryList) {
           summaryList.innerHTML = '';

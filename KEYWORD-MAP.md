@@ -173,7 +173,7 @@ city page will compete.
 | Rome | rome airport transfer / fiumicino to rome private transfer | transfer fiumicino roma centro |
 | Milan (**built 24 Nov 2026**, indexable; see below) | milan taxi service | taxi Milano / transfer privato Milano |
 | Florence (**built 2 Dec 2026**, indexable; see below) | private driver florence | autista privato Firenze |
-| Venice | venice airport transfer piazzale roma | transfer aeroporto venezia piazzale roma |
+| Venice (**built 15 Dec 2026**, indexable; see below) | venice chauffeur service | autista privato Venezia |
 | Naples | naples airport transfer / naples to pompeii private driver | transfer aeroporto napoli / napoli pompei con autista |
 | Amalfi Coast | naples to positano transfer / amalfi coast private driver | transfer napoli positano / costiera amalfitana con autista |
 
@@ -219,6 +219,17 @@ ZTL) stay reserved for them.
 
 The Florence page answers "How do I get from Pisa Airport to Florence?" in
 two lines; the guide covers it in depth and owns that query.
+
+### Venice page (owner plan, 15 Dec 2026)
+
+The plan's IT primary was "NCC Venezia"; it is not used (no licence wording,
+see the playbook overrides). The planned guides (Venice in one day, Marco Polo
+Airport to Venice, Venice to the Dolomites by car, Murano/Burano/Torcello,
+Venice access fee) keep their own primaries for when they are written.
+
+| URL (EN / IT) | EN primary | Also covers (EN) | IT primary |
+|---|---|---|---|
+| `/en/locations/venice/` · `/it/localita/venezia/` | venice chauffeur service | venice private driver, venice airport transfer, marco polo airport transfer, taxi from venice airport to piazzale roma, venice to dolomites private transfer, venice cruise port transfer | autista privato Venezia (also: transfer aeroporto Marco Polo, taxi aeroporto Venezia Piazzale Roma, transfer Venezia Cortina, auto con autista Venezia, transfer porto crociere Venezia) |
 
 ---
 

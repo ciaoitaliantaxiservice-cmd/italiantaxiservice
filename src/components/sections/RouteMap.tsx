@@ -74,6 +74,77 @@ function FlorenceBackdrop({ lang }: { lang: Lang }) {
   );
 }
 
+/**
+ * Venice: the Adriatic to the east, the lagoon as a soft water shape with the
+ * city, Giudecca, Murano, Burano, Torcello and the Lido drawn as outlines
+ * (Torcello unlabelled, to keep the airport label clear),
+ * the road causeway to Mestre, the Piave and the Dolomites to the north.
+ */
+function VeniceBackdrop({ lang }: { lang: Lang }) {
+  const coast =
+    'M1000 228 C952 246 900 276 858 306 C818 334 784 366 756 402 C726 442 702 488 684 534 C664 584 646 642 632 700 C627 722 624 742 622 760';
+  const lagoon =
+    'M556 612 C522 590 506 552 512 510 C518 470 540 432 572 402 C606 370 650 344 700 332 C736 324 764 334 760 366 C756 398 734 430 716 466 C696 508 680 552 662 590 C640 626 596 634 556 612 Z';
+  const peaks = [
+    [470, 116], [512, 98], [556, 86], [600, 96], [690, 92], [734, 104], [778, 118], [822, 136],
+  ];
+  return (
+    <g className="rm-backdrop" aria-hidden="true">
+      <path d={`${coast} L1000 760 Z`} className="rm-sea" />
+      <path d={coast} className="rm-coast" />
+      <path d={coast} className="rm-coast2" transform="translate(10 0)" />
+      <text x="900" y="640" className="rm-sea-lbl" transform="rotate(-62 900 640)">
+        {lang === 'en' ? 'Adriatic Sea' : 'Mare Adriatico'}
+      </text>
+
+      <path d={lagoon} className="rm-lagoon" />
+      <text x="578" y="588" className="rm-river-lbl rm-lagoon-lbl">
+        {lang === 'en' ? 'Lagoon' : 'Laguna'}
+      </text>
+      {/* The Lido and Pellestrina: the long barrier islands along the sea. */}
+      <path className="rm-island rm-island--strip" d="M748 404 C728 436 710 474 694 512 C682 542 672 570 662 600" />
+      {/* The historic city (the "fish"), Giudecca below it. */}
+      <path
+        className="rm-island"
+        d="M560 458 C584 446 618 446 644 456 C664 464 668 484 652 494 C628 506 590 504 562 494 C548 488 546 466 560 458 Z"
+      />
+      <path className="rm-island" d="M566 506 C590 500 626 500 648 506 C632 512 590 513 566 506 Z" />
+      <ellipse className="rm-island" cx="616" cy="424" rx="13" ry="7" />
+      <ellipse className="rm-island" cx="684" cy="388" rx="9" ry="6" />
+      <ellipse className="rm-island" cx="704" cy="368" rx="8" ry="5" />
+      <text x="636" y="444" className="rm-island-lbl">
+        Murano
+      </text>
+      <text x="698" y="402" className="rm-island-lbl">
+        Burano
+      </text>
+      <text x="716" y="560" className="rm-island-lbl">
+        Lido
+      </text>
+      {/* The road and rail causeway from Mestre to Piazzale Roma. */}
+      <path className="rm-causeway" d="M470 428 L540 470" />
+
+      <path className="rm-ridge" d="M430 130 C 540 80, 700 70, 860 150" />
+      {peaks.map(([x, y]) => (
+        <path key={`${x}-${y}`} className="rm-mt" d={`M${x} ${y} L${x + 14} ${y - 18} L${x + 28} ${y}`} />
+      ))}
+      <text x="720" y="160" className="rm-region-it">
+        {lang === 'en' ? 'Dolomites' : 'Dolomiti'}
+      </text>
+      <text x="150" y="300" className="rm-region">
+        VENETO
+      </text>
+      <path
+        className="rm-arno"
+        d="M616 40 C626 110 650 170 690 222 C724 266 760 296 812 320"
+      />
+      <text x="696" y="252" className="rm-river-lbl">
+        Piave
+      </text>
+    </g>
+  );
+}
+
 function Pin({ kind, x, y }: { kind: string; x: number; y: number }) {
   return (
     <g className={`rm-pin rm-pin--${kind}`}>
@@ -125,6 +196,7 @@ export function RouteMapFigure({ map, lang }: { map: RouteMapData; lang: Lang })
           <rect width={map.viewBox.w} height={map.viewBox.h} className="rm-land" />
           <rect width={map.viewBox.w} height={map.viewBox.h} fill={`url(#${p}-grain)`} />
           {map.backdrop === 'florence' && <FlorenceBackdrop lang={lang} />}
+          {map.backdrop === 'venice' && <VeniceBackdrop lang={lang} />}
 
           <g className="rm-routes">
             {map.destinations.map((d) => (
@@ -188,7 +260,12 @@ export function RouteMapFigure({ map, lang }: { map: RouteMapData; lang: Lang })
           <g className="rm-hub" transform={`translate(${hub.x} ${hub.y})`} aria-hidden="true">
             <circle r="30" className="rm-hub-halo" />
             <circle r="21" className="rm-hub-core" />
-            <path className="rm-dome" d="M-11 7 H11 V4 H9 C9 -4 4 -9 0 -10 C-4 -9 -9 -4 -9 4 H-11 Z M-2 -10 H2 V-14 H-2 Z" />
+            {map.backdrop === 'venice' ? (
+              // An arched bridge: Venice's hub is where the road meets the bridges.
+              <path className="rm-dome" d="M-14 7 V3 C-9 -7 9 -7 14 3 V7 H9 V5 C6 -1 -6 -1 -9 5 V7 Z" />
+            ) : (
+              <path className="rm-dome" d="M-11 7 H11 V4 H9 C9 -4 4 -9 0 -10 C-4 -9 -9 -4 -9 4 H-11 Z M-2 -10 H2 V-14 H-2 Z" />
+            )}
           </g>
           <text x={hub.x} y={hub.y + 62} textAnchor="middle" className="rm-hub-lbl">
             {hub.name[lang]}

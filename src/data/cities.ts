@@ -93,12 +93,13 @@ export const cities: City[] = [
   },
   {
     id: 'venice',
+    fullPage: true,
     slug: { en: 'venice', it: 'venezia' },
     name: { en: 'Venice', it: 'Venezia' },
     gateways: { en: 'VCE · TSF · Piazzale Roma', it: 'VCE · TSF · Piazzale Roma' },
     cardText: {
-      en: 'Road transfers end at Piazzale Roma or the Tronchetto, where we hand you over cleanly to your water transport.',
-      it: 'I transfer su gomma terminano a Piazzale Roma o al Tronchetto, dove il passaggio al trasporto acqueo avviene senza intoppi.',
+      en: 'Road transfers end at Piazzale Roma or the Tronchetto. We drop you at the right point for your hotel and tell you how to go on from there.',
+      it: 'I transfer su gomma terminano a Piazzale Roma o al Tronchetto: vi lasciamo nel punto giusto per il vostro hotel e vi spieghiamo come proseguire.',
     },
     stubIntro: {
       en: 'Venice has no road access to the centre, so the handover point matters. We explain exactly where the car stops before you book.',

@@ -8,7 +8,8 @@ import RichText from './RichText';
 import { EARLY_SUBMIT_GUARD } from './QuoteForm';
 
 /**
- * The location pages' booking form (Rome, Milan): the hero's "booking bar".
+ * The location pages' booking form (Rome, Milan, Florence, Venice): the
+ * hero's "booking bar".
  *
  * Same pipeline as the contact page's QuoteForm: same field names, the same
  * QuoteFormScript (validation, error summary, honeypot, send) and the same
@@ -18,15 +19,33 @@ import { EARLY_SUBMIT_GUARD } from './QuoteForm';
  * the shared premium fleet (src/data/fleet.ts), and a "Return trip" checkbox.
  * Each page passes its own wording (`copy`, the `form` block of its copy).
  *
+ * Two layouts, with the same fields, names and pipeline:
+ * - `grid` (default): every field in one grid (Rome, Milan, Florence);
+ * - `pass` (Venice): a one-row "boarding pass" bar (pickup, drop-off, date,
+ *   time, passengers, submit) and a "More options" <details> holding the
+ *   rest. QuoteFormScript opens the <details> when a required field inside
+ *   it is missing, so the error summary's links always reach a visible field.
+ *
  * Required fields are marked with an asterisk, explained by the note under
  * the heading; `required` itself is what assistive tech announces.
  */
 export type BookingFormCopy = RomeCopy['form'] & {
-  /** Optional line under the submit button (Florence). */
+  /** Optional line under the submit button (Florence, Venice). */
   submitNote?: string;
+  /** The `pass` layout's "More options" summary and its hint. */
+  more?: string;
+  moreHint?: string;
 };
 
-export default function BookingForm({ lang, copy }: { lang: Lang; copy: BookingFormCopy }) {
+export default function BookingForm({
+  lang,
+  copy,
+  layout = 'grid',
+}: {
+  lang: Lang;
+  copy: BookingFormCopy;
+  layout?: 'grid' | 'pass';
+}) {
   const f = t(lang).form;
   const r = copy;
   const today = new Date().toISOString().slice(0, 10);
@@ -42,10 +61,198 @@ export default function BookingForm({ lang, copy }: { lang: Lang; copy: BookingF
     </span>
   );
 
+  const pickup = (
+    <div className="field bk-wide">
+      <label htmlFor="qf-pickup">
+        {r.pickup}
+        {star}
+      </label>
+      <input
+        type="text"
+        id="qf-pickup"
+        name="pickup"
+        placeholder={r.pickupPh}
+        required
+        aria-describedby="qf-pickup-error"
+      />
+      <p className="field__error" id="qf-pickup-error" data-error-for="qf-pickup">
+        {f.errors.pickup}
+      </p>
+    </div>
+  );
+
+  const dropoff = (
+    <div className="field bk-wide">
+      <label htmlFor="qf-dropoff">
+        {r.dropoff}
+        {star}
+      </label>
+      <input
+        type="text"
+        id="qf-dropoff"
+        name="dropoff"
+        placeholder={r.dropoffPh}
+        required
+        aria-describedby="qf-dropoff-error"
+      />
+      <p className="field__error" id="qf-dropoff-error" data-error-for="qf-dropoff">
+        {f.errors.dropoff}
+      </p>
+    </div>
+  );
+
+  const date = (
+    <div className="field">
+      <label htmlFor="qf-date">
+        {r.date}
+        {star}
+      </label>
+      <input type="date" id="qf-date" name="date" min={today} required aria-describedby="qf-date-error" />
+      <p className="field__error" id="qf-date-error" data-error-for="qf-date">
+        {f.errors.date}
+      </p>
+    </div>
+  );
+
+  const time = (
+    <div className="field">
+      <label htmlFor="qf-time">{r.time}</label>
+      <input type="time" id="qf-time" name="time" />
+    </div>
+  );
+
+  const passengers = (
+    <div className="field">
+      <label htmlFor="qf-passengers">{f.passengers}</label>
+      <input
+        type="number"
+        id="qf-passengers"
+        name="passengers"
+        min="1"
+        max="16"
+        defaultValue="2"
+        inputMode="numeric"
+      />
+    </div>
+  );
+
+  const luggage = (
+    <div className="field">
+      <label htmlFor="qf-luggage">{f.luggage}</label>
+      <input
+        type="number"
+        id="qf-luggage"
+        name="luggage"
+        min="0"
+        max="20"
+        defaultValue="2"
+        inputMode="numeric"
+      />
+    </div>
+  );
+
+  // Pre-selected by the fleet cards' "Book" buttons (data-vehicle) or
+  // ?vehicle=<id>. Stored as the English class name.
+  const vehicle = (
+    <div className="field bk-wide">
+      <label htmlFor="qf-vehicle">{r.vehicle}</label>
+      <select id="qf-vehicle" name="vehicle" defaultValue="">
+        <option value="">{r.vehicleNone}</option>
+        {fleet.map((v) => (
+          <option value={v.formValue} data-vehicle-id={v.id} key={v.id}>
+            {`${v.name[lang]} · ${v.tier[lang]}`}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+
+  const name = (
+    <div className="field bk-wide">
+      <label htmlFor="qf-name">
+        {f.name}
+        {star}
+      </label>
+      <input type="text" id="qf-name" name="name" autoComplete="name" required aria-describedby="qf-name-error" />
+      <p className="field__error" id="qf-name-error" data-error-for="qf-name">
+        {f.errors.name}
+      </p>
+    </div>
+  );
+
+  const email = (
+    <div className="field bk-wide">
+      <label htmlFor="qf-email">
+        {f.email}
+        {star}
+      </label>
+      <input type="email" id="qf-email" name="email" autoComplete="email" required aria-describedby="qf-email-error" />
+      <p className="field__error" id="qf-email-error" data-error-for="qf-email">
+        {f.errors.email}
+      </p>
+    </div>
+  );
+
+  const phone = (
+    <div className="field bk-wide">
+      <label htmlFor="qf-phone">
+        {r.phone}
+        {star}
+      </label>
+      <input type="tel" id="qf-phone" name="phone" autoComplete="tel" required aria-describedby="qf-phone-error" />
+      <p className="field__error" id="qf-phone-error" data-error-for="qf-phone">
+        {f.errors.phone}
+      </p>
+    </div>
+  );
+
+  const notes = (
+    <div className="field bk-wide">
+      <label htmlFor="qf-notes">{r.notes}</label>
+      <textarea id="qf-notes" name="notes" rows={1} placeholder={r.notesPh}></textarea>
+    </div>
+  );
+
+  const checks = (
+    <div className="bookbar__checks">
+      <div className="field field--check">
+        <input type="checkbox" id="qf-return" name="return_trip" value="yes" aria-describedby="qf-return-hint" />
+        <label htmlFor="qf-return">
+          <strong>{r.returnTrip}</strong>
+          <span className="muted" id="qf-return-hint">{` (${r.returnHint})`}</span>
+        </label>
+      </div>
+
+      <div className="field field--check">
+        <input
+          type="checkbox"
+          id="qf-consent"
+          name="consent"
+          value="yes"
+          required
+          aria-describedby="qf-consent-error"
+        />
+        <label htmlFor="qf-consent">
+          {f.consent}
+          {star}
+        </label>
+        <p className="field__error" id="qf-consent-error" data-error-for="qf-consent">
+          {f.errors.consent}
+        </p>
+      </div>
+    </div>
+  );
+
+  const submit = (
+    <button className="btn btn--primary btn--lg bookbar__submit" type="submit">
+      {r.submit}
+    </button>
+  );
+
   return (
     <>
       <form
-        className="form bookbar"
+        className={layout === 'pass' ? 'form bookbar bookbar--pass' : 'form bookbar'}
         id="quote-form"
         method="post"
         noValidate
@@ -74,179 +281,56 @@ export default function BookingForm({ lang, copy }: { lang: Lang; copy: BookingF
           <ul></ul>
         </div>
 
-        <div className="bookbar__grid">
-          <div className="field bk-wide">
-            <label htmlFor="qf-pickup">
-              {r.pickup}
-              {star}
-            </label>
-            <input
-              type="text"
-              id="qf-pickup"
-              name="pickup"
-              placeholder={r.pickupPh}
-              required
-              aria-describedby="qf-pickup-error"
-            />
-            <p className="field__error" id="qf-pickup-error" data-error-for="qf-pickup">
-              {f.errors.pickup}
-            </p>
-          </div>
-
-          <div className="field bk-wide">
-            <label htmlFor="qf-dropoff">
-              {r.dropoff}
-              {star}
-            </label>
-            <input
-              type="text"
-              id="qf-dropoff"
-              name="dropoff"
-              placeholder={r.dropoffPh}
-              required
-              aria-describedby="qf-dropoff-error"
-            />
-            <p className="field__error" id="qf-dropoff-error" data-error-for="qf-dropoff">
-              {f.errors.dropoff}
-            </p>
-          </div>
-
-          <div className="field">
-            <label htmlFor="qf-date">
-              {r.date}
-              {star}
-            </label>
-            <input type="date" id="qf-date" name="date" min={today} required aria-describedby="qf-date-error" />
-            <p className="field__error" id="qf-date-error" data-error-for="qf-date">
-              {f.errors.date}
-            </p>
-          </div>
-
-          <div className="field">
-            <label htmlFor="qf-time">{r.time}</label>
-            <input type="time" id="qf-time" name="time" />
-          </div>
-
-          <div className="field">
-            <label htmlFor="qf-passengers">{f.passengers}</label>
-            <input
-              type="number"
-              id="qf-passengers"
-              name="passengers"
-              min="1"
-              max="16"
-              defaultValue="2"
-              inputMode="numeric"
-            />
-          </div>
-
-          <div className="field">
-            <label htmlFor="qf-luggage">{f.luggage}</label>
-            <input
-              type="number"
-              id="qf-luggage"
-              name="luggage"
-              min="0"
-              max="20"
-              defaultValue="2"
-              inputMode="numeric"
-            />
-          </div>
-
-          {/* Pre-selected by the fleet cards' "Book" buttons (data-vehicle)
-              or ?vehicle=<id>. Stored as the English class name. */}
-          <div className="field bk-wide">
-            <label htmlFor="qf-vehicle">{r.vehicle}</label>
-            <select id="qf-vehicle" name="vehicle" defaultValue="">
-              <option value="">{r.vehicleNone}</option>
-              {fleet.map((v) => (
-                <option value={v.formValue} data-vehicle-id={v.id} key={v.id}>
-                  {`${v.name[lang]} · ${v.tier[lang]}`}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="field bk-wide">
-            <label htmlFor="qf-name">
-              {f.name}
-              {star}
-            </label>
-            <input type="text" id="qf-name" name="name" autoComplete="name" required aria-describedby="qf-name-error" />
-            <p className="field__error" id="qf-name-error" data-error-for="qf-name">
-              {f.errors.name}
-            </p>
-          </div>
-
-          <div className="field bk-wide">
-            <label htmlFor="qf-email">
-              {f.email}
-              {star}
-            </label>
-            <input
-              type="email"
-              id="qf-email"
-              name="email"
-              autoComplete="email"
-              required
-              aria-describedby="qf-email-error"
-            />
-            <p className="field__error" id="qf-email-error" data-error-for="qf-email">
-              {f.errors.email}
-            </p>
-          </div>
-
-          <div className="field bk-wide">
-            <label htmlFor="qf-phone">
-              {r.phone}
-              {star}
-            </label>
-            <input type="tel" id="qf-phone" name="phone" autoComplete="tel" required aria-describedby="qf-phone-error" />
-            <p className="field__error" id="qf-phone-error" data-error-for="qf-phone">
-              {f.errors.phone}
-            </p>
-          </div>
-
-          <div className="field bk-wide">
-            <label htmlFor="qf-notes">{r.notes}</label>
-            <textarea id="qf-notes" name="notes" rows={1} placeholder={r.notesPh}></textarea>
-          </div>
-        </div>
-
-        <div className="bookbar__foot">
-          <div className="bookbar__checks">
-            <div className="field field--check">
-              <input type="checkbox" id="qf-return" name="return_trip" value="yes" aria-describedby="qf-return-hint" />
-              <label htmlFor="qf-return">
-                <strong>{r.returnTrip}</strong>
-                <span className="muted" id="qf-return-hint">{` (${r.returnHint})`}</span>
-              </label>
+        {layout === 'pass' ? (
+          <>
+            <div className="pass__row">
+              {pickup}
+              {dropoff}
+              {date}
+              {time}
+              {passengers}
+              <div className="pass__go">{submit}</div>
+            </div>
+            <details className="pass__more" data-more="">
+              <summary>
+                <span className="pass__more-label">{r.more}</span>
+                {r.moreHint && <span className="pass__more-hint">{r.moreHint}</span>}
+              </summary>
+              <div className="pass__grid">
+                {name}
+                {email}
+                {phone}
+                {luggage}
+                {vehicle}
+                {notes}
+              </div>
+              {checks}
+            </details>
+            {r.submitNote && <p className="note bookbar__submit-note">{r.submitNote}</p>}
+          </>
+        ) : (
+          <>
+            <div className="bookbar__grid">
+              {pickup}
+              {dropoff}
+              {date}
+              {time}
+              {passengers}
+              {luggage}
+              {vehicle}
+              {name}
+              {email}
+              {phone}
+              {notes}
             </div>
 
-            <div className="field field--check">
-              <input
-                type="checkbox"
-                id="qf-consent"
-                name="consent"
-                value="yes"
-                required
-                aria-describedby="qf-consent-error"
-              />
-              <label htmlFor="qf-consent">
-                {f.consent}
-                {star}
-              </label>
-              <p className="field__error" id="qf-consent-error" data-error-for="qf-consent">
-                {f.errors.consent}
-              </p>
+            <div className="bookbar__foot">
+              {checks}
+              {submit}
+              {r.submitNote && <p className="note bookbar__submit-note">{r.submitNote}</p>}
             </div>
-          </div>
-
-          <button className="btn btn--primary btn--lg bookbar__submit" type="submit">
-            {r.submit}
-          </button>
-          {r.submitNote && <p className="note bookbar__submit-note">{r.submitNote}</p>}
-        </div>
+          </>
+        )}
 
         {/* Honeypot: bots fill it, people never see it. */}
         <div className="visually-hidden" aria-hidden="true">

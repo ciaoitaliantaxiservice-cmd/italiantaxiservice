@@ -158,6 +158,39 @@ into JSON-LD.
 | loc-florence-hotel-{four-seasons, st-regis, savoy, portrait, helvetia-bristol, villa-san-michele} | IMG | Hotel photos you have the right to use (no logos) | open |
 | child-seat-policy | VERIFY | Child seats on request and free of charge (FAQ, Pisa Airport guide) | open |
 
+## Venice page (`loc-venice`): `/en/locations/venice/` and `/it/localita/venezia/`
+
+Facts and copy live in `src/data/venice.ts` (route map: `src/data/route-maps.ts`);
+each slot has a `// PLACEHOLDER(TYPE:ID)` comment. Fleet capacities use the
+shared fleet IDs above. `response-time`, `pricing-inclusions` and
+`child-seat-policy` are the shared ones listed under Florence. Prices never
+go into JSON-LD.
+
+| ID | Type | What's needed | Status |
+|---|---|---|---|
+| loc-venice-og | IMG | Social sharing image, 1200×630 (the page uses the default OG image until then) | open |
+| loc-venice-wait | VERIFY | Free waiting minutes at the airports (hero trust chip) | open |
+| loc-venice-distances | VERIFY | Road km and drive times from Piazzale Roma: numbers band, ticket cards, ride ribbon | open |
+| loc-venice-station-meet | VERIFY | How the driver meets guests at Santa Lucia station (exit, walk over the Constitution Bridge) | open |
+| loc-venice-cruise-terminal | VERIFY | Which terminal (Marittima, Fusina, Marghera) each cruise line uses in 2027 | open |
+| loc-venice-boat-options | VERIFY | Water bus from Piazzale Roma and the water taxi rank by the bridge (we don't book boats) | open |
+| loc-venice-{vce, tsf, vrn, santa-lucia, mestre, cruise}-sedan | PRICE | "From" fare per arrival point, E-Class | open |
+| loc-venice-{e-class, s-class, v-class, 5-series, 7-series}-from | PRICE | "From" price per car in Venice | open |
+| loc-venice-dest-{san-marco, basilica, doges-palace, rialto, grand-canal, accademia, guggenheim, salute, bovolo, acqua-alta, fenice, frari} | IMG | Destination photos, 3:2, WebP; file names and alt text in `content/image-alt-text.md` ("Pending photos (Venice page…)") | open |
+| loc-venice-walk-times | VERIFY | Walking minutes from Piazzale Roma to each sight, and free/ticketed | open |
+| loc-venice-exp-{murano, burano, lido, gondola, cicchetti} | IMG | Lagoon and experience photos, 16:10 | open |
+| loc-venice-boat-times | VERIFY | Boat times to Murano, Burano/Torcello and the Lido; gondola ride length | open |
+| loc-venice-climate | VERIFY | Monthly average high / low (°C) and the month flags | open |
+| loc-venice-access-fee | VERIFY | 2027 access-fee calendar and rules (check cda.ve.it): weather callout and FAQ | open |
+| loc-venice-trip-{treviso, padua, jesolo, vicenza, bassano, prosecco, verona, garda, cortina} | PRICE | Day-trip price, driver waits | open |
+| loc-venice-trip-{trieste, bologna, ljubljana, florence, milan, como} | PRICE | One-way price (Ljubljana is cross-border) | open |
+| loc-venice-video | IMG | 21:9 / 16:9 film: arrivals, the causeway and the Piazzale Roma drop-off, no sound, poster image, no autoplay | open |
+| loc-venice-hotel-{gritti, danieli, aman, cipriani, papadopoli, santa-chiara} | IMG | Hotel photos you have the right to use (no logos) | open |
+| loc-venice-hotel-stars | VERIFY | Star rating of each of the six hotels | open |
+| loc-venice-hotel-access | VERIFY | Each hotel's access: own jetty / boat only / walk from Piazzale Roma | open |
+| loc-venice-ride-hailing | VERIFY | FAQ answer on ride-hailing apps in Venice (no brand named) | open |
+| loc-venice-meeting-bay | VERIFY | The exact Piazzale Roma bay the driver uses, and the photo sent with bookings | open |
+
 ## Blog: `/en/blog/` and `/it/blog/`
 
 | ID | Type | What's needed | Status |
@@ -195,6 +228,5 @@ need the full playbook build:
 
 | Area | EN | IT | Status |
 |---|---|---|---|
-| Venice | `/en/locations/venice/` | `/it/localita/venezia/` | stub (noindex) |
 | Naples | `/en/locations/naples/` | `/it/localita/napoli/` | stub (noindex) |
 | Amalfi Coast | `/en/locations/amalfi-coast/` | `/it/localita/costiera-amalfitana/` | stub (noindex) |
