@@ -77,7 +77,8 @@ refuses anything but 465.
 | `functions/notify-quote/index.ts` | The Edge Function: auth, claim the row, send with Nodemailer. |
 | `functions/notify-quote/emails.ts` | Validation and the content of both emails (no I/O). |
 | `functions/notify-quote/deno.json` | Pinned `nodemailer@7.0.13` and `@supabase/supabase-js@2.118.0`. |
-| `migrations/20261123000000_keep_alive.sql` | `keep_alive()`: returns the server time, for the keep-alive ping. Applied 23 Nov 2026. |
+| `migrations/20261123000000_keep_alive.sql` | `keep_alive()` v1: read-only (returns the server time). Applied 23 Nov 2026; replaced by the next file. |
+| `migrations/20261215000000_keep_alive_write.sql` | `keep_alive()` v2: writes one row in `keep_alive_pings` on every ping, so the ping counts as activity. |
 | `migrations/20261125000000_contact_messages.sql` | `contact_messages`: the contact form's messages (service role only). |
 | `functions/contact-message/index.ts` | The contact form's function: origin, honeypot, 3-second minimum, Turnstile, rate limit, store, email. |
 | `functions/contact-message/message.ts` | Cleaning, validation and the contact alert email (no I/O). |
@@ -120,11 +121,17 @@ Without the site key the form validates, then points visitors at email.
 
 The free plan pauses a project after about a week without activity, and a
 paused project silently stops the quote form. `.github/workflows/supabase-keep-alive.yml`
-calls `POST /rest/v1/rpc/keep_alive` with the publishable key every Monday
-and Thursday at 06:17 UTC (never more than 4 days apart). It needs no
-secrets. If Supabase does not answer, the run fails and GitHub emails the
-repository owner: resume the project in the dashboard, then press
-**Actions → Supabase keep-alive → Run workflow** to confirm.
+calls `POST /rest/v1/rpc/keep_alive` with the publishable key every day at
+06:17 UTC. It needs no secrets. If Supabase does not answer, the run fails
+and GitHub emails the repository owner: resume the project in the dashboard,
+then press **Actions → Supabase keep-alive → Run workflow** to confirm.
+
+The ping must **write**. The first version only read (`select now()`), and the
+project was paused anyway (around 3 Dec and 14 Dec 2026) while those pings
+succeeded. Since 15 Dec, `keep_alive()` updates the single row of
+`public.keep_alive_pings` (`pinged_at`, `pings`), which anon cannot touch
+directly. To see the last ping: `select * from public.keep_alive_pings;`.
+It runs daily because GitHub often starts scheduled runs many hours late.
 
 GitHub runs schedules only from `main`, and turns them off in a public repo
 after 60 days without commits (it emails a warning first; re-enable it in the
@@ -143,6 +150,7 @@ npx supabase@3.1.0 db query --remote=$R --yes -f supabase/migrations/20261113000
 npx supabase@3.1.0 db query --remote=$R --yes -f supabase/migrations/20261113010000_notify_webhook.sql
 npx supabase@3.1.0 db query --remote=$R --yes -f supabase/migrations/20261123000000_keep_alive.sql
 npx supabase@3.1.0 db query --remote=$R --yes -f supabase/migrations/20261125000000_contact_messages.sql
+npx supabase@3.1.0 db query --remote=$R --yes -f supabase/migrations/20261215000000_keep_alive_write.sql
 
 # 2. Secrets. WEBHOOK_SECRET must also be stored in Vault as
 #    notify_quote_webhook_secret (see the comment in the webhook migration).

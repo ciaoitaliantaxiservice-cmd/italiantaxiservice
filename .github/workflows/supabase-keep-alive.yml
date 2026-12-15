@@ -1,11 +1,14 @@
 # Keeps the Supabase project awake. The free plan pauses a project after
-# about a week with no activity; this runs a tiny database query twice a
-# week (Monday and Thursday, 06:17 UTC), so the gap is never more than 4 days.
+# about a week with no activity; this pings it EVERY DAY (06:17 UTC).
+# Daily, not twice a week: GitHub often starts scheduled runs many hours
+# late (up to ~19 h seen here), and twice a week left gaps of 5 days.
 #
 # - Uses only the publishable (anon) key, which is public by design and
 #   already ships in the site (src/data/site.mjs). No secrets are needed.
-# - Calls public.keep_alive() (supabase/migrations/20261123000000_keep_alive.sql),
-#   which returns the server time and reads no table.
+# - Calls public.keep_alive() (supabase/migrations/20261215000000_keep_alive_write.sql),
+#   which WRITES: it updates one row in public.keep_alive_pings. The first
+#   version only read (select now()) and the project was paused anyway, so a
+#   read-only call does not count as activity.
 # - If the project is already paused or down, the run fails and GitHub emails
 #   the repository owner, so a pause is noticed instead of found by a customer.
 # - GitHub runs scheduled workflows from the default branch (main) only, and
@@ -15,7 +18,7 @@ name: Supabase keep-alive
 
 on:
   schedule:
-    - cron: '17 6 * * 1,4'
+    - cron: '17 6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,23 +29,36 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      # v5 runs on Node 24 (v4 targets the deprecated Node 20).
+      - uses: actions/checkout@v5
         with:
           sparse-checkout: src/data/site.mjs
           sparse-checkout-cone-mode: false
 
+      # Three attempts, 30 s apart. The error names the cause:
+      # - host not found (curl exit 6): Supabase removes a project's DNS name
+      #   while it is paused, so the project is paused (or deleted);
+      # - any other answer: the project is up but the call failed (HTTP code
+      #   and body are in the log).
       - name: Query the database
         run: |
           eval "$(node --input-type=module -e "
             const s = await import('./src/data/site.mjs');
             console.log('URL=' + s.SUPABASE_URL + ' KEY=' + s.SUPABASE_ANON_KEY);
           ")"
+          host="${URL#https://}"
+          dashboard="https://supabase.com/dashboard/project/${host%%.*}"
           for attempt in 1 2 3; do
-            status=$(curl -sS -o body.txt -w '%{http_code}' -X POST "$URL/rest/v1/rpc/keep_alive" \
-              -H "apikey: $KEY" -H 'Content-Type: application/json' -d '{}') || status=000
-            echo "Attempt $attempt: HTTP $status $(cat body.txt 2>/dev/null)"
-            [ "$status" = 200 ] && exit 0
-            sleep 20
+            rc=0
+            status=$(curl -sS --max-time 30 -o body.txt -w '%{http_code}' -X POST "$URL/rest/v1/rpc/keep_alive" \
+              -H "apikey: $KEY" -H 'Content-Type: application/json' -d '{}') || rc=$?
+            echo "Attempt $attempt: curl exit $rc, HTTP ${status:-000} $(cat body.txt 2>/dev/null)"
+            [ "$rc" = 0 ] && [ "$status" = 200 ] && exit 0
+            [ "$attempt" = 3 ] || sleep 30
           done
-          echo "::error::Supabase did not answer. It may be paused: resume it at https://supabase.com/dashboard/project/zuutmiilqhtqgfvowlns"
+          if [ "$rc" = 6 ]; then
+            echo "::error::The Supabase project's address does not exist: the project is paused (or deleted). Restore it at $dashboard"
+          else
+            echo "::error::Supabase answered with an error (curl exit $rc, HTTP ${status:-000}). Check the project at $dashboard and the log above."
+          fi
           exit 1
