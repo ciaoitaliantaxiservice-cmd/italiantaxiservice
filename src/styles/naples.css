@@ -1,0 +1,1782 @@
+/* ==========================================================================
+   Naples page (src/components/sections/NaplesBody.tsx). Its own layouts,
+   built from the site's tokens (no new colours), and four Naples-only motifs:
+   a low-contrast majolica tile pattern (.majolica: hero panel and the port
+   section only), the thin Vesuvius skyline line (BayMotifs.tsx), the
+   segmented hub switcher and the air-vs-sea chart.
+   Motion is off under prefers-reduced-motion, and the reveal is armed only by
+   CityPageScript (data-motion="on"), so nothing is hidden without script.
+   Loaded in the components layer (main.css).
+   ========================================================================== */
+
+/* ---- Motifs ------------------------------------------------------------ */
+
+/* Majolica: a 56px tile of a diamond, four quarter-circles and a centre dot,
+   hairline Verde Profondo at very low contrast on Bianco. */
+.majolica {
+  background-color: var(--c-bianco);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%2300693a' stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Cpath d='M0 14A14 14 0 0 0 14 0M42 0a14 14 0 0 0 14 14M56 42a14 14 0 0 0-14 14M14 56A14 14 0 0 0 0 42'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3C/g%3E%3Ccircle cx='28' cy='28' r='1.6' fill='%2300693a' fill-opacity='.12'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+.vesuvius-line {
+  display: block;
+  width: 100%;
+  height: 3rem;
+  overflow: visible;
+}
+
+.vesuvius-line path {
+  fill: none;
+  stroke: var(--c-verde-profondo);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .np-hero__line path {
+    animation: np-draw 2.6s var(--ease) 0.2s both;
+  }
+}
+
+@keyframes np-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Eyebrow: a small tile diamond instead of the tricolore (once per page, in the hero). */
+.np-eyebrow__tile {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--c-verde-felce);
+  transform: rotate(45deg);
+}
+
+.np-eyebrow--dark {
+  color: var(--c-verde-chiaro);
+}
+
+.np-eyebrow--dark .np-eyebrow__tile {
+  border-color: var(--c-verde-chiaro);
+}
+
+.np-note {
+  margin-top: var(--s-4);
+}
+
+.np-note .icon {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  vertical-align: -3px;
+  color: var(--c-verde-felce);
+}
+
+.np-more {
+  margin-top: var(--s-6);
+}
+
+.np-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 700;
+}
+
+.np-link .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* ---- 1. Hero: diagonal split -------------------------------------------- */
+
+.np-hero {
+  position: relative;
+  background: var(--c-bianco);
+}
+
+.np-hero__grid {
+  display: grid;
+  grid-template-areas: 'text' 'media' 'form';
+}
+
+.np-hero__media {
+  grid-area: media;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
+}
+
+.np-hero__media picture,
+.np-hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.np-hero__text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-6) var(--gutter) var(--s-8);
+}
+
+.np-hero__text h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 3.4vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.np-hero__lead {
+  margin: 0;
+  font-size: var(--t-lead);
+  line-height: 1.6;
+  color: var(--c-carbone);
+}
+
+.np-hero__trust {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+
+.np-hero__trust li {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+}
+
+.np-hero__trust .icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--c-verde-felce);
+}
+
+.np-hero__form {
+  grid-area: form;
+  padding: var(--s-6) var(--gutter) var(--s-4);
+}
+
+.np-hero__form .bookbar {
+  background: var(--c-white);
+  box-shadow: var(--shadow-card);
+}
+
+/* The form sits in a narrow column: pair the fields up from 26rem so the
+   hero stays short. Only the notes run full width. */
+@container quote-form (min-width: 26rem) {
+  .np-hero__form .bookbar__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .np-hero__form .bookbar__grid .bk-wide {
+    grid-column: auto;
+  }
+
+  .np-hero__form .bookbar__grid .field:has(textarea) {
+    grid-column: span 2;
+  }
+}
+
+.np-hero__line {
+  margin-top: var(--s-2);
+}
+
+@media (min-width: 40rem) {
+  .np-hero__text,
+  .np-hero__form {
+    padding-inline: var(--s-8);
+  }
+}
+
+@media (min-width: 64rem) {
+  .np-hero__grid {
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'media text'
+      'media form';
+  }
+
+  .np-hero__lead {
+    font-size: var(--t-base);
+  }
+
+  .np-hero__media {
+    aspect-ratio: auto;
+    min-height: 100%;
+    /* The slant: the photo's right edge leans in towards the bottom. */
+    clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+    margin-right: -8%;
+  }
+
+  .np-hero__text {
+    position: relative;
+    z-index: 1;
+    padding: var(--s-10) max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))) var(--s-6) var(--s-8);
+  }
+
+  .np-hero__form {
+    position: relative;
+    z-index: 1;
+    padding: 0 max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))) var(--s-8) var(--s-8);
+  }
+}
+
+/* ---- 2. Naples in 30 seconds: the ruler line ----------------------------- */
+
+.np-facts {
+  padding-block: var(--s-10) var(--s-12);
+}
+
+.np-facts__heading {
+  margin: 0 0 var(--s-6);
+  font-size: var(--t-h3);
+}
+
+.np-ruler {
+  position: relative;
+  display: grid;
+  gap: var(--s-6);
+  margin: 0;
+  padding: var(--s-6) 0 0;
+  list-style: none;
+  border-top: 1px solid var(--c-carbone);
+}
+
+/* Ruler ticks along the top line. */
+.np-ruler::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-image: repeating-linear-gradient(90deg, var(--c-carbone) 0 1px, transparent 1px 16px);
+  opacity: 0.35;
+}
+
+.np-ruler li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--s-3);
+  align-items: baseline;
+}
+
+.np-ruler__tick {
+  position: absolute;
+  top: calc(-1 * var(--s-6) - 6px);
+  left: 0;
+  width: 2px;
+  height: 18px;
+  background: var(--c-verde-felce);
+}
+
+.np-ruler .icon {
+  grid-row: span 2;
+  align-self: start;
+  color: var(--c-verde-profondo);
+}
+
+.np-ruler__fig {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.np-ruler__text {
+  grid-column: 2;
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-small);
+  line-height: 1.55;
+  color: var(--c-pietra);
+}
+
+@media (min-width: 48rem) {
+  .np-ruler {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .np-ruler {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-8);
+  }
+}
+
+/* ---- 3. Hub switcher ------------------------------------------------------ */
+
+.np-hubs__seg {
+  display: none;
+}
+
+/* With script: a segmented control above one panel at a time. */
+[data-tabs='on'] .np-hubs__seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 36rem;
+  margin-bottom: var(--s-6);
+  padding: 4px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-white);
+}
+
+.np-hubs__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: var(--s-2) var(--s-3);
+  border: 0;
+  border-radius: calc(var(--radius) - 2px);
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: var(--c-carbone);
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.np-hubs__tab .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.np-hubs__tab:hover {
+  background: var(--c-bianco);
+}
+
+.np-hubs__tab[aria-selected='true'] {
+  background: var(--c-verde-profondo);
+  color: var(--c-white);
+}
+
+.np-hubs__panel + .np-hubs__panel {
+  margin-top: var(--s-10);
+}
+
+[data-tabs='on'] .np-hubs__panel + .np-hubs__panel {
+  margin-top: 0;
+}
+
+.np-hubs__group {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-4);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: var(--t-small);
+  color: var(--c-verde-profondo);
+}
+
+[data-tabs='on'] .np-hubs__group {
+  display: none;
+}
+
+.np-hubs__list {
+  display: grid;
+  gap: var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .np-hubs__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 72rem) {
+  .np-hubs__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.np-hub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-6);
+  border-top: 3px solid var(--c-verde-felce);
+  border-radius: var(--radius);
+  background: var(--c-white);
+  box-shadow: var(--shadow-soft);
+}
+
+.np-hub__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.np-hub__code {
+  padding: 2px var(--s-2);
+  border: 1.5px solid var(--c-carbone);
+  font-weight: 800;
+  font-size: var(--t-small);
+  letter-spacing: 0.12em;
+}
+
+.np-hub__pin {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c-bianco);
+  color: var(--c-verde-profondo);
+}
+
+.np-hub__name {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.np-hub__facts {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0;
+  font-weight: 700;
+  color: var(--c-verde-profondo);
+}
+
+.np-hub__facts .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.np-hub__body,
+.np-hub__waits {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+
+.np-hub__waits {
+  padding: var(--s-3);
+  border-left: 3px solid var(--c-verde-chiaro);
+  background: var(--c-bianco);
+}
+
+.np-hub__tips {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+}
+
+.np-hub__tips li {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.np-hub__tips .icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--c-verde-felce);
+}
+
+.np-hub__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: auto;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-border);
+}
+
+/* ---- 4. Port: which pier? -------------------------------------------------- */
+
+.np-port__grid {
+  display: grid;
+  gap: var(--s-8);
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .np-port__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}
+
+.np-port__figure {
+  margin: 0;
+  padding: var(--s-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-white);
+}
+
+.np-port__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.np-port__land { fill: var(--rm-land); stroke: var(--rm-coast); stroke-width: 2; }
+.np-port__sea { fill: var(--rm-sea); }
+.np-port__block { fill: none; stroke: var(--c-pietra); stroke-width: 1.5; }
+.np-port__tower { fill: var(--rm-land); stroke: var(--c-pietra); stroke-width: 1.5; }
+.np-port__square { fill: none; stroke: var(--rm-terrain); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.np-port__walk { fill: none; stroke: var(--c-verde-profondo); stroke-width: 2.5; stroke-dasharray: 1 7; stroke-linecap: round; }
+.np-port__pin { fill: var(--c-white); stroke: var(--c-verde-profondo); stroke-width: 3; }
+.np-port__pin--cruise { stroke: var(--c-rosso); }
+
+.np-port__lbl {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--c-carbone);
+}
+
+.np-port__lbl--soft {
+  font-weight: 600;
+  fill: var(--c-pietra);
+}
+
+.np-port__walk-lbl {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--c-verde-profondo);
+}
+
+.np-port__sea-lbl {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 600;
+  fill: var(--c-pietra);
+  opacity: 0.8;
+}
+
+.np-port__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.np-port__times,
+.np-port__line {
+  display: flex;
+  gap: var(--s-3);
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+
+.np-port__times .icon,
+.np-port__line .icon {
+  flex: none;
+  color: var(--c-verde-profondo);
+}
+
+.np-port__line {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--radius);
+  background: var(--c-white);
+  font-weight: 600;
+}
+
+/* Tables (pier table, fleet table): a real table from 48rem, stacked cards below. */
+.np-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--c-white);
+  font-size: var(--t-small);
+}
+
+.np-table th,
+.np-table td {
+  padding: var(--s-3) var(--s-4);
+  text-align: left;
+  vertical-align: top;
+}
+
+.np-table thead th {
+  border-bottom: 2px solid var(--c-carbone);
+  font-size: var(--t-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-pietra);
+}
+
+.np-table tbody tr + tr {
+  border-top: 1px solid var(--c-border);
+}
+
+.np-table tbody th {
+  font-weight: 700;
+  color: var(--c-carbone);
+}
+
+@media (max-width: 47.99rem) {
+  .np-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .np-table,
+  .np-table tbody,
+  .np-table tr,
+  .np-table th,
+  .np-table td {
+    display: block;
+  }
+
+  .np-table tbody tr {
+    padding: var(--s-4);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+  }
+
+  .np-table tbody tr + tr {
+    margin-top: var(--s-3);
+  }
+
+  .np-table {
+    background: transparent;
+  }
+
+  .np-table tbody tr {
+    background: var(--c-white);
+  }
+
+  .np-table th,
+  .np-table td {
+    padding: var(--s-1) 0;
+  }
+
+  .np-table td[data-label]::before {
+    content: attr(data-label) ': ';
+    font-weight: 700;
+    color: var(--c-pietra);
+  }
+
+  .np-table tbody th {
+    font-size: var(--t-base);
+  }
+}
+
+/* ---- 5. Fleet table ------------------------------------------------------- */
+
+.np-fleet {
+  border: 1px solid var(--c-border);
+}
+
+.np-fleet td {
+  vertical-align: middle;
+}
+
+.np-fleet td .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-right: var(--s-2);
+  vertical-align: -3px;
+  color: var(--c-verde-profondo);
+}
+
+.np-fleet__car {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.np-fleet__thumb {
+  position: relative;
+  flex: none;
+  width: 112px;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+
+.np-fleet__name {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--t-base);
+  font-weight: 700;
+}
+
+.np-fleet__tier {
+  font-size: var(--t-fine);
+  font-weight: 500;
+  color: var(--c-pietra);
+}
+
+.np-fleet__book {
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 47.99rem) {
+  .np-fleet {
+    border: 0;
+  }
+
+  .np-fleet__car {
+    padding-bottom: var(--s-3) !important;
+  }
+
+  .np-fleet__book {
+    text-align: left;
+    padding-top: var(--s-3) !important;
+  }
+}
+
+/* ---- 6. Bento grid -------------------------------------------------------- */
+
+.np-bento {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .np-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .np-tile--feature {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 64rem) {
+  .np-bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(19rem, auto);
+    grid-auto-flow: dense;
+  }
+
+  .np-tile--feature {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .np-tile--wide {
+    grid-column: span 2;
+  }
+}
+
+.np-tile {
+  min-height: 16rem;
+}
+
+.np-tile__link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  min-height: inherit;
+  overflow: hidden;
+  border-radius: var(--radius);
+  color: var(--c-white);
+  text-decoration: none;
+  background: var(--c-notte);
+}
+
+.np-tile__media {
+  position: absolute;
+  inset: 0;
+}
+
+.np-tile__media .img-placeholder__tag {
+  margin-top: var(--s-3);
+}
+
+/* Shade over the photo so the white text always reads. */
+.np-tile__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(15 42 30 / 0.1) 0%, rgb(15 42 30 / 0.55) 40%, rgb(15 42 30 / 0.94) 100%);
+  pointer-events: none;
+}
+
+.np-tile__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-5);
+}
+
+.np-tile__area {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-verde-chiaro);
+}
+
+.np-tile__area .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.np-tile__name {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--c-white);
+}
+
+.np-tile--feature .np-tile__name {
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+}
+
+.np-tile__line {
+  font-size: var(--t-small);
+  line-height: 1.55;
+  color: var(--c-text-dark-bg);
+}
+
+.np-tile__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.np-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--s-2);
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  font-size: var(--t-fine);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--c-white);
+}
+
+.np-chip .icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--c-verde-chiaro);
+}
+
+.np-tile__link:hover .np-tile__name,
+.np-tile__link:focus-visible .np-tile__name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Desktop: the one-liner opens on hover or focus (always in the HTML). */
+@media (min-width: 64rem) and (hover: hover) {
+  .np-tile__line {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      max-height 260ms var(--ease),
+      opacity 260ms var(--ease);
+  }
+
+  .np-tile--feature .np-tile__line,
+  .np-tile__link:hover .np-tile__line,
+  .np-tile__link:focus-visible .np-tile__line {
+    max-height: 8rem;
+    opacity: 1;
+  }
+}
+
+/* ---- 7. Day-trip stepper and one-way rides --------------------------------- */
+
+.np-stepper {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(15rem, 1fr);
+  gap: var(--s-4);
+  margin: 0;
+  padding: var(--s-2) 0 var(--s-4);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+
+@media (min-width: 80rem) {
+  .np-stepper {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: row;
+    overflow: visible;
+  }
+}
+
+.np-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-5);
+  scroll-snap-align: start;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-white);
+}
+
+/* The dotted line joining the steps. */
+.np-step::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--s-5) + 36px);
+  left: calc(var(--s-5) + 76px);
+  right: calc(-1 * var(--s-4) - 1px);
+  border-top: 2px dotted var(--c-verde-chiaro);
+}
+
+.np-step:last-child::before {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .np-step:nth-child(4n)::before {
+    display: none;
+  }
+}
+
+.np-step__ring {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 72px;
+  height: 72px;
+  border: 3px solid var(--c-verde-felce);
+  border-radius: 50%;
+  text-align: center;
+  line-height: 1;
+}
+
+.np-step__km {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.np-step__unit {
+  font-size: var(--t-label);
+  font-weight: 700;
+  color: var(--c-pietra);
+}
+
+.np-step__time {
+  margin: 0;
+  font-weight: 700;
+  color: var(--c-verde-profondo);
+}
+
+.np-badge {
+  margin: 0;
+  padding: 2px var(--s-2);
+  border-radius: 3px;
+  font-size: var(--t-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.np-badge--half {
+  background: rgb(0 105 58 / 0.08);
+  color: var(--c-verde-profondo);
+}
+
+.np-badge--full {
+  background: var(--c-notte);
+  color: var(--c-white);
+}
+
+.np-step__name {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.np-step__line {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: 1.55;
+  color: var(--c-pietra);
+}
+
+.np-step__price {
+  margin-top: auto;
+}
+
+.np-oneway {
+  margin-top: var(--s-10);
+}
+
+.np-oneway h3 {
+  margin: 0 0 var(--s-4);
+}
+
+.np-oneway__list {
+  display: grid;
+  gap: 0 var(--s-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .np-oneway__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.np-oneway__list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.np-oneway__name {
+  font-weight: 700;
+}
+
+.np-oneway__facts {
+  font-size: var(--t-small);
+  color: var(--c-pietra);
+  font-variant-numeric: tabular-nums;
+}
+
+.np-oneway__list .np-link {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+/* ---- 8. Pompeii + Vesuvius day card -------------------------------------- */
+
+.np-day {
+  display: grid;
+  gap: var(--s-8);
+  padding: var(--s-8) var(--s-6);
+  border-radius: var(--radius);
+  background: var(--c-notte);
+  color: var(--c-text-dark-bg);
+}
+
+.np-day :focus-visible {
+  outline-color: var(--c-verde-chiaro);
+}
+
+@media (min-width: 64rem) {
+  .np-day {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    padding: var(--s-12);
+  }
+}
+
+.np-day__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+}
+
+.np-day__head h2 {
+  margin: 0;
+  color: var(--c-white);
+}
+
+.np-day__head p {
+  margin: 0;
+}
+
+.np-day__plan {
+  position: relative;
+  display: grid;
+  gap: var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.np-day__plan::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 21px;
+  border-left: 2px dotted var(--c-verde-chiaro);
+}
+
+.np-day__plan li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 4.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.np-day__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--c-verde-chiaro);
+  border-radius: 50%;
+  background: var(--c-notte);
+  color: var(--c-verde-chiaro);
+}
+
+.np-day__time {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--c-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.np-day__text {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: 1.55;
+}
+
+.np-day__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--c-border-dark);
+  font-size: var(--t-fine);
+  line-height: 1.6;
+}
+
+/* ---- 9. Weather: air vs sea chart ----------------------------------------- */
+
+.np-chart {
+  margin: 0;
+  padding: var(--s-5);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-white);
+}
+
+.np-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-6);
+  margin-bottom: var(--s-4);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.np-chart__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.np-chart__legend .note {
+  font-weight: 500;
+}
+
+.np-chart__key {
+  display: inline-block;
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.np-chart__key--air {
+  background: var(--c-verde-profondo);
+}
+
+.np-chart__key--sea {
+  background: repeating-linear-gradient(90deg, var(--rm-arno) 0 6px, transparent 6px 9px);
+  height: 3px;
+}
+
+.np-chart__scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.np-chart__svg {
+  display: block;
+  width: 100%;
+  min-width: 40rem;
+  height: auto;
+}
+
+.np-chart__grid { stroke: var(--c-border); stroke-width: 1; }
+.np-chart__axis { font-family: var(--font-sans); font-size: 12px; fill: var(--c-pietra); }
+.np-chart__band { fill: transparent; }
+.np-chart__col:hover .np-chart__band { fill: var(--c-bianco); }
+.np-chart__col.is-now .np-chart__band { fill: rgb(0 140 69 / 0.08); }
+.np-chart__month { font-family: var(--font-sans); font-size: 13px; font-weight: 700; fill: var(--c-carbone); }
+.np-chart__now { display: none; font-family: var(--font-sans); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--c-verde-profondo); }
+.np-chart__col.is-now .np-chart__now { display: inline; }
+.np-chart__col.is-now .np-chart__month { fill: var(--c-verde-profondo); text-decoration: underline; }
+.np-chart__line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.np-chart__line--air { stroke: var(--c-verde-profondo); }
+.np-chart__line--sea { stroke: var(--rm-arno); stroke-dasharray: 8 5; }
+.np-chart__pt--air { fill: var(--c-white); stroke: var(--c-verde-profondo); stroke-width: 2.5; }
+.np-chart__pt--sea { fill: var(--c-white); stroke: var(--rm-arno); stroke-width: 2.5; }
+.np-chart__val { font-family: var(--font-sans); font-size: 12px; font-weight: 700; }
+.np-chart__val--air { fill: var(--c-verde-profondo); }
+.np-chart__val--sea { fill: #4d7d8b; }
+
+.np-flags {
+  display: grid;
+  gap: var(--s-4);
+  margin: var(--s-8) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+
+@media (min-width: 48rem) {
+  .np-flags {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 72rem) {
+  .np-flags {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.np-flags li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.np-flags .icon-badge {
+  flex: none;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+}
+
+.np-tip {
+  display: flex;
+  gap: var(--s-3);
+  margin: var(--s-6) 0 0;
+  padding: var(--s-4) var(--s-5);
+  border-left: 3px solid var(--c-verde-felce);
+  background: var(--c-bianco);
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+
+.np-tip .icon {
+  flex: none;
+  color: var(--c-verde-profondo);
+}
+
+/* ---- 10. Why us + tall video ------------------------------------------------ */
+
+.np-why {
+  display: grid;
+  gap: var(--s-10);
+  align-items: center;
+}
+
+@media (min-width: 64rem) {
+  .np-why {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--s-14);
+  }
+}
+
+.np-why__text h2 {
+  margin: var(--s-3) 0 var(--s-8);
+}
+
+.np-why__list {
+  display: grid;
+  gap: var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.np-why__list li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: var(--s-4);
+  padding-bottom: var(--s-6);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.np-why__list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.np-why__n {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--c-verde-felce);
+}
+
+.np-why__list h3 {
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-sans);
+  font-size: var(--t-base);
+  font-weight: 800;
+}
+
+.np-why__list p {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: 1.6;
+  color: var(--c-pietra);
+}
+
+.np-why__video {
+  margin: 0;
+  max-width: 26rem;
+  width: 100%;
+  justify-self: center;
+}
+
+.np-why__slot {
+  aspect-ratio: 4 / 5;
+  box-shadow: var(--shadow-lift);
+}
+
+/* ---- 11. Hotels by area ------------------------------------------------------ */
+
+.np-areas {
+  display: grid;
+  gap: var(--s-8) var(--s-6);
+}
+
+@media (min-width: 48rem) {
+  .np-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 72rem) {
+  .np-areas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.np-area__name {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-3);
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--c-carbone);
+  font-family: var(--font-sans);
+  font-size: var(--t-small);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.np-area__name .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--c-verde-felce);
+}
+
+.np-area__list {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.np-hotel {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.np-hotel__thumb {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+/* Small frames: the placeholder tag shrinks but stays visible. */
+.np-hotel__thumb .img-placeholder__tag,
+.np-fleet__thumb .img-placeholder__tag {
+  max-width: calc(100% - 8px);
+  margin: 4px;
+  padding: 2px 4px;
+  font-size: 8px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.np-hotel__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-1);
+}
+
+.np-hotel__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.np-hotel__line {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: 1.5;
+  color: var(--c-pietra);
+}
+
+.np-hotel .np-link {
+  font-size: var(--t-small);
+}
+
+/* ---- 12. Nearby chips ----------------------------------------------------- */
+
+.np-nearby {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-6);
+  padding: 0;
+  list-style: none;
+}
+
+.np-nearby a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-white);
+  font-weight: 700;
+  color: var(--c-carbone);
+  text-decoration: none;
+}
+
+.np-nearby a.is-live {
+  border-color: var(--c-verde-profondo);
+  color: var(--c-verde-profondo);
+}
+
+.np-nearby .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--c-verde-felce);
+}
+
+.np-nearby__soon {
+  font-size: var(--t-label);
+  font-weight: 600;
+  color: var(--c-pietra);
+}
+
+/* ---- 13. Blog ----------------------------------------------------------------- */
+
+.np-guides {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 64rem) {
+  .np-guides {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.np-guide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-6);
+  border-left: 3px solid var(--c-verde-felce);
+  background: var(--c-bianco);
+}
+
+.np-guide__n {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--c-verde-felce);
+}
+
+.np-guide__soon {
+  align-self: flex-start;
+  padding: 2px var(--s-2);
+  border: 1px solid var(--c-border);
+  border-radius: 3px;
+  font-size: var(--t-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-pietra);
+  background: var(--c-white);
+}
+
+.np-guide__title {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.np-guide__title a {
+  color: var(--c-carbone);
+  text-decoration: none;
+}
+
+.np-guide__title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.np-guide__title a:hover {
+  text-decoration: underline;
+}
+
+.np-guide__icon {
+  position: absolute;
+  top: var(--s-6);
+  right: var(--s-6);
+  color: var(--c-verde-profondo);
+  opacity: 0.5;
+}
+
+/* ---- 14. FAQ in two columns ------------------------------------------------------ */
+
+.np-faq {
+  display: grid;
+  gap: 0 var(--s-8);
+}
+
+@media (min-width: 64rem) {
+  .np-faq {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.np-qa {
+  border-bottom: 1px solid var(--c-border);
+}
+
+.np-faq__col:first-child .np-qa:first-child,
+.np-faq__col .np-qa:first-child {
+  border-top: 1px solid var(--c-border);
+}
+
+@media (max-width: 63.99rem) {
+  .np-faq__col + .np-faq__col .np-qa:first-child {
+    border-top: 0;
+  }
+}
+
+.np-qa summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 44px;
+  padding: var(--s-5) 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.np-qa summary::-webkit-details-marker {
+  display: none;
+}
+
+.np-qa__q {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--t-base);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.np-qa__icon {
+  flex: none;
+  color: var(--c-verde-profondo);
+  transition: transform var(--dur) var(--ease);
+}
+
+.np-qa[open] .np-qa__icon {
+  transform: rotate(180deg);
+}
+
+.np-qa__a p {
+  margin: 0 0 var(--s-5);
+  font-size: var(--t-small);
+  line-height: 1.65;
+  color: var(--c-pietra);
+}
+
+/* ---- 15. Route map additions: ferries and Vesuvius ------------------------------ */
+
+.rm-ferry {
+  fill: none;
+  stroke: var(--rm-arno);
+  stroke-width: 2.5;
+  stroke-dasharray: 10 7;
+  stroke-linecap: round;
+}
+
+.rm-volcano {
+  fill: none;
+  stroke: var(--c-pietra);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  opacity: 0.6;
+}
+
+/* ---- 16. Port meeting map ------------------------------------------------------- */
+
+.np-meet__grid {
+  display: grid;
+  gap: var(--s-8);
+}
+
+@media (min-width: 64rem) {
+  .np-meet__grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+  }
+}
+
+.np-meet__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.np-meet__text h2,
+.np-meet__text p {
+  margin: 0;
+}
+
+/* ---- 17. CTA band with the small Vesuvius line ------------------------------------ */
+
+.np-cta-line {
+  padding-top: var(--s-12);
+  background: var(--c-white);
+}
+
+.np-cta-line__svg {
+  height: 2rem;
+  margin-bottom: -1px;
+}
+
+.np-cta-line__svg path {
+  stroke: var(--c-notte);
+}
+
+/* Serif figures use lining numerals so they line up with the labels. */
+.np-ruler__fig,
+.np-step__km,
+.np-day__time,
+.np-why__n,
+.np-guide__n {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ---- Reveal ------------------------------------------------------------------- */
+
+.np[data-motion='on'] [data-reveal] {
+  transition:
+    opacity 600ms var(--ease),
+    transform 600ms var(--ease);
+}
+
+.np[data-motion='on'] [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .np [data-reveal] {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .np-hubs__tab,
+  .np-qa__icon,
+  .np-tile__line {
+    transition: none;
+  }
+}

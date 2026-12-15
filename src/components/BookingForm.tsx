@@ -8,8 +8,8 @@ import RichText from './RichText';
 import { EARLY_SUBMIT_GUARD } from './QuoteForm';
 
 /**
- * The location pages' booking form (Rome, Milan, Florence, Venice): the
- * hero's "booking bar".
+ * The location pages' booking form (Rome, Milan, Florence, Venice, Naples,
+ * Amalfi Coast): the hero's "booking bar".
  *
  * Same pipeline as the contact page's QuoteForm: same field names, the same
  * QuoteFormScript (validation, error summary, honeypot, send) and the same
@@ -19,12 +19,16 @@ import { EARLY_SUBMIT_GUARD } from './QuoteForm';
  * the shared premium fleet (src/data/fleet.ts), and a "Return trip" checkbox.
  * Each page passes its own wording (`copy`, the `form` block of its copy).
  *
- * Two layouts, with the same fields, names and pipeline:
- * - `grid` (default): every field in one grid (Rome, Milan, Florence);
+ * Three layouts, with the same fields, names and pipeline:
+ * - `grid` (default): every field in one grid (Rome, Milan, Florence, Naples);
  * - `pass` (Venice): a one-row "boarding pass" bar (pickup, drop-off, date,
  *   time, passengers, submit) and a "More options" <details> holding the
  *   rest. QuoteFormScript opens the <details> when a required field inside
- *   it is missing, so the error summary's links always reach a visible field.
+ *   it is missing, so the error summary's links always reach a visible field;
+ * - `steps` (Amalfi Coast): step 1 (route) and step 2 (details, plus a
+ *   hotel field sent at the top of the notes). CityPageScript shows step 2
+ *   after "Next" checks step 1; QuoteFormScript shows it if a required field
+ *   in it is missing. Without script both steps show as one form.
  *
  * Required fields are marked with an asterisk, explained by the note under
  * the heading; `required` itself is what assistive tech announces.
@@ -35,16 +39,25 @@ export type BookingFormCopy = RomeCopy['form'] & {
   /** The `pass` layout's "More options" summary and its hint. */
   more?: string;
   moreHint?: string;
+  /** The `steps` layout (Amalfi Coast): step titles, the "Next" button and the hotel field. */
+  step1?: string;
+  step2?: string;
+  next?: string;
+  hotel?: string;
+  hotelPh?: string;
 };
 
 export default function BookingForm({
   lang,
   copy,
   layout = 'grid',
+  dropoffOptions,
 }: {
   lang: Lang;
   copy: BookingFormCopy;
-  layout?: 'grid' | 'pass';
+  layout?: 'grid' | 'pass' | 'steps';
+  /** Suggestions for the drop-off field (a datalist: any other text is still allowed). */
+  dropoffOptions?: string[];
 }) {
   const f = t(lang).form;
   const r = copy;
@@ -94,7 +107,16 @@ export default function BookingForm({
         placeholder={r.dropoffPh}
         required
         aria-describedby="qf-dropoff-error"
+        list={dropoffOptions ? 'qf-dropoff-list' : undefined}
+        autoComplete={dropoffOptions ? 'off' : undefined}
       />
+      {dropoffOptions && (
+        <datalist id="qf-dropoff-list">
+          {dropoffOptions.map((o) => (
+            <option value={o} key={o} />
+          ))}
+        </datalist>
+      )}
       <p className="field__error" id="qf-dropoff-error" data-error-for="qf-dropoff">
         {f.errors.dropoff}
       </p>
@@ -206,6 +228,15 @@ export default function BookingForm({
     </div>
   );
 
+  // The Amalfi Coast form's hotel field: sent at the top of the notes
+  // (QuoteFormScript), so the car stop can be confirmed.
+  const hotel = r.hotel ? (
+    <div className="field bk-wide">
+      <label htmlFor="qf-hotel">{r.hotel}</label>
+      <input type="text" id="qf-hotel" name="hotel" placeholder={r.hotelPh} autoComplete="off" />
+    </div>
+  ) : null;
+
   const notes = (
     <div className="field bk-wide">
       <label htmlFor="qf-notes">{r.notes}</label>
@@ -252,7 +283,7 @@ export default function BookingForm({
   return (
     <>
       <form
-        className={layout === 'pass' ? 'form bookbar bookbar--pass' : 'form bookbar'}
+        className={layout === 'grid' ? 'form bookbar' : `form bookbar bookbar--${layout}`}
         id="quote-form"
         method="post"
         noValidate
@@ -281,7 +312,54 @@ export default function BookingForm({
           <ul></ul>
         </div>
 
-        {layout === 'pass' ? (
+        {layout === 'steps' ? (
+          // Two steps (CityPageScript hides step 2 until "Next" checks step 1).
+          // Without script both fieldsets show as one form and "Next" stays hidden.
+          <div className="bk-steps" data-steps="">
+            <ol className="bk-steps__dots" aria-hidden="true">
+              <li data-step-dot="1">
+                <span>1</span>
+                {r.step1}
+              </li>
+              <li data-step-dot="2">
+                <span>2</span>
+                {r.step2}
+              </li>
+            </ol>
+            <fieldset className="bk-steps__panel" data-step-panel="1">
+              <legend className="bk-steps__title">{`1 · ${r.step1}`}</legend>
+              <div className="bookbar__grid bk-steps__grid">
+                {pickup}
+                {dropoff}
+                {date}
+                {time}
+                {passengers}
+              </div>
+              <button type="button" className="btn btn--outline btn--lg bk-steps__next" data-step-next="" hidden>
+                {r.next}
+              </button>
+            </fieldset>
+            <fieldset className="bk-steps__panel" data-step-panel="2">
+              <legend className="bk-steps__title" tabIndex={-1} data-step-title="">
+                {`2 · ${r.step2}`}
+              </legend>
+              <div className="bookbar__grid bk-steps__grid">
+                {luggage}
+                {vehicle}
+                {name}
+                {email}
+                {phone}
+                {hotel}
+                {notes}
+              </div>
+              <div className="bookbar__foot">
+                {checks}
+                {submit}
+                {r.submitNote && <p className="note bookbar__submit-note">{r.submitNote}</p>}
+              </div>
+            </fieldset>
+          </div>
+        ) : layout === 'pass' ? (
           <>
             <div className="pass__row">
               {pickup}

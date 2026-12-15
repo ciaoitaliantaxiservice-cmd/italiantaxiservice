@@ -22,7 +22,7 @@
  *
  * Everything is in the server HTML. VeniceScript adds the reveal, count-up,
  * current-month mark and district filter; TabsScript (rendered once) turns
- * the fleet viewer and the ride ribbon into tabs; VeniceMeetMapScript loads
+ * the fleet viewer and the ride ribbon into tabs; MeetMapScript loads
  * the map near the viewport. "Book" links prefill the form (QuoteFormScript).
  */
 import Icon from '../Icon';
@@ -35,7 +35,7 @@ import RichText from '../RichText';
 import TabsScript from '../TabsScript';
 import Marked from '../Marked';
 import VeniceScript from '../VeniceScript';
-import VeniceMeetMapScript from '../VeniceMeetMapScript';
+import MeetMapScript from '../MeetMapScript';
 import { WaveEdge, TideEyebrow, GlassPanel } from '../LagoonMotifs';
 import { ImagePlaceholder, Marker, PricePlaceholder } from '../Placeholders';
 import { RouteMapFigure, RouteMapList } from './RouteMap';
@@ -75,7 +75,7 @@ function bookHref(params: Record<string, string>): string {
 }
 
 const NOSCRIPT_MAP_CSS =
-  '<style>.vn-meet__loading { display: none; } .vn-meet__failed { display: block; }</style>';
+  '<style>.meet-map__loading { display: none; } .meet-map__failed { display: block; }</style>';
 
 export default function VeniceBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb[] }) {
   const c = veniceCopy[lang];
@@ -901,33 +901,33 @@ export default function VeniceBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
                 </li>
               ))}
             </ul>
-            <h3 className="vn-meet__list-heading">{c.meet.listHeading}</h3>
-            <ul className="vn-meet__places">
+            <h3 className="meet-map__list-heading">{c.meet.listHeading}</h3>
+            <ul className="meet-map__places">
               {veniceMeetMap.places.map((p) => (
                 <li key={p.id} className={p.main ? 'is-main' : undefined}>
-                  <span className="vn-meet__dot" aria-hidden="true" />
+                  <span className="meet-map__dot" aria-hidden="true" />
                   {p.name[lang]}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="vn-meet__frame">
+          <div className="meet-map__frame">
             <div
-              className="vn-meet__map"
+              className="meet-map__map"
               id="venice-meet-map"
               role="region"
               aria-label={c.meet.mapLabel}
               data-config={JSON.stringify(meetConfig)}
             />
             {/* Static placeholder until Leaflet has drawn the map. */}
-            <div className="vn-meet__ph" aria-hidden="true">
+            <div className="meet-map__ph" aria-hidden="true">
               <Icon name="map-pin" />
-              <p className="vn-meet__loading">{c.meet.loading}</p>
-              <p className="vn-meet__failed">{c.meet.failed}</p>
+              <p className="meet-map__loading">{c.meet.loading}</p>
+              <p className="meet-map__failed">{c.meet.failed}</p>
             </div>
             <noscript dangerouslySetInnerHTML={{ __html: NOSCRIPT_MAP_CSS }} />
           </div>
-          <VeniceMeetMapScript />
+          <MeetMapScript id="venice-meet-map" />
         </div>
       </section>
 

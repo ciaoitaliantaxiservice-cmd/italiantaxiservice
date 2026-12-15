@@ -67,4 +67,14 @@ export type IconName =
   | 'cloud-rain' // weather: rain
   | 'drama' // Carnival masks
   | 'ticket' // access fee, ticketed sights
-  | 'external-link'; // link to another site, new tab
+  | 'external-link' // link to another site, new tab
+  // Naples and Amalfi Coast pages
+  | 'anchor' // piers, cruise port
+  | 'castle' // UNESCO old town, castles
+  | 'parking' // parking on the coast road
+  | 'citrus' // lemon season
+  | 'flag' // end of a day plan
+  | 'pizza' // street food
+  | 'tree-pine' // nativity market season
+  | 'thermometer' // temperatures
+  | 'arrow-left'; // back a step

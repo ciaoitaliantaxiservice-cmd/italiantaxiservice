@@ -1,11 +1,12 @@
 'use client';
 
 /**
- * Starts the Venice "Where your driver meets you" map (VeniceBody.tsx,
- * section 16) once it comes within 300px of the viewport: only then are
+ * Starts a "where your driver meets you" map (Venice: Piazzale Roma; Naples:
+ * the port) once it comes within 300px of the viewport: only then are
  * Leaflet, its stylesheet and the OpenStreetMap tiles fetched. Until then the
  * box shows its static placeholder; if loading fails, a text fallback.
- * Same loader and tiles as the contact page's coverage map.
+ * Same loader and tiles as the contact page's coverage map. The map node is
+ * found by its `id` and carries its places as JSON in data-config.
  */
 import { useEffect } from 'react';
 import type * as Leaflet from 'leaflet';
@@ -46,7 +47,7 @@ async function start(node: HTMLElement) {
   L.control.zoom({ position: 'bottomright' }).addTo(map);
   L.tileLayer(TILE_URL, { attribution: ATTRIBUTION, maxZoom: 19 }).addTo(map);
 
-  // Frame every place (Tronchetto to Santa Lucia), whatever the box's shape.
+  // Frame every place, whatever the box's shape.
   map.fitBounds(L.latLngBounds(cfg.places.map((p) => [p.lat, p.lng] as [number, number])), {
     padding: wide ? [48, 48] : [28, 28],
     maxZoom: 16,
@@ -71,9 +72,9 @@ async function start(node: HTMLElement) {
   return map;
 }
 
-export default function VeniceMeetMapScript() {
+export default function MeetMapScript({ id }: { id: string }) {
   useEffect(() => {
-    const el = document.getElementById('venice-meet-map');
+    const el = document.getElementById(id);
     if (!el) return;
     let map: Leaflet.Map | undefined;
     let cancelled = false;
@@ -97,7 +98,7 @@ export default function VeniceMeetMapScript() {
       io.disconnect();
       map?.remove();
     };
-  }, []);
+  }, [id]);
 
   return null;
 }

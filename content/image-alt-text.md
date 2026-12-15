@@ -208,6 +208,76 @@ with the hotel’s permission; never their logos.
 | `venice-hotel-papadopoli` | The entrance of Hotel Papadopoli Venezia beside the Papadopoli gardens in Santa Croce. | L’ingresso dell’Hotel Papadopoli Venezia accanto ai Giardini Papadopoli, a Santa Croce. |
 | `venice-hotel-santa-chiara` | Hotel Santa Chiara on Piazzale Roma, at the head of the Grand Canal. | L’Hotel Santa Chiara su Piazzale Roma, all’inizio del Canal Grande. |
 
+## Pending photos (Naples page: destinations, hotels)
+
+The hero is `naples-private-transfer-vesuvius` (above); the copy file’s
+`naples-private-driver-bay-vesuvius` can replace it later with its own row.
+Fleet photos are the shared ones. Each photo must match its row (or the row is
+updated with it). File name = key, WebP. Hotel photos only with the hotel’s
+permission; never their logos.
+
+| Key | English | Italiano |
+|---|---|---|
+| `naples-spaccanapoli-street` | Narrow Spaccanapoli street in Naples’ historic centre with shops and people walking | Stretta via di Spaccanapoli nel centro storico di Napoli con negozi e passanti |
+| `naples-piazza-plebiscito-royal-palace` | Wide Piazza del Plebiscito in Naples with the curved colonnade and church dome | Piazza del Plebiscito a Napoli con il colonnato curvo e la cupola della chiesa |
+| `naples-castel-dell-ovo-lungomare` | Castel dell’Ovo on the Naples waterfront at sunset with boats in the small harbour | Castel dell’Ovo sul lungomare di Napoli al tramonto con le barche nel piccolo porto |
+| `naples-castel-nuovo-maschio-angioino` | Castel Nuovo in Naples with its round stone towers and white triumphal arch | Castel Nuovo a Napoli con le torri rotonde in pietra e l’arco trionfale bianco |
+| `naples-national-archaeological-museum` | Roman marble statues in a gallery of the Naples National Archaeological Museum | Statue romane in marmo in una sala del Museo Archeologico Nazionale di Napoli |
+| `naples-cathedral-san-gennaro` | Gothic facade of Naples Cathedral on Via Duomo | Facciata gotica del Duomo di Napoli su Via Duomo |
+| `naples-galleria-umberto-via-toledo` | Glass and iron dome of Galleria Umberto I in Naples seen from below | Cupola in vetro e ferro della Galleria Umberto I a Napoli vista dal basso |
+| `naples-santa-chiara-majolica-cloister` | Majolica-tiled columns and benches in the cloister of Santa Chiara, Naples | Colonne e panche maiolicate nel chiostro di Santa Chiara a Napoli |
+| `naples-quartieri-spagnoli-street` | Narrow street in the Quartieri Spagnoli in Naples with laundry hanging between buildings | Vicolo dei Quartieri Spagnoli a Napoli con il bucato steso tra i palazzi |
+| `naples-posillipo-bay-vesuvius-view` | View of the Bay of Naples and Vesuvius from the Posillipo hill | Vista del Golfo di Napoli e del Vesuvio dalla collina di Posillipo |
+| `naples-hotel-grand-hotel-vesuvio` | Exterior of Grand Hotel Vesuvio in Lungomare / Santa Lucia, Naples | Esterno di Grand Hotel Vesuvio a Lungomare / Santa Lucia, Napoli |
+| `naples-hotel-grand-hotel-santa-lucia` | Exterior of Grand Hotel Santa Lucia in Lungomare / Santa Lucia, Naples | Esterno di Grand Hotel Santa Lucia a Lungomare / Santa Lucia, Napoli |
+| `naples-hotel-eurostars-excelsior` | Exterior of Eurostars Hotel Excelsior in Lungomare / Santa Lucia, Naples | Esterno di Eurostars Hotel Excelsior a Lungomare / Santa Lucia, Napoli |
+| `naples-hotel-romeo` | Exterior of Romeo Napoli in Port & Municipio, Naples | Esterno di Romeo Napoli a Porto e Municipio, Napoli |
+| `naples-hotel-palazzo-alabardieri` | Exterior of Palazzo Alabardieri in Chiaia, Naples | Esterno di Palazzo Alabardieri a Chiaia, Napoli |
+| `naples-hotel-santa-chiara-boutique` | Exterior of Santa Chiara Boutique Hotel in the Centro Storico, Naples | Esterno di Santa Chiara Boutique Hotel nel Centro Storico, Napoli |
+| `naples-hotel-san-francesco-al-monte` | Exterior of Hotel San Francesco al Monte on Corso Vittorio Emanuele, Naples | Esterno di Hotel San Francesco al Monte su Corso Vittorio Emanuele, Napoli |
+| `naples-hotel-starhotels-terminus` | Exterior of Starhotels Terminus by Piazza Garibaldi, Naples | Esterno di Starhotels Terminus in Piazza Garibaldi, Napoli |
+
+## Pending photos (Amalfi Coast page: towns, destinations, hotels)
+
+The hero is `amalfi-coast-private-transfer-positano` (above); the copy file’s
+`amalfi-coast-private-driver-positano` (Positano seen from the sea) can
+replace it later with its own row. Fleet photos are the shared ones. Same
+rules as above: file name = key, WebP; hotel photos only with permission,
+never their logos.
+
+| Key | English | Italiano |
+|---|---|---|
+| `amalfi-coast-town-positano` | View of Positano on the Amalfi Coast from the coast road | Veduta di Positano in Costiera Amalfitana dalla strada costiera |
+| `amalfi-coast-town-praiano` | View of Praiano on the Amalfi Coast from the coast road | Veduta di Praiano in Costiera Amalfitana dalla strada costiera |
+| `amalfi-coast-town-furore` | View of Furore on the Amalfi Coast from the coast road | Veduta di Furore in Costiera Amalfitana dalla strada costiera |
+| `amalfi-coast-town-amalfi` | View of Amalfi on the Amalfi Coast from the coast road | Veduta di Amalfi in Costiera Amalfitana dalla strada costiera |
+| `amalfi-coast-town-atrani` | View of Atrani on the Amalfi Coast from the coast road | Veduta di Atrani in Costiera Amalfitana dalla strada costiera |
+| `amalfi-coast-town-ravello` | View of Ravello on the Amalfi Coast from the coast road | Veduta di Ravello in Costiera Amalfitana dalla strada costiera |
+| `amalfi-coast-town-minori` | View of Minori on the Amalfi Coast from the coast road | Veduta di Minori in Costiera Amalfitana dalla strada costiera |
+| `amalfi-coast-town-maiori` | View of Maiori on the Amalfi Coast from the coast road | Veduta di Maiori in Costiera Amalfitana dalla strada costiera |
+| `amalfi-coast-town-cetara` | View of Cetara on the Amalfi Coast from the coast road | Veduta di Cetara in Costiera Amalfitana dalla strada costiera |
+| `amalfi-coast-town-vietri` | View of Vietri sul Mare on the Amalfi Coast from the coast road | Veduta di Vietri sul Mare in Costiera Amalfitana dalla strada costiera |
+| `amalfi-coast-positano-spiaggia-grande` | Spiaggia Grande beach in Positano with umbrellas and the domed church above | Spiaggia Grande di Positano con ombrelloni e la cupola della chiesa |
+| `amalfi-coast-amalfi-cathedral` | Striped facade and steep staircase of Amalfi Cathedral | Facciata a strisce e scalinata del Duomo di Amalfi |
+| `amalfi-coast-villa-rufolo-ravello` | Garden terrace of Villa Rufolo in Ravello overlooking the sea | Terrazza nel giardino di Villa Rufolo a Ravello sul mare |
+| `amalfi-coast-villa-cimbrone-terrace` | Marble busts on the Terrace of Infinity at Villa Cimbrone, Ravello | Busti di marmo sulla Terrazza dell’Infinito di Villa Cimbrone, Ravello |
+| `amalfi-coast-path-of-the-gods` | Hikers on the Path of the Gods trail with the coast far below | Escursionisti sul Sentiero degli Dei con la costa in basso |
+| `amalfi-coast-fiordo-di-furore` | Fiordo di Furore inlet with the arched road bridge above the beach | Il Fiordo di Furore con il ponte ad arco sopra la spiaggia |
+| `amalfi-coast-emerald-grotto` | Green-lit water inside the Emerald Grotto on the Amalfi Coast | Acqua verde smeraldo all’interno della Grotta dello Smeraldo |
+| `amalfi-coast-atrani-beach` | Small beach and houses of Atrani tucked into the cliff | Spiaggetta e case di Atrani incastonate nella roccia |
+| `amalfi-coast-marina-di-praia` | Fishing boats in the small cove of Marina di Praia | Barche di pescatori nella caletta di Marina di Praia |
+| `amalfi-coast-vietri-ceramics` | Hand-painted ceramic tiles displayed outside a shop in Vietri sul Mare | Piastrelle di ceramica dipinte a mano esposte davanti a una bottega di Vietri sul Mare |
+| `amalfi-coast-hotel-le-sirenuse` | Exterior of Le Sirenuse in Positano, Amalfi Coast | Esterno di Le Sirenuse a Positano, Costiera Amalfitana |
+| `amalfi-coast-hotel-san-pietro-positano` | Exterior of Il San Pietro di Positano in Positano, Amalfi Coast | Esterno di Il San Pietro di Positano a Positano, Costiera Amalfitana |
+| `amalfi-coast-hotel-villa-franca` | Exterior of Hotel Villa Franca in Positano, Amalfi Coast | Esterno di Hotel Villa Franca a Positano, Costiera Amalfitana |
+| `amalfi-coast-hotel-palazzo-murat` | Exterior of Palazzo Murat in Positano, Amalfi Coast | Esterno di Palazzo Murat a Positano, Costiera Amalfitana |
+| `amalfi-coast-hotel-anantara-convento` | Exterior of Anantara Convento di Amalfi Grand Hotel in Amalfi, Amalfi Coast | Esterno di Anantara Convento di Amalfi Grand Hotel a Amalfi, Costiera Amalfitana |
+| `amalfi-coast-hotel-santa-caterina` | Exterior of Hotel Santa Caterina in Amalfi, Amalfi Coast | Esterno di Hotel Santa Caterina a Amalfi, Costiera Amalfitana |
+| `amalfi-coast-hotel-caruso-ravello` | Exterior of Caruso, A Belmond Hotel in Ravello, Amalfi Coast | Esterno di Caruso, A Belmond Hotel a Ravello, Costiera Amalfitana |
+| `amalfi-coast-hotel-palazzo-avino` | Exterior of Palazzo Avino in Ravello, Amalfi Coast | Esterno di Palazzo Avino a Ravello, Costiera Amalfitana |
+| `amalfi-coast-hotel-villa-cimbrone` | Exterior of Villa Cimbrone in Ravello, Amalfi Coast | Esterno di Villa Cimbrone a Ravello, Costiera Amalfitana |
+| `amalfi-coast-hotel-casa-angelina` | Exterior of Casa Angelina in Praiano, Amalfi Coast | Esterno di Casa Angelina a Praiano, Costiera Amalfitana |
+
 Images with no alt text on purpose (decorative, `alt=""` or `aria-hidden`):
 the inline header logo mark (the wordmark beside it names the link), the
 Lucide icons (each sits next to a text label) and the map tiles.

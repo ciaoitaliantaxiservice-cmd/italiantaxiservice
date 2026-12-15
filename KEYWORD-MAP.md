@@ -174,8 +174,8 @@ city page will compete.
 | Milan (**built 24 Nov 2026**, indexable; see below) | milan taxi service | taxi Milano / transfer privato Milano |
 | Florence (**built 2 Dec 2026**, indexable; see below) | private driver florence | autista privato Firenze |
 | Venice (**built 15 Dec 2026**, indexable; see below) | venice chauffeur service | autista privato Venezia |
-| Naples | naples airport transfer / naples to pompeii private driver | transfer aeroporto napoli / napoli pompei con autista |
-| Amalfi Coast | naples to positano transfer / amalfi coast private driver | transfer napoli positano / costiera amalfitana con autista |
+| Naples (**built 15 Dec 2026**, indexable; see below) | naples private driver | autista privato Napoli |
+| Amalfi Coast (**built 15 Dec 2026**, indexable; see below) | amalfi coast private driver | autista privato Costiera Amalfitana |
 
 Per city page, when written:
 
@@ -230,6 +230,24 @@ Venice access fee) keep their own primaries for when they are written.
 | URL (EN / IT) | EN primary | Also covers (EN) | IT primary |
 |---|---|---|---|
 | `/en/locations/venice/` · `/it/localita/venezia/` | venice chauffeur service | venice private driver, venice airport transfer, marco polo airport transfer, taxi from venice airport to piazzale roma, venice to dolomites private transfer, venice cruise port transfer | autista privato Venezia (also: transfer aeroporto Marco Polo, taxi aeroporto Venezia Piazzale Roma, transfer Venezia Cortina, auto con autista Venezia, transfer porto crociere Venezia) |
+
+### Naples and Amalfi Coast pages (owner plans, 15 Dec 2026)
+
+Both plans gave "NCC Napoli" and "NCC Costiera Amalfitana" as IT primaries;
+they are not used (no licence wording, see the playbook overrides). The
+planned guides (Naples blog plan, Amalfi Coast blog plan) keep their own
+primaries: how far is Pompeii from Naples, Naples airport to Molo Beverello,
+how to get from Naples to Positano, Path of the Gods, plate restrictions.
+
+| URL (EN / IT) | EN primary | Also covers (EN) | IT primary |
+|---|---|---|---|
+| `/en/locations/naples/` · `/it/localita/napoli/` | naples private driver | naples airport transfer, naples capodichino airport transfer, naples cruise port transfer, naples to pompeii private transfer, naples to sorrento transfer, naples to capri ferry terminal transfer, chauffeur service naples, taxi from naples airport to sorrento | autista privato Napoli (also: transfer aeroporto Capodichino, transfer porto di Napoli, Napoli Pompei con autista, transfer Napoli Sorrento, transfer Molo Beverello, auto con autista Napoli, alternativa al taxi Napoli) |
+| `/en/locations/amalfi-coast/` · `/it/localita/costiera-amalfitana/` | amalfi coast private driver | naples airport to positano transfer, naples airport to amalfi transfer, naples to ravello private transfer, rome to amalfi coast transfer, salerno to positano transfer, naples cruise port to amalfi, positano to amalfi car service, amalfi coast chauffeur | autista privato Costiera Amalfitana (also: transfer Napoli Positano, transfer aeroporto Napoli Amalfi, transfer Roma Costiera Amalfitana, transfer Salerno Positano) |
+
+The Naples page sends coast queries (Positano, Amalfi, Ravello) to the Amalfi
+Coast page; the Amalfi Coast page sends city and Pompeii-from-Naples queries
+back to Naples. Future Positano, Amalfi and Ravello pages take the town
+primaries ("positano private driver" and so on) from the region page.
 
 ---
 

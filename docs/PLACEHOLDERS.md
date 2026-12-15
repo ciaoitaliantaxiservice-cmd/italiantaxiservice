@@ -191,6 +191,62 @@ go into JSON-LD.
 | loc-venice-ride-hailing | VERIFY | FAQ answer on ride-hailing apps in Venice (no brand named) | open |
 | loc-venice-meeting-bay | VERIFY | The exact Piazzale Roma bay the driver uses, and the photo sent with bookings | open |
 
+## Naples page (`loc-naples`): `/en/locations/naples/` and `/it/localita/napoli/`
+
+Facts and copy live in `src/data/naples.ts` (route map: `src/data/route-maps.ts`);
+each slot has a `PLACEHOLDER(TYPE:ID)` comment. Fleet photos and capacities
+use the shared fleet IDs above; `response-time` is the shared one. Prices
+never go into JSON-LD.
+
+| ID | Type | What's needed | Status |
+|---|---|---|---|
+| loc-naples-og | IMG | Social sharing image, 1200×630, black Mercedes on the Lungomare with Vesuvius behind (the default OG image until then) | open |
+| loc-naples-wait | VERIFY | Free waiting minutes (hero trust chip) | open |
+| loc-naples-facts | VERIFY | The four "Naples in 30 seconds" figures | open |
+| loc-naples-distances | VERIFY | Road km and drive times from Piazza Municipio: hubs, day trips, one-way rides, route map | open |
+| loc-naples-nap-meeting | VERIFY | Exact meeting point in the NAP arrivals hall | open |
+| loc-naples-afragola | VERIFY | Which fast trains stop only at Afragola | open |
+| loc-naples-cruise-meeting | VERIFY | Where the driver waits at the Stazione Marittima | open |
+| loc-naples-{nap, qsr, fco, centrale, afragola, cruise, beverello, portadimassa}-sedan | PRICE | "From" fare per arrival hub, E-Class (route in the tooltip) | open |
+| loc-naples-ferry-times | VERIFY | Crossing times to Capri, Ischia, Procida and Sorrento | open |
+| fleet-capacity | VEHICLE | Passengers and luggage per car in the Naples comparison table (the copy's figures until confirmed) | open |
+| loc-naples-dest-{spaccanapoli, plebiscito, castel-dell-ovo, castel-nuovo, mann, duomo, galleria-toledo, gesu-santa-chiara, quartieri-spagnoli, chiaia-posillipo} | IMG | Destination photos, WebP; file names and alt text in `content/image-alt-text.md` ("Pending photos (Naples page…)") | open |
+| loc-naples-dropoffs | VERIFY | Car drop-off points and ZTL edges for the ten sights | open |
+| loc-naples-trip-{herculaneum, pompeii, vesuvius, caserta, sorrento, positano, amalfi, ravello} | PRICE | Day-trip price, driver waits | open |
+| loc-naples-pompeii-day | VERIFY | Sample timings of the Pompeii + Vesuvius day | open |
+| loc-naples-climate | VERIFY | Monthly air high / low and sea temperature (°C) | open |
+| loc-naples-video-poster, loc-naples-video | IMG | 4:5 poster (driver opening a door by the Lungomare) and the 30–45 s video, no autoplay | open |
+| loc-naples-hotel-{vesuvio, santa-lucia, excelsior, romeo, alabardieri, santa-chiara, san-francesco, terminus} | IMG | Hotel photos you have the right to use (no logos) | open |
+| loc-naples-hotel-stars | VERIFY | Star rating of each of the eight hotels | open |
+| loc-naples-price-includes | VERIFY | What the fixed quote includes (FAQ: tolls, fuel, waiting at arrivals) | open |
+| loc-naples-port-map | VERIFY | Pin positions on the port map (Beverello, Stazione Marittima, Porta di Massa, Municipio) | open |
+| loc-naples-port-map-static | IMG | Optional static picture of the port shown before the live map loads | open |
+
+## Amalfi Coast page (`loc-amalfi-coast`): `/en/locations/amalfi-coast/` and `/it/localita/costiera-amalfitana/`
+
+Facts and copy live in `src/data/amalfi.ts` (route map: `src/data/route-maps.ts`).
+Fleet photos and capacities use the shared fleet IDs above.
+
+| ID | Type | What's needed | Status |
+|---|---|---|---|
+| loc-amalfi-og | IMG | Social sharing image, 1200×630, black car on the SS163 bend above Positano | open |
+| loc-amalfi-distances | VERIFY | Road km and drive times: town strip, matrix, day trips, route map (outside summer traffic) | open |
+| loc-amalfi-dropoffs | VERIFY | Where the car stops in each town and for each sight | open |
+| loc-amalfi-town-{positano, praiano, furore, amalfi, atrani, ravello, minori, maiori, cetara, vietri} | IMG | Town photos from the coast road, WebP; names and alt text in `content/image-alt-text.md` ("Pending photos (Amalfi Coast page…)") | open |
+| loc-amalfi-dest-{positano-beach, amalfi-cathedral, villa-rufolo, villa-cimbrone, path-of-the-gods, fiordo-di-furore, emerald-grotto, atrani, marina-di-praia, vietri-cetara} | IMG | Destination photos | open |
+| loc-amalfi-trip-{pompeii, agerola, sorrento, ravello, naples, paestum} | PRICE | Day-trip price from Amalfi, driver waits | open |
+| loc-amalfi-climate | VERIFY | Monthly average high / low (°C) | open |
+| loc-amalfi-ferry-season | VERIFY | Coast ferry season (roughly April to October) | open |
+| loc-amalfi-price-includes | VERIFY | Tolls and fuel included in the quote | open |
+| loc-amalfi-porter | VERIFY | Porter service on request, and where | open |
+| loc-amalfi-video-poster | IMG | 21:9 poster, car on a coast-road bend (video brief as Naples, no autoplay) | open |
+| loc-amalfi-hotel-{le-sirenuse, san-pietro, villa-franca, palazzo-murat, anantara-convento, santa-caterina, caruso, palazzo-avino, villa-cimbrone, casa-angelina} | IMG | Hotel photos you have the right to use (no logos) | open |
+| loc-amalfi-hotel-stars | VERIFY | Star rating of each of the ten hotels | open |
+| loc-amalfi-hotel-access | VERIFY | The car stop for each hotel | open |
+| loc-amalfi-convento-name | VERIFY | Current name of the Anantara Convento di Amalfi Grand Hotel (formerly NH Collection) | open |
+| loc-amalfi-cimbrone-access | VERIFY | Villa Cimbrone access: tunnel stop, walk and porter | open |
+| loc-amalfi-qsr-flights | VERIFY | Salerno Airport (QSR) flights (plan only; not on the page yet) | open |
+
 ## Blog: `/en/blog/` and `/it/blog/`
 
 | ID | Type | What's needed | Status |
@@ -223,10 +279,5 @@ together).
 | Bologna | `/en/locations/bologna/` | `/it/localita/bologna/` | missing (404) |
 | Verona | `/en/locations/verona/` | `/it/localita/verona/` | missing (404) |
 
-These exist only as thin noindex stubs. They are not missing, but they still
-need the full playbook build:
-
-| Area | EN | IT | Status |
-|---|---|---|---|
-| Naples | `/en/locations/naples/` | `/it/localita/napoli/` | stub (noindex) |
-| Amalfi Coast | `/en/locations/amalfi-coast/` | `/it/localita/costiera-amalfitana/` | stub (noindex) |
+Every city that had a noindex stub now has its full page (Naples and the
+Amalfi Coast were the last, 15 Dec 2026).

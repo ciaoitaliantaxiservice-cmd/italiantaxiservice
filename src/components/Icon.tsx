@@ -75,6 +75,15 @@ import {
   Ticket,
   ExternalLink,
   type LucideIcon,
+  Anchor,
+  Castle,
+  SquareParking,
+  Citrus,
+  Flag,
+  Pizza,
+  TreePine,
+  Thermometer,
+  ArrowLeft,
 } from 'lucide-react';
 import type { IconName } from '../data/icons';
 
@@ -140,6 +149,15 @@ const ICONS = {
   'drama': Drama,
   'ticket': Ticket,
   'external-link': ExternalLink,
+  'anchor': Anchor,
+  'castle': Castle,
+  'parking': SquareParking,
+  'citrus': Citrus,
+  'flag': Flag,
+  'pizza': Pizza,
+  'tree-pine': TreePine,
+  'thermometer': Thermometer,
+  'arrow-left': ArrowLeft,
 } satisfies Record<IconName, LucideIcon>;
 
 interface Props {

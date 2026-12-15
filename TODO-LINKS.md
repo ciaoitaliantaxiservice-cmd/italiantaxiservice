@@ -9,7 +9,6 @@ spot is marked `// TODO: link … page when created`.
 
 | City | EN page to create | IT page to create | Status |
 |---|---|---|---|
-| Naples | `/en/locations/naples/` (noindex stub today) | `/it/localita/napoli/` | `href="#"` |
 | Pisa | `/en/locations/pisa/` | `/it/localita/pisa/` | `href="#"` |
 | Siena | `/en/locations/siena/` | `/it/localita/siena/` | `href="#"` |
 | Perugia | `/en/locations/perugia/` | `/it/localita/perugia/` | `href="#"` |
@@ -119,6 +118,39 @@ The Florence page's "Venice" one-way row now links to the Venice page, and
 the homepage St Mark’s card (fallback `venice`) links to it too. The Rome
 page has no Venice card.
 
+## Naples page (`src/components/sections/NaplesBody.tsx`, data in `src/data/naples.ts`)
+
+Live links on the page: the Amalfi Coast page (day-trip steps, nearby), Rome
+and Florence (one-way rides, nearby), the Locations hub. Everything else is
+`href="#"` until its page exists.
+
+| Link text (EN / IT) | Target when live (EN / IT) | Where on the Naples page |
+|---|---|---|
+| Naples airport transfer options / transfer dall’aeroporto di Napoli | `/en/airport-transfers/naples-capodichino/` · `/it/transfer-aeroporto/napoli-capodichino/` | Hub switcher (`todo:naples-airport-page`) |
+| Sorrento, Pompeii, Salerno, Caserta | `/en/locations/{city}/` · `/it/localita/{citta}/` | Nearby cities |
+| 10 destination tiles (Spaccanapoli, Plebiscito, Castel dell’Ovo, Castel Nuovo, MANN, Duomo, Galleria Umberto, Gesù Nuovo, Quartieri Spagnoli, Chiaia) | `/en/attractions/{sight}-naples/` · `/it/attrazioni/{luogo}-napoli/` | Top Destinations |
+| 3 planned guides: Naples to Pompeii; Naples airport to Capri; Pompeii and Vesuvius in one day | `/en/blog/{slug}/` · `/it/blog/{slug}/` (naples blog plan) | Blog preview ("Coming soon") |
+| All Naples guides / Tutte le guide su Napoli | a Naples guides list (blog tag or hub) | Blog preview button |
+| Route pages: naples-to-positano, -amalfi, -sorrento, -pompeii, -salerno, -rome | `/en/routes/naples-to-{x}/` · `/it/tratte/napoli-{x}/` | Not linked yet (no "Route guide" link on this page) |
+| 8 hotel rows | none: the link fills in the form ("{hotel}, Naples") | Top Hotels |
+
+## Amalfi Coast page (`src/components/sections/AmalfiBody.tsx`, data in `src/data/amalfi.ts`)
+
+Live links on the page: Naples (day-trip postcard, nearby), Rome (nearby),
+the Locations hub. This page is the future parent of the Positano, Amalfi and
+Ravello town pages.
+
+| Link text (EN / IT) | Target when live (EN / IT) | Where on the Amalfi Coast page |
+|---|---|---|
+| Town pages: Positano, Amalfi, Ravello | `/en/locations/positano/` etc. (parent `loc-amalfi-coast`) | Town strip cards (today they keep the `#positano`… anchors) |
+| Sorrento, Salerno, Pompeii, Capri | `/en/locations/{city}/` · `/it/localita/{citta}/` | Nearby; "Beyond the coast" chips (plain text today) |
+| 10 destination panels | `/en/attractions/{sight}-amalfi-coast/` · `/it/attrazioni/{luogo}-costiera-amalfitana/` | Top Destinations |
+| 3 planned guides: Naples to Positano; Rome to the Amalfi Coast; Path of the Gods | `/en/blog/{slug}/` · `/it/blog/{slug}/` (amalfi coast blog plan) | Blog preview ("Coming soon") |
+| All Amalfi Coast guides / Tutte le guide sulla Costiera | an Amalfi Coast guides list | Blog preview button |
+| Airport pages (naples-capodichino, salerno-costa-damalfi, rome-fiumicino) and airport-destination pages (`/en/airport-transfers/naples-capodichino/positano/`, `…/amalfi/`, `/en/airport-transfers/rome-fiumicino/amalfi-coast/`) | per playbook §2 | Not linked yet (matrix rows are the natural place) |
+| Route pages: naples-to-ravello, salerno-to-positano, naples-cruise-port-to-amalfi | `/en/routes/{x}/` · `/it/tratte/{x}/` | Not linked yet |
+| 10 hotel rows | none: the button fills in the form ("{hotel}, {town}") | Top Hotels |
+
 ## Milan page: cards that should link to their own page once built
 
 Today these only fill in the booking form.
@@ -154,7 +186,7 @@ change its `fallback` in `src/data/attractions.ts`.
 | Colosseum, Forum & Palatine Hill | `/en/attractions/colosseum-rome/` | `/it/attrazioni/colosseo-roma/` | Rome page |
 | St Mark's Square | `/en/attractions/st-marks-square-venice/` | `/it/attrazioni/piazza-san-marco-venezia/` | Venice page |
 | Leaning Tower of Pisa | `/en/attractions/leaning-tower-pisa/` | `/it/attrazioni/torre-di-pisa/` | Florence page |
-| Capri and the Blue Grotto | `/en/attractions/capri-blue-grotto/` | `/it/attrazioni/capri-grotta-azzurra/` | Amalfi Coast page (noindex stub) |
+| Capri and the Blue Grotto | `/en/attractions/capri-blue-grotto/` | `/it/attrazioni/capri-grotta-azzurra/` | Amalfi Coast page |
 | Uffizi Gallery | `/en/attractions/uffizi-gallery-florence/` | `/it/attrazioni/galleria-uffizi-firenze/` | Florence page |
 | Pompeii | `/en/attractions/pompeii-ruins/` | `/it/attrazioni/scavi-di-pompei/` | Guide "Best day trips from Rome by car" |
 | Trevi Fountain | `/en/attractions/trevi-fountain-rome/` | `/it/attrazioni/fontana-di-trevi-roma/` | Rome page |

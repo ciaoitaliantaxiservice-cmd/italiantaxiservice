@@ -145,6 +145,86 @@ function VeniceBackdrop({ lang }: { lang: Lang }) {
   );
 }
 
+/**
+ * Naples: the Bay as water, closed to the south by the Sorrento peninsula,
+ * with the Gulf of Salerno beyond it; Vesuvius inland; Capri, Ischia and
+ * Procida as islands (reached by ferry only, the dashed lines).
+ */
+function NaplesBackdrop({ lang }: { lang: Lang }) {
+  const sea =
+    'M0 280 C80 290 140 300 180 322 C230 346 300 346 360 336 C400 330 430 336 460 346 C510 362 540 396 570 432 C600 470 620 500 630 530 C610 560 560 584 500 600 C450 612 400 630 370 650 C420 690 500 714 566 712 C630 710 670 704 700 696 C760 678 820 634 870 604 C920 576 960 584 1000 600 L1000 760 L0 760 Z';
+  return (
+    <g className="rm-backdrop" aria-hidden="true">
+      <path d={sea} className="rm-sea" />
+      <path d={sea} className="rm-coast" />
+      <text x="190" y="560" className="rm-sea-lbl">
+        {lang === 'en' ? 'Bay of Naples' : 'Golfo di Napoli'}
+      </text>
+      <text x="790" y="730" className="rm-sea-lbl">
+        {lang === 'en' ? 'Gulf of Salerno' : 'Golfo di Salerno'}
+      </text>
+      {/* Vesuvius: Monte Somma's rim and the cone. */}
+      <path className="rm-volcano" d="M560 392 L596 352 C602 346 608 346 612 352 L620 362 C628 344 640 336 652 342 L690 392" />
+      <text x="720" y="250" className="rm-region">
+        CAMPANIA
+      </text>
+      <ellipse className="rm-island" cx="390" cy="712" rx="38" ry="14" />
+      <ellipse className="rm-island" cx="130" cy="446" rx="48" ry="30" />
+      <ellipse className="rm-island" cx="214" cy="396" rx="14" ry="8" />
+      <text x="390" y="744" textAnchor="middle" className="rm-island-lbl">
+        Capri
+      </text>
+      <text x="130" y="496" textAnchor="middle" className="rm-island-lbl">
+        Ischia
+      </text>
+      <text x="214" y="420" textAnchor="middle" className="rm-island-lbl">
+        Procida
+      </text>
+    </g>
+  );
+}
+
+/**
+ * Amalfi Coast: the mainland and the Sorrento peninsula as one land shape
+ * over the sea, the SS163 winding along the south shore from Positano to
+ * Vietri, the Lattari mountains, Vesuvius in the distance and Capri.
+ */
+function AmalfiBackdrop({ lang }: { lang: Lang }) {
+  const land =
+    'M0 0 L1000 0 L1000 300 C960 330 920 360 880 380 C840 400 800 420 760 440 C720 455 680 465 640 472 C590 480 540 478 500 476 C460 474 420 470 380 476 C330 486 280 500 230 512 C200 520 170 520 150 510 C175 490 210 470 250 455 C290 440 320 430 340 420 C380 400 420 370 450 330 C440 280 400 240 350 210 C290 170 220 140 160 120 C100 100 50 95 0 100 Z';
+  return (
+    <g className="rm-backdrop" aria-hidden="true">
+      <rect width="1000" height="760" className="rm-sea" />
+      <path d={land} className="rm-landmass" />
+      <path d={land} className="rm-coast" />
+      <text x="70" y="260" className="rm-sea-lbl">
+        {lang === 'en' ? 'Bay of Naples' : 'Golfo di Napoli'}
+      </text>
+      <text x="620" y="640" className="rm-sea-lbl">
+        {lang === 'en' ? 'Gulf of Salerno' : 'Golfo di Salerno'}
+      </text>
+      <path className="rm-ss163" d="M410 474 C440 466 470 470 506 472 C540 474 570 470 612 476 C640 470 670 462 704 452 C740 440 770 428 800 418 C830 406 850 394 868 386" />
+      <text x="792" y="446" className="rm-ss163-lbl">
+        SS163
+      </text>
+      <text x="520" y="350" className="rm-region-it">
+        {lang === 'en' ? 'Lattari mountains' : 'Monti Lattari'}
+      </text>
+      <path className="rm-volcano" d="M300 196 L330 164 C336 158 342 158 346 164 L380 196" />
+      <text x="300" y="222" className="rm-region-it">
+        {lang === 'en' ? 'Vesuvius' : 'Vesuvio'}
+      </text>
+      <text x="760" y="160" className="rm-region">
+        CAMPANIA
+      </text>
+      <ellipse className="rm-island" cx="214" cy="604" rx="44" ry="16" />
+      <text x="214" y="640" textAnchor="middle" className="rm-island-lbl">
+        Capri
+      </text>
+    </g>
+  );
+}
+
 function Pin({ kind, x, y }: { kind: string; x: number; y: number }) {
   return (
     <g className={`rm-pin rm-pin--${kind}`}>
@@ -197,6 +277,24 @@ export function RouteMapFigure({ map, lang }: { map: RouteMapData; lang: Lang })
           <rect width={map.viewBox.w} height={map.viewBox.h} fill={`url(#${p}-grain)`} />
           {map.backdrop === 'florence' && <FlorenceBackdrop lang={lang} />}
           {map.backdrop === 'venice' && <VeniceBackdrop lang={lang} />}
+          {map.backdrop === 'naples' && <NaplesBackdrop lang={lang} />}
+          {map.backdrop === 'amalfi' && <AmalfiBackdrop lang={lang} />}
+
+          {/* Ferry-only crossings: dashed, no car. */}
+          {map.ferries && (
+            <g className="rm-ferries">
+              {map.ferries.map((f) => {
+                const from = f.from ?? hub;
+                return (
+                  <path
+                    key={f.id}
+                    className="rm-ferry"
+                    d={`M${from.x} ${from.y} Q${f.ctrl.x} ${f.ctrl.y} ${f.to.x} ${f.to.y}`}
+                  />
+                );
+              })}
+            </g>
+          )}
 
           <g className="rm-routes">
             {map.destinations.map((d) => (

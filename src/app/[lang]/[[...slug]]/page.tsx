@@ -11,6 +11,8 @@ import RomeBody from '../../../components/sections/RomeBody';
 import MilanBody from '../../../components/sections/MilanBody';
 import FlorenceBody from '../../../components/sections/FlorenceBody';
 import VeniceBody from '../../../components/sections/VeniceBody';
+import NaplesBody from '../../../components/sections/NaplesBody';
+import AmalfiBody from '../../../components/sections/AmalfiBody';
 import BlogHubBody from '../../../components/sections/BlogHubBody';
 import BlogPostBody from '../../../components/sections/BlogPostBody';
 import NotFoundBody from '../../../components/sections/NotFoundBody';
@@ -59,6 +61,10 @@ function Body({ page }: { page: PageDef }) {
       return <FlorenceBody lang={lang} crumbs={page.crumbs!} />;
     case 'venice':
       return <VeniceBody lang={lang} crumbs={page.crumbs!} />;
+    case 'naples':
+      return <NaplesBody lang={lang} crumbs={page.crumbs!} />;
+    case 'amalfi':
+      return <AmalfiBody lang={lang} crumbs={page.crumbs!} />;
     case 'blog':
       return <BlogHubBody lang={lang} />;
     case 'post':

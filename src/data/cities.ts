@@ -111,6 +111,7 @@ export const cities: City[] = [
   },
   {
     id: 'naples',
+    fullPage: true,
     slug: { en: 'naples', it: 'napoli' },
     name: { en: 'Naples', it: 'Napoli' },
     gateways: { en: 'NAP · Molo Beverello · Centrale', it: 'NAP · Molo Beverello · Centrale' },
@@ -128,6 +129,7 @@ export const cities: City[] = [
   },
   {
     id: 'amalfi-coast',
+    fullPage: true,
     slug: { en: 'amalfi-coast', it: 'costiera-amalfitana' },
     name: { en: 'Amalfi Coast', it: 'Costiera Amalfitana' },
     gateways: { en: 'Positano · Amalfi · Ravello · Sorrento', it: 'Positano · Amalfi · Ravello · Sorrento' },

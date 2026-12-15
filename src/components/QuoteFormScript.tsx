@@ -93,7 +93,9 @@ export default function QuoteFormScript() {
         // (supabase/migrations/20261116000000_return_trip.sql).
         ...(data.get('return_trip') === 'yes' ? { return_trip: true } : {}),
         flight: opt('flight'),
-        notes: opt('notes'),
+        // The Amalfi Coast form's "Hotel name" has no column of its own: it
+        // goes at the top of the notes.
+        notes: [opt('hotel') && `Hotel: ${opt('hotel')}`, opt('notes')].filter(Boolean).join('\n') || null,
         consent: data.get('consent') === 'yes',
         language: text('language'),
         form_type: text('form_type') || 'booking',
@@ -124,7 +126,8 @@ export default function QuoteFormScript() {
 
     // Prefill. From the URL: ?vehicle=<id> (a "Book the …" button on another
     // page), ?pickup= and ?dropoff=. From "Book" links on the same page
-    // (a[data-prefill] with data-pickup / data-dropoff / data-vehicle): the
+    // (a[data-prefill] with data-pickup / data-dropoff / data-vehicle /
+    // data-notes): the
     // fields are filled in place and the form scrolls into view, no reload.
     // Those links keep a real ?…#quote-form href for a new tab or no script.
     const vehicleSelect = form.querySelector<HTMLSelectElement>('#qf-vehicle');
@@ -135,12 +138,13 @@ export default function QuoteFormScript() {
     };
     const setText = (name: string, value: string | null | undefined) => {
       const el = form.elements.namedItem(name);
-      if (value && el instanceof HTMLInputElement) el.value = value.slice(0, 300);
+      if (value && (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) el.value = value.slice(0, 300);
     };
     const params = new URLSearchParams(location.search);
     setVehicle(params.get('vehicle'));
     setText('pickup', params.get('pickup'));
     setText('dropoff', params.get('dropoff'));
+    setText('notes', params.get('notes'));
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onPrefill = (e: MouseEvent) => {
@@ -151,6 +155,7 @@ export default function QuoteFormScript() {
       const d = link.dataset;
       setText('pickup', d.pickup);
       setText('dropoff', d.dropoff);
+      setText('notes', d.notes);
       setVehicle(d.vehicle);
       form.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
     };
@@ -187,9 +192,16 @@ export default function QuoteFormScript() {
 
       // A required field inside a closed "More options" panel (the Venice
       // form's <details data-more>) can't be seen or focused: open it.
+      // Likewise a hidden second step (the Amalfi Coast form's
+      // [data-step-panel]): show it and drop its "Next" button.
       invalid.forEach((el) => {
         const panel = el.closest('details');
         if (panel && !panel.open) panel.open = true;
+        const step = el.closest<HTMLElement>('[data-step-panel]');
+        if (step?.hidden) {
+          step.hidden = false;
+          form.querySelector<HTMLElement>('[data-step-next]')?.setAttribute('hidden', '');
+        }
       });
 
       if (invalid.length > 0) {

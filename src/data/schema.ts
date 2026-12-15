@@ -328,6 +328,64 @@ export function veniceServiceSchema(lang: Lang, path: string) {
   };
 }
 
+/**
+ * The Naples page's Service node: a private driver for Naples, Campania and
+ * Naples airport. No offers, ratings, reviews or licence numbers.
+ */
+export function naplesServiceSchema(lang: Lang, path: string) {
+  return {
+    '@type': 'Service',
+    '@id': `${absolute(path)}#service`,
+    name: lang === 'en' ? 'Naples private driver and transfers' : 'Autista privato e transfer a Napoli',
+    serviceType: lang === 'en' ? 'Private transfer and chauffeur service' : 'Transfer privato e servizio con autista',
+    url: absolute(path),
+    inLanguage: lang,
+    provider: { '@id': ORG_ID },
+    areaServed: [
+      { '@type': 'City', name: lang === 'en' ? 'Naples' : 'Napoli' },
+      { '@type': 'AdministrativeArea', name: 'Campania' },
+      { '@type': 'Airport', name: 'Naples International Airport', iataCode: 'NAP' },
+    ],
+    hoursAvailable: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: DAYS,
+      opens: site.hours.opens,
+      closes: site.hours.closes,
+    },
+  };
+}
+
+/**
+ * The Amalfi Coast page's Service node: the coast as a Place, its three main
+ * towns as cities, Campania and Naples airport. No offers, ratings, reviews
+ * or licence numbers.
+ */
+export function amalfiServiceSchema(lang: Lang, path: string) {
+  return {
+    '@type': 'Service',
+    '@id': `${absolute(path)}#service`,
+    name: lang === 'en' ? 'Amalfi Coast private driver and transfers' : 'Autista privato e transfer in Costiera Amalfitana',
+    serviceType: lang === 'en' ? 'Private transfer and chauffeur service' : 'Transfer privato e servizio con autista',
+    url: absolute(path),
+    inLanguage: lang,
+    provider: { '@id': ORG_ID },
+    areaServed: [
+      { '@type': 'Place', name: lang === 'en' ? 'Amalfi Coast' : 'Costiera Amalfitana' },
+      { '@type': 'City', name: 'Positano' },
+      { '@type': 'City', name: 'Amalfi' },
+      { '@type': 'City', name: 'Ravello' },
+      { '@type': 'AdministrativeArea', name: 'Campania' },
+      { '@type': 'Airport', name: 'Naples International Airport', iataCode: 'NAP' },
+    ],
+    hoursAvailable: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: DAYS,
+      opens: site.hours.opens,
+      closes: site.hours.closes,
+    },
+  };
+}
+
 /** One blog post. The publisher and author are the business itself. */
 export function blogPostingSchema(args: {
   lang: Lang;

@@ -49,7 +49,22 @@ export default function TabsScript() {
       root.dataset.tabs = 'on';
       select(Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')), false);
 
+      // A link to a panel (or to something inside one), e.g. #positano on
+      // the Amalfi Coast town strip, selects that panel's tab first.
+      const fromHash = () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const target = id ? document.getElementById(id) : null;
+        const i = target ? panels.findIndex((p) => p!.contains(target)) : -1;
+        if (i >= 0) {
+          select(i, false);
+          target!.scrollIntoView();
+        }
+      };
+      fromHash();
+      window.addEventListener('hashchange', fromHash);
+
       cleanups.push(() => {
+        window.removeEventListener('hashchange', fromHash);
         tabs.forEach((t) => {
           t.removeEventListener('click', onClick);
           t.removeEventListener('keydown', onKey);

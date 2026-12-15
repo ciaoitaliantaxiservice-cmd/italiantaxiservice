@@ -5969,7 +5969,10 @@ picture.fleet__photo,
   }
 }
 
-.rm-frame {
+/* The map palette is also used by the Naples port drawing and weather chart. */
+.rm-frame,
+.np-port,
+.np-chart {
   --rm-land: #f7f5ee;
   --rm-sea: #dce8e6;
   --rm-coast: #9fbdb7;
@@ -5978,6 +5981,9 @@ picture.fleet__photo,
   --rm-car-glass: #bfd3da;
   --rm-car-light: #f4d27a;
   --rm-grape: #7b2d4a;
+}
+
+.rm-frame {
   position: relative;
   min-width: 0;
   margin: 0;
@@ -8626,7 +8632,9 @@ picture.fleet__photo,
   opacity: 0.6;
 }
 
-/* ---- 16. Where your driver meets you --------------------------------------- */
+/* ---- 16. Where your driver meets you ---------------------------------------
+   The meet-map__ pieces (frame, Leaflet box, placeholder, list of places) are
+   shared with the Naples port map. */
 
 .vn-meet__grid {
   display: grid;
@@ -8656,7 +8664,7 @@ picture.fleet__photo,
 }
 
 .vn-meet__points,
-.vn-meet__places {
+.meet-map__places {
   display: grid;
   gap: var(--s-3);
   margin: 0;
@@ -8674,7 +8682,7 @@ picture.fleet__photo,
   color: var(--c-verde-felce);
 }
 
-.vn-meet__list-heading {
+.meet-map__list-heading {
   margin: var(--s-2) 0 0;
   font-family: var(--font-sans);
   font-size: var(--t-small);
@@ -8684,13 +8692,13 @@ picture.fleet__photo,
   color: var(--c-pietra);
 }
 
-.vn-meet__places li {
+.meet-map__places li {
   display: flex;
   align-items: center;
   gap: var(--s-2);
 }
 
-.vn-meet__dot {
+.meet-map__dot {
   flex: none;
   width: 12px;
   height: 12px;
@@ -8700,16 +8708,16 @@ picture.fleet__photo,
   box-shadow: 0 0 0 1px var(--c-verde-profondo);
 }
 
-.vn-meet__places .is-main {
+.meet-map__places .is-main {
   font-weight: 700;
 }
 
-.vn-meet__places .is-main .vn-meet__dot {
+.meet-map__places .is-main .meet-map__dot {
   background: var(--c-rosso);
   box-shadow: 0 0 0 1px var(--c-rosso);
 }
 
-.vn-meet__frame {
+.meet-map__frame {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
@@ -8719,19 +8727,19 @@ picture.fleet__photo,
 }
 
 @media (max-width: 40rem) {
-  .vn-meet__frame {
+  .meet-map__frame {
     aspect-ratio: 1 / 1;
   }
 }
 
-.vn-meet__map {
+.meet-map__map {
   position: absolute;
   inset: 0;
   z-index: 1;
 }
 
 /* The static placeholder sits under the map until Leaflet has drawn it. */
-.vn-meet__ph {
+.meet-map__ph {
   position: absolute;
   inset: 0;
   display: flex;
@@ -8750,34 +8758,34 @@ picture.fleet__photo,
   color: var(--c-pietra);
 }
 
-.vn-meet__ph .icon {
+.meet-map__ph .icon {
   width: 2.5rem;
   height: 2.5rem;
   color: var(--c-rosso);
 }
 
-.vn-meet__ph p {
+.meet-map__ph p {
   max-width: 24rem;
   margin: 0;
 }
 
-.vn-meet__failed {
+.meet-map__failed {
   display: none;
 }
 
-.vn-meet__map.is-ready + .vn-meet__ph {
+.meet-map__map.is-ready + .meet-map__ph {
   display: none;
 }
 
-.vn-meet__map.is-failed {
+.meet-map__map.is-failed {
   display: none;
 }
 
-.vn-meet__map.is-failed + .vn-meet__ph .vn-meet__loading {
+.meet-map__map.is-failed + .meet-map__ph .meet-map__loading {
   display: none;
 }
 
-.vn-meet__map.is-failed + .vn-meet__ph .vn-meet__failed {
+.meet-map__map.is-failed + .meet-map__ph .meet-map__failed {
   display: block;
 }
 

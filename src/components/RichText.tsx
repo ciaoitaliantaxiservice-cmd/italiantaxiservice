@@ -3,7 +3,8 @@
  * injected; the text stays escaped):
  *
  *   [anchor](target)  an internal link in the page's own language. Targets:
- *                     `rome`, `milan`, `florence`, `venice` (each optionally #<id>),
+ *                     `rome`, `milan`, `florence`, `venice`, `naples`,
+ *                     `amalfi-coast` (each optionally #<id>),
  *                     `contact`, `blog`, `post:<id>`, and `todo:<note>` for a
  *                     page not built yet (href="#", listed in TODO-LINKS.md).
  *                     An unknown target fails the build.
@@ -20,7 +21,7 @@ function resolve(target: string, lang: Lang): string {
   const [base, hash] = target.split('#');
   let path: string;
   if (base.startsWith('todo:')) return '#'; // TODO: page not built yet, see TODO-LINKS.md
-  if (base === 'rome' || base === 'milan' || base === 'florence' || base === 'venice') path = cityPath(cityById(base), lang);
+  if (['rome', 'milan', 'florence', 'venice', 'naples', 'amalfi-coast'].includes(base)) path = cityPath(cityById(base), lang);
   else if (base === 'contact') path = routes.contact[lang];
   else if (base === 'blog') path = routes.blog[lang];
   else if (base.startsWith('post:')) path = postPath(postById(base.slice(5)), lang);
