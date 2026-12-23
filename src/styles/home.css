@@ -552,6 +552,19 @@
   grid-column: 1 / -1;
 }
 
+.hp-iq__row > .field {
+  min-width: 0;
+}
+
+/* Phones: date and passengers each get the full width; side by side, the
+   date is clipped (Android) or the stepper's minus is pushed out (iOS). */
+@media (max-width: 39.99rem) {
+  .hp-iq__row > .field.hp-iq__when,
+  .hp-iq__row > .field.hp-iq__pax {
+    grid-column: 1 / -1;
+  }
+}
+
 .hp-iq__row .field > label {
   letter-spacing: 0.1em;
 }
@@ -567,6 +580,7 @@
   left: 12px;
   width: 20px;
   height: 20px;
+  z-index: 1; /* above the date input, which is positioned */
   color: var(--c-verde-profondo);
   transform: translateY(-50%);
   pointer-events: none;
@@ -582,7 +596,21 @@
    the picker (typing still works). */
 .hp .hp-iq__input input[type='datetime-local'] {
   position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 52px;
   padding-right: var(--s-2);
+  /* iOS Safari gives date inputs a native look and a minimum width that
+     ignore width: 100%, pushing the passengers stepper out of the card. */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.hp .hp-iq__input input[type='datetime-local']::-webkit-date-and-time-value {
+  margin: 0;
+  text-align: left;
 }
 
 .hp .hp-iq__input input[type='datetime-local']::-webkit-calendar-picker-indicator {
@@ -644,6 +672,8 @@
 .hp-stepper {
   display: flex;
   align-items: stretch;
+  width: 100%;
+  min-width: 0;
   height: 52px;
   border: 1px solid var(--c-border-input);
   border-radius: var(--r-ctl);
@@ -673,7 +703,8 @@
 }
 
 .hp .hp-stepper input {
-  width: 100%;
+  flex: 1 1 0;
+  width: 0;
   min-width: 2.5rem;
   height: 100%;
   padding: 0;
@@ -736,6 +767,16 @@
 @media (min-width: 40rem) and (max-width: 63.99rem) {
   .hp-iq__row > .field:not(.hp-iq__place) {
     grid-column: span 1;
+  }
+
+  /* Tablets: the date takes From's column and the swap's, passengers sit
+     under To (never in the narrow swap column). */
+  .hp-iq__row > .field.hp-iq__when {
+    grid-column: 1 / 3;
+  }
+
+  .hp-iq__row > .field.hp-iq__pax {
+    grid-column: 3;
   }
 
   .hp-iq__go {

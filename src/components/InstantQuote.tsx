@@ -266,7 +266,7 @@ export default function InstantQuote({ lang }: { lang: Lang }) {
                 </span>
               </div>
 
-              <div className="field">
+              <div className="field hp-iq__when">
                 <label htmlFor="iq-when">{c.when}</label>
                 <span className="hp-iq__input">
                   <Icon name="calendar" />
@@ -275,7 +275,7 @@ export default function InstantQuote({ lang }: { lang: Lang }) {
                 {error('iq-when', c.errors.when)}
               </div>
 
-              <div className="field">
+              <div className="field hp-iq__pax">
                 <label htmlFor="iq-pax">{c.passengers}</label>
                 <span className="hp-stepper">
                   <button type="button" data-iq-step="-1" aria-label={c.fewer} aria-controls="iq-pax">
