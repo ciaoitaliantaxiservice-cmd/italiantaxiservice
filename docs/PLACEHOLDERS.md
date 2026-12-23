@@ -25,14 +25,8 @@ Pages: `/en/` and `/it/`.
 | stat-1 | TEXT | Number of cities and areas served, e.g. "10+" | `home.areas.stats` in `src/data/content/en.ts` and `it.ts` | open |
 | stat-2 | TEXT | Number of airports covered | same | open |
 | stat-3 | TEXT | Years of service | same | open |
-| city-rome | IMG | Rome: the Colosseum in evening light | `photo` in `src/data/service-areas.ts` | open |
-| city-milan | IMG | Milan: the Duomo spires | same | open |
-| city-florence | IMG | Florence: rooftops and Brunelleschi’s dome | same | open |
-| city-venice | IMG | Venice: the Grand Canal | same | open |
-| city-naples | IMG | Naples: the bay with Vesuvius | same | open |
-| city-amalfi-coast | IMG | Positano on the Amalfi Coast | same | open |
+| city-amalfi-coast | IMG | Positano on the Amalfi Coast | `photo` in `src/data/service-areas.ts` | open |
 | city-lake-como | IMG | Bellagio lakefront on Lake Como | same | open |
-| city-pisa | IMG | The Leaning Tower, Piazza dei Miracoli | same | open |
 | city-bologna | IMG | Bologna’s Two Towers | same | open |
 | city-verona | IMG | The Arena, Piazza Bra | same | open |
 
@@ -50,12 +44,7 @@ alt text: `content/image-alt-text.md`, "Pending photos (homepage attractions)".
 
 | ID | Type | What's needed | Where to fill it | Status |
 |---|---|---|---|---|
-| home-attr-st-marks | IMG | St Mark’s Square, Venice | `photo` in `src/data/attractions.ts` | open |
-| home-attr-leaning-tower | IMG | The Leaning Tower, Piazza dei Miracoli | same | open |
-| home-attr-capri | IMG | Capri: the Faraglioni or the Blue Grotto | same | open |
-| home-attr-uffizi | IMG | The Uffizi Gallery, Florence | same | open |
-| home-attr-pompeii | IMG | The ruins of Pompeii with Vesuvius | same | open |
-| home-attr-trevi | IMG | The Trevi Fountain, Rome | same | open |
+| home-attr-trevi | IMG | The Trevi Fountain, Rome | `photo` in `src/data/attractions.ts` | open |
 | home-attr-vatican-museums | IMG | The Vatican Museums | same | open |
 | home-attr-capri-rating | VERIFY | Google Maps rating and review count of the place itself (the figure supplied, 3.9 from 100 reviews, is a boat tour’s rating) | `rating`, `reviews` in `src/data/attractions.ts` | open |
 | home-attr-uffizi-rating | VERIFY | Google Maps rating and review count of the Uffizi Gallery (the figure supplied, 4.0 from 48, is a guided tour’s) | same | open |
@@ -158,7 +147,7 @@ into JSON-LD.
 | loc-florence-ztl-hotels | VERIFY | How hotel plate registration works for our cars in the ZTL | open |
 | loc-florence-fleet-wifi | VERIFY | Wi-Fi in the E-Class | open |
 | loc-florence-{e-class, s-class, v-class, 5-series, 7-series}-from | PRICE | "From" price per car in Florence | open |
-| loc-florence-dest-{duomo, uffizi, accademia, ponte-vecchio, signoria, piazzale, pitti, mercato, santa-croce, medici-chapels} | IMG | Destination photos, portrait/square/landscape crops, WebP; file names and alt text in `content/image-alt-text.md` | open |
+| loc-florence-dest-{duomo, accademia, ponte-vecchio, signoria, piazzale, pitti, mercato, santa-croce, medici-chapels} | IMG | Destination photos, portrait/square/landscape crops, WebP; file names and alt text in `content/image-alt-text.md` | open |
 | loc-florence-trip-{siena-sg, chianti, pisa-lucca, orcia, cinque-terre, outlets} | PRICE | Day-trip price, driver waits | open |
 | loc-florence-routes | VERIFY | Road km and drive times for day trips and one-way transfers | open |
 | pricing-inclusions | VERIFY | What the fixed quote includes (tolls, waiting on the day) | open |
@@ -184,7 +173,7 @@ go into JSON-LD.
 | loc-venice-boat-options | VERIFY | Water bus from Piazzale Roma and the water taxi rank by the bridge (we don't book boats) | open |
 | loc-venice-{vce, tsf, vrn, santa-lucia, mestre, cruise}-sedan | PRICE | "From" fare per arrival point, E-Class | open |
 | loc-venice-{e-class, s-class, v-class, 5-series, 7-series}-from | PRICE | "From" price per car in Venice | open |
-| loc-venice-dest-{san-marco, basilica, doges-palace, rialto, grand-canal, accademia, guggenheim, salute, bovolo, acqua-alta, fenice, frari} | IMG | Destination photos, 3:2, WebP; file names and alt text in `content/image-alt-text.md` ("Pending photos (Venice page…)") | open |
+| loc-venice-dest-{basilica, doges-palace, rialto, accademia, guggenheim, salute, bovolo, acqua-alta, fenice, frari} | IMG | Destination photos, 3:2, WebP; file names and alt text in `content/image-alt-text.md` ("Pending photos (Venice page…)") | open |
 | loc-venice-walk-times | VERIFY | Walking minutes from Piazzale Roma to each sight, and free/ticketed | open |
 | loc-venice-exp-{murano, burano, lido, gondola, cicchetti} | IMG | Lagoon and experience photos, 16:10 | open |
 | loc-venice-boat-times | VERIFY | Boat times to Murano, Burano/Torcello and the Lido; gondola ride length | open |

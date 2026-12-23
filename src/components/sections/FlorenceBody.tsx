@@ -342,8 +342,18 @@ export default function FlorenceBody({ lang, crumbs }: { lang: Lang; crumbs: Cru
                 <li className={`fl-sight fl-sight--${i % 3}`} key={d.id}>
                   <a className="fl-sight__link" href={href}>
                     <div className="fl-sight__media">
-                      {/* PLACEHOLDER(IMG:loc-florence-dest-{id}) */}
-                      <ImagePlaceholder id={`${FLORENCE_ID}-dest-${d.id}`} note={`${d.altKey}.webp`} />
+                      {d.photo ? (
+                        <Picture
+                          name={d.photo}
+                          alt={altFor(d.altKey, lang)}
+                          title={d.name[lang]}
+                          sizes="(min-width: 64rem) 880px, (min-width: 40rem) 110vw, 225vw"
+                          loading="lazy"
+                        />
+                      ) : (
+                        // PLACEHOLDER(IMG:loc-florence-dest-{id})
+                        <ImagePlaceholder id={`${FLORENCE_ID}-dest-${d.id}`} note={`${d.altKey}.webp`} />
+                      )}
                     </div>
                     <div className="fl-sight__text">
                       <h3 className="fl-sight__name">{d.name[lang]}</h3>

@@ -346,6 +346,13 @@ typography rather than an icon.
 | Venice card | Piazzale Roma, Ponte della Costituzione | `src/assets/locations/venezia-transfer-piazzale-roma.webp` |
 | Naples card | waterfront and Vesuvius | `src/assets/locations/naples-private-transfer-vesuvius.webp` |
 | Amalfi Coast card | Positano | `src/assets/locations/amalfi-coast-private-transfer-positano.webp` |
+| Home attractions: St Mark's Square (also Venice page, Piazza San Marco) | basilica and Campanile, early light | `src/assets/home/venice-st-marks-square.webp` |
+| Home attractions: Leaning Tower, and the Pisa city card | Piazza dei Miracoli | `src/assets/home/pisa-service-area-leaning-tower.webp` |
+| Home attractions: Capri | the Faraglioni | `src/assets/home/capri-faraglioni.webp` |
+| Home attractions: Uffizi (also Florence page, Uffizi) | Uffizi from the Arno | `src/assets/home/florence-uffizi-gallery-arno.webp` |
+| Home attractions: Pompeii | Forum columns and Vesuvius | `src/assets/home/pompeii-ruins-vesuvius.webp` |
+| Home city cards: Rome, Milan, Florence, Naples | Colosseum; Duomo; rooftops and dome; bay and Vesuvius | `src/assets/home/{rome,milan,florence,naples}-service-area-*.webp` |
+| Home city card: Venice (also Venice page, Grand Canal) | gondola, Salute behind | `src/assets/home/venice-service-area-grand-canal.webp` |
 
 Since v1.3 every source photo is WebP (converted from the 2.3–3.0 MB PNGs at
 quality 90, now 200–510 KB each) with a descriptive, keyword-bearing file name.

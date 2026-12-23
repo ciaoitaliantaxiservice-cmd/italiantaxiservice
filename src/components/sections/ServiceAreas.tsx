@@ -8,9 +8,12 @@ import { t } from '../../data/content';
 import { routes, type Lang } from '../../data/i18n';
 import { serviceAreas, areaPath } from '../../data/service-areas';
 
-// Card widths match .hp .areas__track's grid-auto-columns in home.css.
-const cardSizes =
-  '(min-width: 80rem) 296px, (min-width: 64rem) calc((100vw - 3rem - 3rem) / 4), (min-width: 40rem) calc((100vw - 3rem - 2rem) / 2.6), 72vw';
+// Card widths match .hp .areas__track's grid-auto-columns in home.css: 296px
+// at 80rem+, a quarter of the row at 64rem+, 1/2.6 at 40rem+, 72vw on phones.
+// The photos are 16:9 and cover a 3:4 card, so the image drawn is about 2.4x
+// the card's width: ask for that, or the crop looks soft.
+const coverSizes =
+  '(min-width: 80rem) 702px, (min-width: 64rem) calc((100vw - 6rem) / 4 * 2.37), (min-width: 40rem) calc((100vw - 5rem) / 2.6 * 2.37), 171vw';
 
 /**
  * Homepage: "Where We Serve" / "Dove operiamo". Heading, copy and the three
@@ -86,10 +89,12 @@ export default function ServiceAreas({ lang }: { lang: Lang }) {
                       <Picture
                         name={area.photo}
                         alt={alt}
-                        sizes={cardSizes}
+                        title={name}
+                        sizes={coverSizes}
                         loading="lazy"
                         fetchPriority="auto"
                         className="area-card__media"
+                        style={area.focus ? { objectPosition: area.focus } : undefined}
                       />
                     ) : (
                       <ImagePlaceholder id={`city-${area.id}`} note={name} className="area-card__media" />

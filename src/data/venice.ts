@@ -236,6 +236,8 @@ export interface VeniceDestination {
   /** Minutes on foot from Piazzale Roma; 0 = starts there. */
   walk: number;
   altKey: string;
+  /** File in src/assets (no extension); without one the card shows a placeholder. */
+  photo?: string;
 }
 
 export const veniceDestinations: VeniceDestination[] = [
@@ -250,6 +252,7 @@ export const veniceDestinations: VeniceDestination[] = [
     ticket: 'free',
     walk: 40,
     altKey: 'venice-st-marks-square',
+    photo: 'venice-st-marks-square',
   },
   {
     id: 'basilica',
@@ -298,6 +301,7 @@ export const veniceDestinations: VeniceDestination[] = [
     ticket: 'free',
     walk: 0,
     altKey: 'venice-service-area-grand-canal',
+    photo: 'venice-service-area-grand-canal',
   },
   {
     id: 'accademia',

@@ -103,8 +103,11 @@ export default function TopAttractions({ lang }: { lang: Lang }) {
                     <Picture
                       name={a.photo}
                       alt={altFor(a.photo, lang)}
-                      sizes="(min-width: 64rem) 380px, (min-width: 40rem) 46vw, 90vw"
+                      title={a.name[lang]}
+                      // 16:9 photos cover a 4:3 card: the drawn width is ~1.33x the card.
+                      sizes="(min-width: 64rem) 506px, (min-width: 40rem) 62vw, 120vw"
                       loading="lazy"
+                      style={a.focus ? { objectPosition: a.focus } : undefined}
                     />
                   ) : (
                     // PLACEHOLDER(IMG:home-attr-{id})

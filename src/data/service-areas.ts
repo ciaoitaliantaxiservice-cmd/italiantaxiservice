@@ -17,20 +17,52 @@ export interface ServiceArea {
   slug: Record<Lang, string>;
   name: Record<Lang, string>;
   photo?: string;
+  /** object-position for the 3:4 crop of a wider photo, e.g. '70% 50%'. */
+  focus?: string;
   altKey: string;
 }
 
 export const serviceAreas: ServiceArea[] = [
-  // PLACEHOLDER(IMG:city-rome)
-  { id: 'rome', slug: { en: 'rome', it: 'roma' }, name: { en: 'Rome', it: 'Roma' }, altKey: 'rome-service-area-colosseum' },
-  // PLACEHOLDER(IMG:city-milan)
-  { id: 'milan', slug: { en: 'milan', it: 'milano' }, name: { en: 'Milan', it: 'Milano' }, altKey: 'milan-service-area-duomo' },
-  // PLACEHOLDER(IMG:city-florence)
-  { id: 'florence', slug: { en: 'florence', it: 'firenze' }, name: { en: 'Florence', it: 'Firenze' }, altKey: 'florence-service-area-duomo' },
-  // PLACEHOLDER(IMG:city-venice)
-  { id: 'venice', slug: { en: 'venice', it: 'venezia' }, name: { en: 'Venice', it: 'Venezia' }, altKey: 'venice-service-area-grand-canal' },
-  // PLACEHOLDER(IMG:city-naples)
-  { id: 'naples', slug: { en: 'naples', it: 'napoli' }, name: { en: 'Naples', it: 'Napoli' }, altKey: 'naples-service-area-vesuvius' },
+  {
+    id: 'rome',
+    slug: { en: 'rome', it: 'roma' },
+    name: { en: 'Rome', it: 'Roma' },
+    altKey: 'rome-service-area-colosseum',
+    photo: 'rome-service-area-colosseum',
+    focus: '71% 50%',
+  },
+  {
+    id: 'milan',
+    slug: { en: 'milan', it: 'milano' },
+    name: { en: 'Milan', it: 'Milano' },
+    altKey: 'milan-service-area-duomo',
+    photo: 'milan-service-area-duomo',
+    focus: '79% 50%',
+  },
+  {
+    id: 'florence',
+    slug: { en: 'florence', it: 'firenze' },
+    name: { en: 'Florence', it: 'Firenze' },
+    altKey: 'florence-service-area-duomo',
+    photo: 'florence-service-area-duomo',
+    focus: '88% 50%',
+  },
+  {
+    id: 'venice',
+    slug: { en: 'venice', it: 'venezia' },
+    name: { en: 'Venice', it: 'Venezia' },
+    altKey: 'venice-service-area-grand-canal',
+    photo: 'venice-service-area-grand-canal',
+    focus: '55% 50%',
+  },
+  {
+    id: 'naples',
+    slug: { en: 'naples', it: 'napoli' },
+    name: { en: 'Naples', it: 'Napoli' },
+    altKey: 'naples-service-area-vesuvius',
+    photo: 'naples-service-area-vesuvius',
+    focus: '71% 50%',
+  },
   // PLACEHOLDER(IMG:city-amalfi-coast)
   {
     id: 'amalfi-coast',
@@ -45,12 +77,28 @@ export const serviceAreas: ServiceArea[] = [
     name: { en: 'Lake Como', it: 'Lago di Como' },
     altKey: 'lake-como-service-area-bellagio',
   },
-  // PLACEHOLDER(IMG:city-pisa)
-  { id: 'pisa', slug: { en: 'pisa', it: 'pisa' }, name: { en: 'Pisa', it: 'Pisa' }, altKey: 'pisa-service-area-leaning-tower' },
+  {
+    id: 'pisa',
+    slug: { en: 'pisa', it: 'pisa' },
+    name: { en: 'Pisa', it: 'Pisa' },
+    altKey: 'pisa-service-area-leaning-tower',
+    photo: 'pisa-service-area-leaning-tower',
+    focus: '78% 50%',
+  },
   // PLACEHOLDER(IMG:city-bologna)
-  { id: 'bologna', slug: { en: 'bologna', it: 'bologna' }, name: { en: 'Bologna', it: 'Bologna' }, altKey: 'bologna-service-area-two-towers' },
+  {
+    id: 'bologna',
+    slug: { en: 'bologna', it: 'bologna' },
+    name: { en: 'Bologna', it: 'Bologna' },
+    altKey: 'bologna-service-area-two-towers',
+  },
   // PLACEHOLDER(IMG:city-verona)
-  { id: 'verona', slug: { en: 'verona', it: 'verona' }, name: { en: 'Verona', it: 'Verona' }, altKey: 'verona-service-area-arena' },
+  {
+    id: 'verona',
+    slug: { en: 'verona', it: 'verona' },
+    name: { en: 'Verona', it: 'Verona' },
+    altKey: 'verona-service-area-arena',
+  },
 ];
 
 // Areas that already have a city page must link to exactly that page.

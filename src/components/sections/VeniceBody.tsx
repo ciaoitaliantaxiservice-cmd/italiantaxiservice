@@ -457,8 +457,18 @@ export default function VeniceBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
                 <li className="vn-dest" key={d.id} data-areas={d.areas.join(' ')}>
                   <a className="vn-dest__link" href={href}>
                     <div className="vn-dest__media">
-                      {/* PLACEHOLDER(IMG:loc-venice-dest-{id}) */}
-                      <ImagePlaceholder id={`${VENICE_ID}-dest-${d.id}`} note={`${d.altKey}.webp`} />
+                      {d.photo ? (
+                        <Picture
+                          name={d.photo}
+                          alt={altFor(d.altKey, lang)}
+                          title={d.name[lang]}
+                          sizes="(min-width: 64rem) 470px, (min-width: 40rem) 56vw, 110vw"
+                          loading="lazy"
+                        />
+                      ) : (
+                        // PLACEHOLDER(IMG:loc-venice-dest-{id})
+                        <ImagePlaceholder id={`${VENICE_ID}-dest-${d.id}`} note={`${d.altKey}.webp`} />
+                      )}
                       <span className="vn-dest__area">
                         <Icon name="map-pin" />
                         {areaName(d.areas[0])}

@@ -194,6 +194,8 @@ export interface FlorenceDestination {
   line: L;
   chips: Record<Lang, [string, string]>;
   altKey: string;
+  /** File in src/assets (no extension); without one the card shows a placeholder. */
+  photo?: string;
 }
 
 export const florenceDestinations: FlorenceDestination[] = [
@@ -216,6 +218,7 @@ export const florenceDestinations: FlorenceDestination[] = [
     },
     chips: { en: ['Allow 2–3 hours', 'Book a time slot'], it: ['2–3 ore', 'Prenotate la fascia oraria'] },
     altKey: 'florence-uffizi-gallery-arno',
+    photo: 'florence-uffizi-gallery-arno',
   },
   {
     id: 'accademia',

@@ -37,6 +37,8 @@ export interface Attraction {
   rating?: number;
   reviews?: number;
   photo?: string;
+  /** object-position for the 4:3 crop of a wider photo, e.g. '80% 50%'. */
+  focus?: string;
 }
 
 export const ATTRACTIONS_RATINGS_DATE = '2026-12-03';
@@ -73,6 +75,7 @@ export const attractions: Attraction[] = [
     fallback: { city: 'venice' },
     rating: 4.7,
     reviews: 198000,
+    photo: 'venice-st-marks-square',
   },
   {
     id: 'leaning-tower',
@@ -86,6 +89,8 @@ export const attractions: Attraction[] = [
     fallback: { city: 'florence' },
     rating: 4.7,
     reviews: 205000,
+    photo: 'pisa-service-area-leaning-tower',
+    focus: '80% 50%',
   },
   {
     id: 'capri',
@@ -97,6 +102,7 @@ export const attractions: Attraction[] = [
     },
     slug: { en: 'capri-blue-grotto', it: 'capri-grotta-azzurra' },
     fallback: { city: 'amalfi-coast' },
+    photo: 'capri-faraglioni',
   },
   {
     id: 'uffizi',
@@ -108,6 +114,8 @@ export const attractions: Attraction[] = [
     },
     slug: { en: 'uffizi-gallery-florence', it: 'galleria-uffizi-firenze' },
     fallback: { city: 'florence' },
+    photo: 'florence-uffizi-gallery-arno',
+    focus: '40% 50%',
   },
   {
     id: 'pompeii',
@@ -119,6 +127,7 @@ export const attractions: Attraction[] = [
     },
     slug: { en: 'pompeii-ruins', it: 'scavi-di-pompei' },
     fallback: { post: 'day-trips-from-rome' },
+    photo: 'pompeii-ruins-vesuvius',
   },
   {
     id: 'trevi',

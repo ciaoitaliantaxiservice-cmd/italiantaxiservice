@@ -38,14 +38,14 @@ below in `src/assets/` and set `photo` in `src/data/service-areas.ts` or
 
 | Image | English (`/en/`) | Italiano (`/it/`) |
 |---|---|---|
-| `rome-service-area-colosseum` | The Colosseum in warm evening light, seen from a quiet street in central Rome. | Il Colosseo nella luce calda della sera, visto da una strada tranquilla del centro di Roma. |
-| `milan-service-area-duomo` | The white marble spires of Milan Cathedral against a clear sky above Piazza del Duomo. | Le guglie di marmo bianco del Duomo di Milano contro il cielo limpido sopra piazza del Duomo. |
-| `florence-service-area-duomo` | Terracotta rooftops of Florence with Brunelleschi’s dome rising above them. | I tetti in cotto di Firenze e, sopra di essi, la cupola del Brunelleschi. |
-| `venice-service-area-grand-canal` | Gondolas and palazzi along the Grand Canal in Venice in soft morning light. | Gondole e palazzi affacciati sul Canal Grande a Venezia, nella luce morbida del mattino. |
-| `naples-service-area-vesuvius` | The Bay of Naples with boats in the harbour and Vesuvius on the horizon. | Il golfo di Napoli con le barche in porto e il Vesuvio all’orizzonte. |
+| `rome-service-area-colosseum` | The Colosseum in warm evening light seen from a quiet street in central Rome | Il Colosseo nella calda luce della sera visto da una via tranquilla del centro di Roma |
+| `milan-service-area-duomo` | The white marble spires of Milan Cathedral against a clear sky above Piazza del Duomo | Le guglie di marmo bianco del Duomo di Milano contro il cielo limpido sopra Piazza del Duomo |
+| `florence-service-area-duomo` | Terracotta rooftops of Florence with Brunelleschi’s dome rising above them | I tetti in cotto di Firenze con la cupola del Brunelleschi che svetta sopra di loro |
+| `venice-service-area-grand-canal` | A gondola on the Grand Canal in Venice, with palazzi and the domes of Santa Maria della Salute beyond | Una gondola sul Canal Grande a Venezia, con i palazzi e le cupole di Santa Maria della Salute sullo sfondo |
+| `naples-service-area-vesuvius` | The Bay of Naples with boats in the harbour and Mount Vesuvius on the horizon | Il Golfo di Napoli con le barche nel porto e il Vesuvio all’orizzonte |
 | `amalfi-coast-service-area-positano` | Positano’s pastel houses stepping down the cliff to the sea on the Amalfi Coast. | Le case color pastello di Positano che scendono a gradoni verso il mare, in Costiera Amalfitana. |
 | `lake-como-service-area-bellagio` | The lakefront at Bellagio on Lake Como, with villas and mountains across the water. | Il lungolago di Bellagio sul Lago di Como, con ville e montagne sull’altra sponda. |
-| `pisa-service-area-leaning-tower` | The Leaning Tower and the cathedral on Pisa’s Piazza dei Miracoli. | La Torre pendente e il Duomo in piazza dei Miracoli, a Pisa. |
+| `pisa-service-area-leaning-tower` | The Leaning Tower and the cathedral on Piazza dei Miracoli in Pisa | La Torre Pendente e il Duomo in Piazza dei Miracoli a Pisa |
 | `bologna-service-area-two-towers` | Bologna’s Two Towers rising above red-roofed medieval streets. | Le Due Torri di Bologna che svettano sopra le vie medievali dai tetti rossi. |
 | `verona-service-area-arena` | The Roman Arena on Piazza Bra in Verona on a sunny afternoon. | L’Arena romana in piazza Bra a Verona, in un pomeriggio di sole. |
 | `mercedes-s-class-chauffeur-car` | A black Mercedes-Benz S-Class saloon, seen from the front three-quarter angle. | Una berlina Mercedes-Benz Classe S nera, vista di tre quarti dal davanti. |
@@ -64,9 +64,9 @@ The others:
 
 | Key | English | Italiano |
 |---|---|---|
-| `venice-st-marks-square` | St Mark’s Basilica and the Campanile across St Mark’s Square in Venice, in early morning light. | La Basilica e il Campanile di San Marco sulla piazza, a Venezia, nella luce del primo mattino. |
-| `capri-faraglioni` | The three Faraglioni rocks rising from the clear blue sea off the coast of Capri. | I tre Faraglioni che emergono dal mare limpido al largo di Capri. |
-| `pompeii-ruins-vesuvius` | The columns of the Forum at Pompeii, with Mount Vesuvius on the horizon. | Le colonne del Foro di Pompei, con il Vesuvio all’orizzonte. |
+| `venice-st-marks-square` | St Mark’s Basilica and the Campanile across St Mark’s Square in Venice in early morning light | La Basilica di San Marco e il Campanile in Piazza San Marco a Venezia, nella luce del primo mattino |
+| `capri-faraglioni` | The three Faraglioni rocks rising from the clear blue sea off the coast of Capri | I tre Faraglioni che emergono dal mare azzurro al largo di Capri |
+| `pompeii-ruins-vesuvius` | The columns of the Forum at Pompeii with Mount Vesuvius on the horizon | Le colonne del Foro di Pompei con il Vesuvio all’orizzonte |
 | `rome-vatican-museums-staircase` | The double spiral staircase of the Vatican Museums, seen from above. | La scala elicoidale a doppia spirale dei Musei Vaticani, vista dall’alto. |
 
 ## Pending photos (Rome page: fleet, destinations, hotels)
@@ -146,7 +146,7 @@ the hotel’s permission; never their logos.
 | Key | English | Italiano |
 |---|---|---|
 | `florence-duomo-brunelleschi-dome` | Brunelleschi’s red-tiled dome and Giotto’s bell tower rising above the rooftops of Florence. | La cupola di cotto rosso del Brunelleschi e il Campanile di Giotto sopra i tetti di Firenze. |
-| `florence-uffizi-gallery-arno` | Uffizi Gallery colonnade seen from the Arno riverside in Florence | Il loggiato degli Uffizi visto dal lungarno, a Firenze |
+| `florence-uffizi-gallery-arno` | The Uffizi Gallery colonnade seen from the Arno riverside in Florence | Il loggiato della Galleria degli Uffizi visto dal lungarno a Firenze |
 | `florence-accademia-david` | Michelangelo’s marble David under the skylit tribune of the Galleria dell’Accademia in Florence. | Il David di Michelangelo sotto la tribuna illuminata dall’alto della Galleria dell’Accademia, a Firenze. |
 | `florence-ponte-vecchio-sunset` | The Ponte Vecchio and its overhanging goldsmiths’ shops reflected in the Arno at sunset. | Ponte Vecchio con le botteghe degli orafi sospese sull’Arno, riflesse nel fiume al tramonto. |
 | `florence-piazza-della-signoria-palazzo-vecchio` | The stone tower of Palazzo Vecchio above Piazza della Signoria and the statues of the Loggia dei Lanzi. | La torre di pietra di Palazzo Vecchio sopra Piazza della Signoria e le statue della Loggia dei Lanzi. |
