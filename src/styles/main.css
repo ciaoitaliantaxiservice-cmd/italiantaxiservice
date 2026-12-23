@@ -19,6 +19,7 @@
 @import './components.css' layer(components);
 @import './naples.css' layer(components);
 @import './amalfi.css' layer(components);
+@import './home.css' layer(components);
 /* source('../') limits class-name scanning to src/, so words in README.md or
    KEYWORD-MAP.md never turn into CSS. Unused utilities are never emitted. */
 @import 'tailwindcss/utilities.css' layer(utilities) source('../');

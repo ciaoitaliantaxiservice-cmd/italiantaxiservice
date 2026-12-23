@@ -9,8 +9,6 @@ export const en = {
       'One car, one driver, one agreed price. We arrange private transfers and chauffeured rides between Italian airports, cities and coastlines, so the travelling part of your trip stops being the part you worry about.',
     /** The words of the H1 (seo.ts → meta.home.en.h1) set in green italics. */
     heroAccent: 'across Italy',
-    /** The chip on the hero photo. Edit freely; keep the time in line with the routes table. */
-    heroChip: { title: 'Rome · Fiumicino airport transfer', meta: 'approx. 45 min' },
     heroTrust: [
       'Available 24/7',
       'Fixed quote before you book',
@@ -18,6 +16,48 @@ export const en = {
       'English-speaking drivers',
       'Child seats on request',
     ],
+    /** Tooltip title of the hero illustration (the alt text is in content/image-alt-text.md). */
+    heroImageTitle: 'Private chauffeur transfer from Rome airport',
+
+    /** The instant-quote card under the hero (InstantQuote.tsx). */
+    instant: {
+      heading: 'Get an instant quote',
+      tripLabel: 'Type of trip',
+      trips: { oneway: 'One way', return: 'Return', hourly: 'By the hour' },
+      from: 'From',
+      to: 'To',
+      placePh: 'Airport, station, hotel or address',
+      placeShort: 'Airport, station or hotel',
+      swap: 'Swap pickup and destination',
+      when: 'Date & time',
+      hours: 'Hours',
+      hoursOption: '{n} hours',
+      passengers: 'Passengers',
+      fewer: 'Fewer passengers',
+      more: 'More passengers',
+      next: 'Get instant quote',
+      step2: 'Your details',
+      edit: 'Edit',
+      summaryPassengers: '{n} passengers',
+      summaryPassenger: '1 passenger',
+      summaryHours: '{n} hours',
+      summaryReturn: 'return',
+      name: 'Full name',
+      email: 'Email',
+      phone: 'Phone',
+      code: 'Country code',
+      addDetails: 'Add details',
+      flight: 'Flight or train number',
+      luggage: 'Large suitcases',
+      returnWhen: 'Return date & time',
+      submit: 'Send my quote request',
+      micro: 'Fixed price before you book. We reply by email.',
+      success: 'Thanks, {name}. Your quote request for {route} is in. We will be in touch soon.',
+      errors: {
+        when: 'Please choose a date and time from now on.',
+        phone: 'Please enter a phone number: digits and spaces, at least 6.',
+      },
+    },
 
     servicesHeading: 'Three ways people use us',
     services: [
@@ -73,6 +113,19 @@ export const en = {
     ],
     routesNote:
       'Journey times assume normal traffic and are not guarantees. Prices are per vehicle, not per passenger.',
+
+    /** Small links and labels used by the redesigned homepage sections. */
+    links: {
+      quoteThis: 'Quote this route',
+      quoteFor: 'Get a quote for this',
+      orEmail: 'or email us',
+      viewTransfers: 'View transfers',
+      stillHeading: 'Still have a question?',
+      stillBody: 'Write to us with your route or your question and a real person replies.',
+      mapLabel: 'Map of Italy with the main cities we serve',
+      ctaHeading: 'Tell us the route. We’ll send a fixed price.',
+      stickyQuote: 'Get instant quote',
+    },
 
     whyHeading: 'Why people come back',
     why: [

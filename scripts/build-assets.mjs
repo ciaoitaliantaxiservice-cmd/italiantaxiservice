@@ -26,7 +26,7 @@ const MANIFEST = join(root, 'src/data/photo-manifest.json');
 
 /** Widths per slot, by source folder (see HeroPhoto and LocationsBody). */
 const WIDTHS = {
-  home: [840, 1024, 1260, 1536],
+  home: [480, 640, 840, 1024, 1260, 1536],
   about: [840, 1024, 1260, 1536],
   locations: [360, 480, 720, 960, 1280],
 };

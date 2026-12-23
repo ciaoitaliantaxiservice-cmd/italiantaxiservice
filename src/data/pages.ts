@@ -107,6 +107,9 @@ function routePage(kind: Exclude<PageKind, 'city' | 'rome' | 'milan' | 'florence
             ]
           : [],
     crumbsInHero: kind === 'contact',
+    // The homepage has its own instant-quote card: the phone bar's red
+    // action scrolls to it (and hides while it is on screen).
+    book: kind === 'home' ? { href: '#instant-quote', label: t(lang).home.links.stickyQuote } : undefined,
   };
 }
 

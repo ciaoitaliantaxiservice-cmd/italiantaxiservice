@@ -18,6 +18,8 @@ interface Props {
   /** Source file name in src/assets (no extension). */
   name: string;
   alt: string;
+  /** Optional tooltip title (a short caption, never a copy of the alt). */
+  title?: string;
   sizes: string;
   loading: 'eager' | 'lazy';
   fetchPriority?: 'high' | 'low' | 'auto';
@@ -28,6 +30,7 @@ interface Props {
 export default function Picture({
   name,
   alt,
+  title,
   sizes,
   loading,
   fetchPriority,
@@ -44,6 +47,7 @@ export default function Picture({
         src={p.files[p.width]}
         srcSet={srcSet}
         alt={alt}
+        title={title}
         sizes={sizes}
         loading={loading}
         fetchPriority={fetchPriority}

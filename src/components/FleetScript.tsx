@@ -5,6 +5,8 @@
  *
  * - Tabs (WAI-ARIA tabs pattern, automatic activation): show only the
  *   vehicles in that category.
+ * - Thumbnails under the panel ([data-fleet-thumb]) jump to that vehicle;
+ *   only the current tab's are shown, the shown vehicle's is pressed.
  * - Prev/next and swipe move one vehicle at a time. The photo strip is a
  *   native scroll-snap scroller, so touch swiping is the browser's own; the
  *   details on the left follow whichever photo is in place, sliding in from
@@ -27,6 +29,7 @@ export default function FleetScript({ position }: { position: string }) {
     const prev = root.querySelector<HTMLButtonElement>('[data-fleet-prev]');
     const next = root.querySelector<HTMLButtonElement>('[data-fleet-next]');
     const count = root.querySelector<HTMLElement>('[data-fleet-count]');
+    const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-fleet-thumb]'));
     if (!panel || !track || !prev || !next || !count || tabs.length === 0) return;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -52,6 +55,12 @@ export default function FleetScript({ position }: { position: string }) {
       slides.forEach((s) => {
         if (s === list[index]) s.dataset.state = 'active';
         else delete s.dataset.state;
+      });
+
+      thumbs.forEach((b) => {
+        const li = b.parentElement as HTMLElement;
+        li.hidden = !order.includes(b.dataset.fleetThumb);
+        b.setAttribute('aria-pressed', String(b.dataset.fleetThumb === order[index]));
       });
 
       count.textContent = position.replace('{i}', String(index + 1)).replace('{n}', String(list.length));
@@ -124,6 +133,11 @@ export default function FleetScript({ position }: { position: string }) {
       }, 90);
     };
 
+    const onThumb = (e: Event) => {
+      const id = (e.currentTarget as HTMLButtonElement).dataset.fleetThumb;
+      const k = visible().findIndex((s) => s.dataset.vehicle === id);
+      if (k >= 0) setActive(k, 'smooth');
+    };
     const onPrev = () => setActive(index - 1, 'smooth');
     const onNext = () => setActive(index + 1, 'smooth');
     const onResize = () => {
@@ -137,6 +151,7 @@ export default function FleetScript({ position }: { position: string }) {
     });
     prev.addEventListener('click', onPrev);
     next.addEventListener('click', onNext);
+    thumbs.forEach((b) => b.addEventListener('click', onThumb));
     track.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
     setActive(0, false);
@@ -147,6 +162,7 @@ export default function FleetScript({ position }: { position: string }) {
         t.removeEventListener('click', onTabClick);
         t.removeEventListener('keydown', onTabKey);
       });
+      thumbs.forEach((b) => b.removeEventListener('click', onThumb));
       prev.removeEventListener('click', onPrev);
       next.removeEventListener('click', onNext);
       track.removeEventListener('scroll', onScroll);

@@ -338,7 +338,7 @@ typography rather than an icon.
 
 | Slot | Photo | Source (WebP) |
 |---|---|---|
-| Home hero | chauffeur opening the rear door of a black saloon | `src/assets/home/private-chauffeur-transfer-italy.webp` |
+| Home hero | illustration: chauffeur opening the rear door of a black Mercedes in Rome, Colosseum and St Peter's behind | `src/assets/home/private-chauffeur-rome-airport-transfer.webp` |
 | About hero | woman in a dark blazer beside the car | `src/assets/about/italian-chauffeur-service-portrait.webp` |
 | Rome card | Colosseum | `src/assets/locations/rome-private-transfer-colosseum.webp` |
 | Milan card | Galleria and Duomo | `src/assets/locations/milan-private-transfer-duomo-galleria.webp` |

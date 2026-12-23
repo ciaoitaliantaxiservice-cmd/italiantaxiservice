@@ -77,4 +77,8 @@ export type IconName =
   | 'pizza' // street food
   | 'tree-pine' // nativity market season
   | 'thermometer' // temperatures
-  | 'arrow-left'; // back a step
+  | 'arrow-left' // back a step
+  // Homepage instant quote
+  | 'minus' // passenger stepper: fewer
+  | 'arrow-up-down' // swap pickup and destination
+  | 'send'; // send the quote request

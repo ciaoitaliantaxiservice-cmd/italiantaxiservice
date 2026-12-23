@@ -14,8 +14,6 @@ export const it = {
       'Un’auto, un autista, una tariffa concordata prima di partire. Organizziamo transfer privati e servizi con autista fra aeroporti, città e coste italiane, con un preventivo scritto e nessun supplemento a sorpresa alla fine del viaggio.',
     /** Le parole dell’H1 (seo.ts → meta.home.it.h1) in corsivo verde. */
     heroAccent: 'in tutta Italia',
-    /** Il chip sulla foto dell’hero. Modificabile; il tempo resta in linea con la tabella delle tratte. */
-    heroChip: { title: 'Roma · transfer da Fiumicino', meta: 'circa 45 min' },
     heroTrust: [
       'Attivi 24 ore su 24',
       'Tariffa fissa concordata',
@@ -23,6 +21,48 @@ export const it = {
       'Autisti della zona',
       'Fattura su richiesta',
     ],
+    /** Titolo (tooltip) dell’illustrazione dell’hero; l’alt è in content/image-alt-text.md. */
+    heroImageTitle: 'Transfer privato con autista dall’aeroporto di Roma',
+
+    /** Il modulo di preventivo immediato sotto l’hero (InstantQuote.tsx). */
+    instant: {
+      heading: 'Preventivo immediato',
+      tripLabel: 'Tipo di viaggio',
+      trips: { oneway: 'Solo andata', return: 'Andata e ritorno', hourly: 'A ore' },
+      from: 'Da',
+      to: 'A',
+      placePh: 'Aeroporto, stazione, hotel o indirizzo',
+      placeShort: 'Aeroporto o hotel',
+      swap: 'Scambiate partenza e destinazione',
+      when: 'Data e ora',
+      hours: 'Ore',
+      hoursOption: '{n} ore',
+      passengers: 'Passeggeri',
+      fewer: 'Meno passeggeri',
+      more: 'Più passeggeri',
+      next: 'Preventivo immediato',
+      step2: 'I vostri dati',
+      edit: 'Modificate',
+      summaryPassengers: '{n} passeggeri',
+      summaryPassenger: '1 passeggero',
+      summaryHours: '{n} ore',
+      summaryReturn: 'andata e ritorno',
+      name: 'Nome e cognome',
+      email: 'Email',
+      phone: 'Telefono',
+      code: 'Prefisso internazionale',
+      addDetails: 'Aggiungete dettagli',
+      flight: 'Numero di volo o treno',
+      luggage: 'Valigie grandi',
+      returnWhen: 'Data e ora del ritorno',
+      submit: 'Inviate la richiesta di preventivo',
+      micro: 'Prezzo fisso prima di prenotare. Vi rispondiamo via email.',
+      success: 'Grazie, {name}. La vostra richiesta di preventivo per {route} è arrivata. Vi contatteremo a breve.',
+      errors: {
+        when: 'Scegliete una data e un’ora da adesso in poi.',
+        phone: 'Inserite un numero di telefono: cifre e spazi, almeno 6.',
+      },
+    },
 
     servicesHeading: 'I servizi più richiesti',
     services: [
@@ -78,6 +118,19 @@ export const it = {
     ],
     routesNote:
       'I tempi indicati valgono in condizioni di traffico normali e non sono garantiti. Le tariffe sono per vettura e non per passeggero.',
+
+    /** Link ed etichette brevi delle sezioni della homepage. */
+    links: {
+      quoteThis: 'Preventivo per questa tratta',
+      quoteFor: 'Chiedete un preventivo',
+      orEmail: 'oppure scriveteci',
+      viewTransfers: 'Vedete i transfer',
+      stillHeading: 'Avete ancora una domanda?',
+      stillBody: 'Scriveteci la tratta o la domanda: vi risponde una persona vera.',
+      mapLabel: 'Mappa dell’Italia con le principali città servite',
+      ctaHeading: 'Diteci il percorso. Vi mandiamo un prezzo fisso.',
+      stickyQuote: 'Preventivo immediato',
+    },
 
     whyHeading: 'Perché ci richiamano',
     why: [

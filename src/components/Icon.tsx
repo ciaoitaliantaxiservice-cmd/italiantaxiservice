@@ -84,6 +84,9 @@ import {
   TreePine,
   Thermometer,
   ArrowLeft,
+  Minus,
+  ArrowUpDown,
+  Send,
 } from 'lucide-react';
 import type { IconName } from '../data/icons';
 
@@ -158,6 +161,9 @@ const ICONS = {
   'tree-pine': TreePine,
   'thermometer': Thermometer,
   'arrow-left': ArrowLeft,
+  'minus': Minus,
+  'arrow-up-down': ArrowUpDown,
+  'send': Send,
 } satisfies Record<IconName, LucideIcon>;
 
 interface Props {

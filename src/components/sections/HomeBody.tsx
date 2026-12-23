@@ -1,7 +1,23 @@
-import HeroPhoto from '../HeroPhoto';
+/**
+ * The homepage (/en/ and /it/), redesigned 23 Dec 2026: a light illustrated
+ * hero, the instant-quote card floating over its foot, then card-based
+ * sections with one dark band (How a booking goes) and a closing CTA band.
+ * Styles: src/styles/home.css, all scoped under .hp so no other page changes.
+ *
+ * Section grounds, top to bottom: sky→white hero, white trust strip, Bianco
+ * attractions, white services, Notte steps band, Bianco routes, white
+ * "Where we serve", Bianco fleet, white FAQ, green CTA band.
+ *
+ * The copy, headings, FAQ (mirrored in the FAQPage JSON-LD) and every
+ * [[PLACEHOLDER]] are unchanged; new labels live in content/en.ts and it.ts
+ * (home.instant, home.links).
+ */
 import Icon from '../Icon';
-import CtaBand from '../CtaBand';
+import Picture from '../Picture';
 import Tricolore from '../Tricolore';
+import InstantQuote from '../InstantQuote';
+import HomeScript from '../HomeScript';
+import { RouteMotif, Swoosh } from '../HomeMotifs';
 import ServiceAreas from './ServiceAreas';
 import TopAttractions from './TopAttractions';
 import Fleet from './Fleet';
@@ -11,16 +27,22 @@ import { meta } from '../../data/seo';
 import { routes, ui, type Lang } from '../../data/i18n';
 import { emailHref } from '../../data/site.mjs';
 
+const HERO_PHOTO = 'private-chauffeur-rome-airport-transfer';
+
+/** Stagger index for [data-reveal] blocks (see HomeScript). */
+const stagger = (i: number) => ({ ['--i' as string]: i });
+
 export default function HomeBody({ lang }: { lang: Lang }) {
-  const c = t(lang).home;
+  const all = t(lang);
+  const c = all.home;
+  const k = c.links;
   const l = ui[lang];
   const h1 = meta.home[lang].h1;
 
   const labels =
     lang === 'en'
       ? {
-          from: 'From',
-          to: 'To',
+          to: 'to',
           time: 'Typical time',
           price: 'From',
           coverage: 'Across Italy',
@@ -31,8 +53,7 @@ export default function HomeBody({ lang }: { lang: Lang }) {
           faq: 'FAQ',
         }
       : {
-          from: 'Da',
-          to: 'A',
+          to: 'a',
           time: 'Tempo indicativo',
           price: 'Da',
           coverage: 'In tutta Italia',
@@ -43,8 +64,6 @@ export default function HomeBody({ lang }: { lang: Lang }) {
           faq: 'Domande',
         };
 
-  const heroAlt = altFor('private-chauffeur-transfer-italy', lang);
-
   // The accent words of the H1 in green italics (the H1 text itself is unchanged).
   const accentAt = h1.indexOf(c.heroAccent);
   const heading =
@@ -53,78 +72,93 @@ export default function HomeBody({ lang }: { lang: Lang }) {
     ) : (
       <>
         {h1.slice(0, accentAt)}
-        <em className="hero__accent">{c.heroAccent}</em>
+        <em className="hp-hero__accent">{c.heroAccent}</em>
         {h1.slice(accentAt + c.heroAccent.length)}
       </>
     );
 
+  // Phones show only the first sentence of the lead; the rest is hidden there.
+  const cut = c.heroLead.indexOf('. ');
+  const leadFirst = cut < 0 ? c.heroLead : c.heroLead.slice(0, cut + 1);
+  const leadRest = cut < 0 ? '' : c.heroLead.slice(cut + 1);
+
+  const pills = (className: string) => (
+    <ul className={`hp-pills ${className}`}>
+      {c.heroTrust.map((item) => (
+        <li key={item}>
+          <Icon name="check" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+
+  const quoteHref = `${routes.quote[lang]}#quote-form`;
+
   return (
-    <>
-      {/* Hero: dark green, with the trust strip continuing it below. */}
-      <section className="hero hero--dark">
-        <div className="wrap hero__grid">
-          <div className="hero__col">
-            <p className="eyebrow hero__eyebrow">
+    <div className="hp" data-home="">
+      {/* 1. Hero: sky to white, the illustration bleeding off the right edge. */}
+      <section className="hp-hero">
+        <Swoosh className="hp-hero__swoosh" />
+        <div className="wrap hp-hero__grid">
+          <div className="hp-hero__copy">
+            <p className="eyebrow">
               <Tricolore />
               <span className="label">{labels.coverage}</span>
             </p>
             <h1>{heading}</h1>
-            <p className="lead">{c.heroLead}</p>
-
-            <div className="btn-row">
-              <a className="btn btn--primary" href={`${routes.quote[lang]}#quote-form`}>
+            <p className="hp-hero__lead">
+              {leadFirst}
+              {leadRest && <span className="hp-hero__lead-rest">{leadRest}</span>}
+            </p>
+            <div className="btn-row hp-hero__actions">
+              <a className="btn btn--primary" href="#instant-quote">
                 <Icon name="tag" />
                 {l.getQuote}
               </a>
-              <a className="btn btn--on-dark" href={emailHref}>
+              <a className="btn btn--outline" href={emailHref}>
                 <Icon name="mail" />
                 {l.emailUs}
               </a>
             </div>
-
-            <ul className="hero__trust">
-              {c.heroTrust.map((item) => (
-                <li key={item}>
-                  <Icon name="check" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            {pills('hp-pills--hero')}
           </div>
-
-          <figure className="hero__media">
-            {/* The chauffeur stands left of centre, so the crop is pulled left
-                to keep him and the open door in frame on narrow screens. */}
-            <div className="hero__frame">
-              <HeroPhoto name="private-chauffeur-transfer-italy" alt={heroAlt} position="21% 50%" />
-            </div>
-            {/* Editable: home.heroChip in content/en.ts and it.ts. */}
-            <p className="hero__chip">
-              <span className="hero__chip-icon" aria-hidden="true">
-                <Icon name="plane-landing" />
-              </span>
-              <span>
-                <strong>{c.heroChip.title}</strong>
-                <span>{c.heroChip.meta}</span>
-              </span>
-            </p>
-          </figure>
         </div>
+        <figure className="hp-hero__media">
+          {/* The LCP image: eager and high priority. The route card is part of
+              the illustration itself (English on both languages until a clean
+              version arrives; see docs/PLACEHOLDERS.md). */}
+          <Picture
+            name={HERO_PHOTO}
+            alt={altFor(HERO_PHOTO, lang)}
+            title={c.heroImageTitle}
+            sizes="(min-width: 64rem) 58vw, 100vw"
+            loading="eager"
+            fetchPriority="high"
+            className="hp-hero__picture"
+          />
+        </figure>
       </section>
 
-      {/* Trust strip. The eyebrow and h2 are kept for the outline and screen
-          readers but hidden visually. */}
-      <section className="trust-strip trust-strip--dark" aria-labelledby="why-heading">
+      {/* 2. Instant quote, floating over the hero's foot. */}
+      <InstantQuote lang={lang} />
+      <div className="wrap">{pills('hp-pills--below')}</div>
+
+      {/* 3. Trust strip. The eyebrow and h2 are kept for the outline and
+          screen readers but hidden visually. */}
+      <section className="hp-trust" aria-labelledby="why-heading">
         <div className="visually-hidden">
           <p>{labels.why}</p>
           <h2 id="why-heading">{c.whyHeading}</h2>
         </div>
-        <ul className="wrap">
-          {c.why.map((item) => (
-            <li key={item.title}>
-              <Icon name={item.icon} />
+        <ul className="wrap hp-trust__list">
+          {c.why.map((item, i) => (
+            <li key={item.title} data-reveal="" style={stagger(i)}>
+              <span className="hp-icon">
+                <Icon name={item.icon} />
+              </span>
               <div>
-                <h3 className="trust-strip__title">{item.title}</h3>
+                <h3 className="hp-trust__title">{item.title}</h3>
                 <p>{item.body}</p>
               </div>
             </li>
@@ -132,10 +166,11 @@ export default function HomeBody({ lang }: { lang: Lang }) {
         </ul>
       </section>
 
+      {/* 4. Top attractions (Bianco). */}
       <TopAttractions lang={lang} />
 
-      {/* Services */}
-      <section className="section" aria-labelledby="services-heading">
+      {/* 5. Three ways people use us: three cards. */}
+      <section className="section hp-services" aria-labelledby="services-heading">
         <div className="wrap">
           <div className="section__head">
             <p className="eyebrow">
@@ -144,13 +179,20 @@ export default function HomeBody({ lang }: { lang: Lang }) {
             <h2 id="services-heading">{c.servicesHeading}</h2>
           </div>
 
-          <div className="card-grid">
-            {c.services.map((service) => (
-              <article className="card" key={service.title}>
-                <Icon name={service.icon} className="card__icon" />
+          <div className="hp-services__grid">
+            {c.services.map((service, i) => (
+              <article
+                className={`hp-service${i === 1 ? ' hp-service--red' : ''}`}
+                key={service.title}
+                data-reveal=""
+                style={stagger(i)}
+              >
+                <span className="hp-icon hp-icon--lg">
+                  <Icon name={service.icon} />
+                </span>
                 <h3>{service.title}</h3>
                 <p>{service.body}</p>
-                <ul className="card__list">
+                <ul className="hp-checks">
                   {service.points.map((point) => (
                     <li key={point}>
                       <Icon name="check" />
@@ -158,35 +200,61 @@ export default function HomeBody({ lang }: { lang: Lang }) {
                     </li>
                   ))}
                 </ul>
+                <a className="hp-link" href={quoteHref} data-iq-prefill="" data-trip={i === 2 ? 'hourly' : 'oneway'}>
+                  {k.quoteFor}
+                  <span className="visually-hidden">{`: ${service.title}`}</span>
+                  <Icon name="arrow-right" />
+                </a>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="section section--tint" aria-labelledby="how-heading">
+      {/* 6. How a booking goes: the page's one dark band. */}
+      <section className="hp-how" aria-labelledby="how-heading">
         <div className="wrap">
-          <div className="section__head">
+          <div className="section__head hp-how__head">
             <p className="eyebrow">
               <span className="label">{labels.how}</span>
             </p>
             <h2 id="how-heading">{c.howHeading}</h2>
           </div>
 
-          <ol className="steps">
-            {c.how.map((step) => (
-              <li key={step.title}>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="hp-how__track" data-reveal="">
+            <div className="hp-how__line" aria-hidden="true">
+              <Icon name="map-pin" />
+              <span className="hp-how__dash" />
+              <Icon name="car" />
+            </div>
+            <ol className="hp-how__steps">
+              {c.how.map((step, i) => (
+                <li key={step.title}>
+                  <span className="hp-how__num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="hp-how__cta">
+            <a className="btn btn--primary btn--lg" href="#instant-quote">
+              {k.stickyQuote}
+              <Icon name="arrow-right" />
+            </a>
+            <a className="hp-how__email" href={emailHref}>
+              {k.orEmail}
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* Routes */}
-      <section className="section" aria-labelledby="routes-heading">
+      {/* 7. Frequently requested routes: cards (a list, so the structure
+          still reads as one) instead of the old table. */}
+      <section className="section section--tint hp-routes" aria-labelledby="routes-heading">
         <div className="wrap">
           <div className="section__head">
             <p className="eyebrow">
@@ -196,55 +264,78 @@ export default function HomeBody({ lang }: { lang: Lang }) {
             <p>{c.routesLead}</p>
           </div>
 
-          <div className="routes__scroll">
-            <table className="routes">
-              <caption>{c.routesNote}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{labels.from}</th>
-                  <th scope="col">{labels.to}</th>
-                  <th scope="col">{labels.time}</th>
-                  <th scope="col">{labels.price}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {c.routes.map((route) => (
-                  <tr key={`${route.from}-${route.to}`}>
-                    <th scope="row">{route.from}</th>
-                    <td>{route.to}</td>
-                    <td>{route.time}</td>
-                    <td>
-                      <span className="placeholder">{route.price}</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul className="hp-routes__grid">
+            {c.routes.map((route, i) => {
+              const air = /airport|aeroporto/i.test(route.from);
+              const href = `${routes.quote[lang]}?pickup=${encodeURIComponent(route.from)}&dropoff=${encodeURIComponent(route.to)}#quote-form`;
+              return (
+                // TODO: link route page when created (listed in TODO-LINKS.md).
+                <li className="hp-route" key={`${route.from}-${route.to}`} data-reveal="" style={stagger(i % 3)}>
+                  <h3 className="hp-route__title">
+                    <span className="hp-route__end">{route.from}</span>
+                    <RouteMotif end={air ? 'plane' : 'car'} className="hp-route__motif" />
+                    <span className="visually-hidden">{` ${labels.to} `}</span>
+                    <span className="hp-route__end hp-route__end--to">{route.to}</span>
+                  </h3>
+                  <p className="hp-chip">
+                    <Icon name="clock" />
+                    <span className="visually-hidden">{`${labels.time}: `}</span>
+                    {route.time}
+                  </p>
+                  <div className="hp-route__foot">
+                    <p className="hp-route__price">
+                      <span>{labels.price}</span> <span className="placeholder">{route.price}</span>
+                    </p>
+                    <a
+                      className="btn btn--outline hp-route__btn"
+                      href={href}
+                      data-iq-prefill=""
+                      data-from={route.from}
+                      data-to={route.to}
+                      data-trip="oneway"
+                    >
+                      {k.quoteThis}
+                      <span className="visually-hidden">{`: ${route.from} – ${route.to}`}</span>
+                    </a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="note hp-routes__note">{c.routesNote}</p>
         </div>
       </section>
 
-      {/* Where we serve (tint) and vehicle types (white): between the white
-          routes section and the tinted FAQ, so the alternation holds. */}
+      {/* 8. Where we serve (white) and 9. the fleet (Bianco). */}
       <ServiceAreas lang={lang} />
       <Fleet lang={lang} />
 
-      {/* FAQ. Matches the FAQPage JSON-LD emitted by the page that renders this. */}
-      <section className="section section--tint" aria-labelledby="faq-heading">
-        <div className="wrap">
-          <div className="section__head">
+      {/* 10. FAQ. Matches the FAQPage JSON-LD emitted by the page that renders this. */}
+      <section className="section hp-faq" aria-labelledby="faq-heading">
+        <div className="wrap hp-faq__grid">
+          <div className="hp-faq__aside">
             <p className="eyebrow">
               <span className="label">{labels.faq}</span>
             </p>
             <h2 id="faq-heading">{c.faqHeading}</h2>
+            <div className="hp-faq__card">
+              <h3>{k.stillHeading}</h3>
+              <p>{k.stillBody}</p>
+              <a className="btn btn--outline" href={emailHref}>
+                <Icon name="mail" />
+                {l.emailUs}
+              </a>
+            </div>
           </div>
 
-          <div className="faq">
+          <div className="hp-faq__list">
             {c.faq.map((item) => (
               <details key={item.q}>
                 <summary>
                   <span>{item.q}</span>
-                  <Icon name="chevron-down" className="faq__chevron" />
+                  <span className="hp-faq__chevron" aria-hidden="true">
+                    <Icon name="chevron-down" />
+                  </span>
                 </summary>
                 <div>
                   <p>{item.a}</p>
@@ -255,7 +346,28 @@ export default function HomeBody({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <CtaBand lang={lang} />
-    </>
+      {/* 11. Closing call to action. */}
+      <section className="hp-cta" aria-labelledby="cta-heading">
+        <Swoosh className="hp-cta__swoosh" />
+        <div className="wrap hp-cta__inner">
+          <div className="hp-cta__copy">
+            <h2 id="cta-heading">{k.ctaHeading}</h2>
+            <p>{all.cta.note}</p>
+          </div>
+          <div className="btn-row">
+            <a className="btn btn--primary btn--lg" href="#instant-quote">
+              <Icon name="tag" />
+              {k.stickyQuote}
+            </a>
+            <a className="btn btn--on-dark btn--lg" href={emailHref}>
+              <Icon name="mail" />
+              {l.emailUs}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <HomeScript />
+    </div>
   );
 }

@@ -1,0 +1,2117 @@
+/* ==========================================================================
+   Homepage redesign (23 Dec 2026): sections/HomeBody.tsx, InstantQuote.tsx,
+   ItalyMap.tsx, HomeMotifs.tsx, and the homepage-only TopAttractions,
+   ServiceAreas and Fleet sections.
+
+   Everything is scoped under .hp (the homepage root), so no other page
+   changes. On the homepage only, the owner's brief overrides the playbook's
+   "do not change the theme" rule: 16px cards, 10px controls, pill chips,
+   two shadow levels, and three helper tokens. All colours are the brand
+   tokens from global.css; Verde Felce stays for graphics and display type.
+   ========================================================================== */
+
+.hp {
+  --tint-green: #e8f3ec;
+  --tint-red: #fbeaea;
+  --sky: #eef3ef;
+  --shadow-1: 0 1px 2px rgb(15 42 30 / 0.06), 0 4px 16px rgb(15 42 30 / 0.06);
+  --shadow-2: 0 2px 4px rgb(15 42 30 / 0.08), 0 16px 40px rgb(15 42 30 / 0.12);
+  --r-card: 16px;
+  --r-ctl: 10px;
+  --body-80: rgb(28 31 29 / 0.8); /* Carbone at 80%: 9.6:1 on white */
+  --hover-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---- Rhythm, type and controls ------------------------------------------ */
+
+/* Components here set their own display (.field is flex), which would
+   otherwise beat the [hidden] attribute the scripts toggle. */
+.hp [hidden] {
+  display: none !important;
+}
+
+.hp .section {
+  padding-block: var(--s-16);
+}
+
+@media (min-width: 60rem) {
+  .hp .section {
+    padding-block: 6rem;
+  }
+}
+
+.hp h1 {
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+.hp h2 {
+  font-size: clamp(1.875rem, 1.3rem + 1.6vw, 2.75rem);
+}
+
+/* Chrome reserves room for a datalist arrow; the suggestions still open as
+   people type, and the placeholder gets the space back. */
+.hp-iq input[list]::-webkit-calendar-picker-indicator {
+  display: none !important;
+}
+
+.hp .section__head > p:not(.eyebrow) {
+  color: var(--body-80);
+  font-size: 1.0625rem;
+}
+
+.hp .btn {
+  border-radius: var(--r-ctl);
+}
+
+.hp .field input,
+.hp .field select {
+  border-radius: var(--r-ctl);
+}
+
+/* Icons in a soft green circle: 44px, or 56px on the service cards. */
+.hp-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tint-green);
+  color: var(--c-verde-profondo);
+  transition:
+    background-color 250ms var(--hover-ease),
+    color 250ms var(--hover-ease);
+}
+
+.hp-icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.hp-icon--lg {
+  width: 56px;
+  height: 56px;
+}
+
+.hp-icon--lg .icon {
+  width: 26px;
+  height: 26px;
+}
+
+/* A green pill with an icon (route times). */
+.hp-chip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 999px;
+  background: var(--tint-green);
+  color: var(--c-verde-profondo);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.hp-chip .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Text link with an arrow (service cards). */
+.hp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-verde-profondo);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hp-link .icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 250ms var(--hover-ease);
+}
+
+.hp-link:hover {
+  color: var(--c-notte);
+}
+
+.hp-link:hover .icon {
+  transform: translateX(4px);
+}
+
+/* ---- Motifs: the swoosh and the dashed route ----------------------------- */
+
+.hp-swoosh {
+  pointer-events: none;
+}
+
+.hp-swoosh__green {
+  fill: var(--c-verde-felce);
+}
+
+.hp-swoosh__white,
+.hp-swoosh__red {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.hp-swoosh__white {
+  stroke: var(--c-white);
+  stroke-width: 14;
+}
+
+.hp-swoosh__red {
+  stroke: var(--c-rosso);
+  stroke-width: 9;
+}
+
+.hp-motif {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--c-verde-felce);
+}
+
+.hp-motif .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  transition: transform 250ms var(--hover-ease);
+}
+
+.hp-motif__line {
+  flex: 1;
+  min-width: 1.5rem;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 11px);
+  background-size: 11px 2px;
+}
+
+@keyframes hp-dash {
+  to {
+    background-position: 22px 0;
+  }
+}
+
+/* ---- 1. Hero ------------------------------------------------------------- */
+
+.hp-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky) 0%, var(--c-white) 100%);
+}
+
+.hp-hero__swoosh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(16rem, 42vw);
+  height: auto;
+  aspect-ratio: 420 / 320;
+  opacity: 0.3;
+}
+
+.hp-hero__grid {
+  position: relative;
+  z-index: 1;
+}
+
+.hp-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  padding-block: var(--s-8) var(--s-6);
+}
+
+.hp-hero__accent {
+  font-style: italic;
+  color: var(--c-verde-profondo);
+}
+
+.hp-hero__lead {
+  max-width: 46ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--body-80);
+}
+
+.hp-hero__lead-rest::before {
+  content: ' ';
+}
+
+/* The illustration: in the flow on phones and tablets (a little wider than
+   16:10, the chauffeur and passenger kept in frame, so the To field still
+   clears the fold on a 390x844 phone in Italian), bleeding off the right edge
+   on desktop. */
+.hp-hero__media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 32 / 19;
+}
+
+.hp-hero__picture,
+.hp-hero__picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hp-hero__picture img {
+  object-fit: cover;
+  object-position: 55% center;
+}
+
+.hp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hp-pills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 8px;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-white);
+  color: var(--c-carbone);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hp-pills .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--c-verde-felce);
+}
+
+.hp-pills--below {
+  margin-block: var(--s-6) 0;
+}
+
+/* Phones: the lead's first sentence only, no hero buttons (the quote card
+   sits right under the picture; "Email us" stays in the phone bar). */
+@media (max-width: 47.99rem) {
+  .hp-hero__lead-rest,
+  .hp-hero__actions,
+  .hp-hero__swoosh {
+    display: none;
+  }
+
+  .hp-hero__copy {
+    gap: var(--s-2);
+    padding-block: var(--s-4) var(--s-3);
+  }
+
+  .hp-iq {
+    margin-top: calc(-1 * var(--s-12));
+  }
+
+  .hp-seg__item label {
+    min-height: 34px;
+  }
+
+  .hp-iq__row {
+    row-gap: 10px;
+  }
+
+  .hp-iq__row .field {
+    gap: 6px;
+  }
+
+  .hp-iq__card {
+    padding-top: var(--s-3);
+  }
+
+  .hp h1 {
+    line-height: 1.05;
+  }
+}
+
+/* Phones and tablets: the trust pills move below the quote card. */
+@media (max-width: 63.99rem) {
+  .hp-pills--hero {
+    display: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hp-pills--below {
+    display: none;
+  }
+
+  .hp-hero {
+    min-height: 36rem;
+  }
+
+  .hp-hero__swoosh {
+    width: min(13rem, 14vw);
+  }
+
+  /* 5 of 12 columns; the bottom padding leaves room for the quote card. */
+  .hp-hero__copy {
+    width: 42%;
+    gap: var(--s-5);
+    padding-block: var(--s-10) 8rem;
+  }
+
+  .hp-hero__media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 3.5rem;
+    width: 58vw;
+    aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 14%);
+  }
+
+  /* Never crop the right edge: the illustration's route card sits there. */
+  .hp-hero__picture img {
+    object-position: 100% 50%;
+  }
+}
+
+/* Laptop screens (up to 928px tall): the pills go under the quote card
+   too, so the hero and the top of the card fit the first screen. */
+@media (min-width: 64rem) and (max-height: 58rem) {
+  .hp-pills--hero {
+    display: none;
+  }
+
+  .hp-pills--below {
+    display: flex;
+  }
+}
+
+/* Short laptop screens (768px and less): a tighter hero. */
+@media (min-width: 64rem) and (max-height: 52rem) {
+  .hp-hero {
+    min-height: 0;
+  }
+
+  .hp h1 {
+    font-size: 3.25rem;
+  }
+
+  .hp-hero__copy {
+    width: 46%;
+    gap: var(--s-4);
+    padding-block: var(--s-6) 7rem;
+  }
+
+  .hp-hero__lead {
+    font-size: 1rem;
+    max-width: 52ch;
+  }
+}
+
+@media (min-width: 90rem) {
+  .hp-hero__media {
+    width: 56vw;
+  }
+}
+
+/* ---- 2. Instant quote ---------------------------------------------------- */
+
+.hp-iq {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * var(--s-10));
+}
+
+@media (min-width: 64rem) {
+  .hp-iq {
+    margin-top: -88px;
+  }
+}
+
+.hp-iq__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-card);
+  background: var(--c-white);
+  box-shadow: var(--shadow-2);
+}
+
+@media (min-width: 48rem) {
+  .hp-iq__card {
+    gap: var(--s-4);
+    padding: var(--s-6);
+  }
+}
+
+.hp-iq__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.hp-iq__motif {
+  display: none;
+  width: 9rem;
+}
+
+@media (min-width: 64rem) {
+  .hp-iq__motif {
+    display: inline-flex;
+  }
+}
+
+/* Segmented control (also the fleet tabs below). */
+.hp-seg {
+  display: inline-flex;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-bianco);
+}
+
+.hp-seg__item {
+  position: relative;
+  display: flex;
+}
+
+.hp-seg__item input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.hp-seg__item label {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 var(--s-4);
+  border-radius: 999px;
+  color: var(--c-carbone);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color 200ms var(--hover-ease),
+    color 200ms var(--hover-ease);
+}
+
+@media (max-width: 23.99rem) {
+  .hp-seg__item label {
+    padding: 0 var(--s-3);
+    font-size: 0.8125rem;
+  }
+}
+
+.hp-seg__item input:hover + label {
+  color: var(--c-verde-profondo);
+}
+
+.hp-seg__item input:checked + label {
+  background: var(--c-verde-profondo);
+  color: var(--c-white);
+}
+
+.hp-seg__item input:focus-visible + label {
+  outline: 2px solid var(--c-verde-profondo);
+  outline-offset: 2px;
+}
+
+.hp-iq__summary {
+  border-radius: var(--r-ctl);
+}
+
+/* Step 1: stacked on phones, one row of five on desktop. */
+.hp-iq__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-3);
+}
+
+.hp-iq__row > .hp-iq__place {
+  grid-column: 1 / -1;
+}
+
+.hp-iq__row .field > label {
+  letter-spacing: 0.1em;
+}
+
+.hp-iq__input {
+  position: relative;
+  display: block;
+}
+
+.hp-iq__input > .icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 20px;
+  height: 20px;
+  color: var(--c-verde-profondo);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hp .hp-iq__input input,
+.hp .hp-iq__input select {
+  padding-left: 42px;
+}
+
+/* The browser's own picker glyph is stretched, invisible, over the whole
+   field: the calendar icon sits on the left, and a click anywhere opens
+   the picker (typing still works). */
+.hp .hp-iq__input input[type='datetime-local'] {
+  position: relative;
+  padding-right: var(--s-2);
+}
+
+.hp .hp-iq__input input[type='datetime-local']::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.hp-iq__swap {
+  grid-column: 1 / -1;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-block: -8px;
+  padding: 0;
+  border: 1px solid var(--c-border);
+  border-radius: 50%;
+  background: var(--c-white);
+  color: var(--c-verde-profondo);
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--hover-ease),
+    color 200ms var(--hover-ease),
+    transform 250ms var(--hover-ease);
+}
+
+.hp-iq__swap .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.hp-iq__swap:hover {
+  background: var(--c-verde-profondo);
+  color: var(--c-white);
+}
+
+/* Phones: the swap button sits on the line between From and To, so it
+   takes no row of its own. */
+@media (max-width: 39.99rem) {
+  .hp-iq__swap {
+    position: absolute;
+    top: 62px;
+    right: 10px;
+    z-index: 1;
+    margin: 0;
+  }
+}
+
+.hp-iq__card[data-trip='hourly'] .hp-iq__swap {
+  visibility: hidden;
+}
+
+.hp-stepper {
+  display: flex;
+  align-items: stretch;
+  height: 52px;
+  border: 1px solid var(--c-border-input);
+  border-radius: var(--r-ctl);
+  background: var(--c-white);
+}
+
+.hp-stepper button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-verde-profondo);
+  cursor: pointer;
+  border-radius: var(--r-ctl);
+}
+
+.hp-stepper button:hover {
+  background: var(--tint-green);
+}
+
+.hp-stepper .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.hp .hp-stepper input {
+  width: 100%;
+  min-width: 2.5rem;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: center;
+  font-weight: 700;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.hp-stepper input::-webkit-inner-spin-button,
+.hp-stepper input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.hp-stepper:focus-within {
+  border-color: var(--c-verde-profondo);
+  box-shadow: inset 0 0 0 1px var(--c-verde-profondo);
+}
+
+.hp-iq__go {
+  grid-column: 1 / -1;
+  height: 52px;
+  white-space: nowrap;
+}
+
+.hp-iq__go .icon {
+  transition: transform 250ms var(--hover-ease);
+}
+
+.hp-iq__go:hover .icon {
+  transform: translateX(4px);
+}
+
+@media (min-width: 40rem) {
+  .hp-iq__row {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .hp-iq__row > .hp-iq__place {
+    grid-column: auto;
+  }
+
+  .hp-iq__swap {
+    grid-column: auto;
+    align-self: end;
+    margin: 0 0 6px;
+    transform: rotate(90deg);
+  }
+
+  .hp-iq__swap:hover {
+    transform: rotate(270deg);
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .hp-iq__row > .field:not(.hp-iq__place) {
+    grid-column: span 1;
+  }
+
+  .hp-iq__go {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hp-iq__row {
+    grid-template-columns:
+      minmax(0, 1.35fr) auto minmax(0, 1.35fr) minmax(0, 1.4fr)
+      minmax(8.5rem, 0.65fr) auto;
+  }
+
+  .hp-iq__go {
+    grid-column: auto;
+    padding-inline: var(--s-6);
+  }
+}
+
+/* An error line under one field must not push the row's other fields. */
+@media (min-width: 64rem) {
+  .hp-iq__row {
+    align-items: start;
+  }
+
+  .hp-iq__swap {
+    margin-top: 32px;
+  }
+
+  .hp-iq__go {
+    margin-top: 28px;
+  }
+}
+
+/* Step 2. */
+.hp-iq__step2 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+
+.hp-iq__step2[hidden],
+.hp-iq__step1[hidden] {
+  display: none;
+}
+
+.hp-iq__recap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-ctl);
+  background: var(--tint-green);
+  color: var(--c-carbone);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.hp-iq__recap[hidden] {
+  display: none;
+}
+
+.hp-iq__recap > .icon {
+  color: var(--c-verde-profondo);
+}
+
+.hp-iq__recap > span {
+  flex: 1 1 14rem;
+}
+
+.hp-iq__edit {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-verde-profondo);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.hp-iq__grid {
+  display: grid;
+  gap: var(--s-3) var(--s-4);
+}
+
+@media (min-width: 40rem) {
+  .hp-iq__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .hp-iq__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hp-iq__tel {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.hp .hp-iq__tel select {
+  flex: none;
+  width: 6.75rem;
+}
+
+.hp-iq__more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-verde-profondo);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.hp-iq__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.hp-iq__more summary .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 250ms var(--hover-ease);
+}
+
+.hp-iq__more[open] summary .icon {
+  transform: rotate(45deg);
+}
+
+.hp-iq__more[open] .hp-iq__grid {
+  margin-top: var(--s-3);
+}
+
+.hp-iq__more [hidden] {
+  display: none;
+}
+
+.hp-iq__send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+}
+
+.hp-iq__micro {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--c-pietra);
+}
+
+@media (max-width: 39.99rem) {
+  .hp-iq__send .btn {
+    width: 100%;
+  }
+}
+
+/* Success. */
+.hp-iq__done {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.hp-iq__done[hidden] {
+  display: none;
+}
+
+.hp-iq__tick {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hp-iq__tick circle {
+  stroke: var(--c-verde-felce);
+  stroke-width: 2.5;
+}
+
+.hp-iq__tick path {
+  stroke: var(--c-verde-profondo);
+  stroke-width: 3.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hp-iq__done:not([hidden]) .hp-iq__tick circle,
+  .hp-iq__done:not([hidden]) .hp-iq__tick path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: hp-draw 600ms var(--hover-ease) forwards;
+  }
+
+  .hp-iq__done:not([hidden]) .hp-iq__tick path {
+    animation-delay: 350ms;
+  }
+}
+
+@keyframes hp-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The phone action bar steps aside while the quote card is on screen. */
+.mobile-bar {
+  transition: transform 250ms var(--ease);
+}
+
+body[data-iq-visible] .mobile-bar {
+  transform: translateY(110%);
+}
+
+/* ---- 3. Trust strip ------------------------------------------------------ */
+
+.hp-trust {
+  padding-block: var(--s-10) var(--s-12);
+  background: var(--c-white);
+}
+
+.hp-trust__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 78%;
+  gap: var(--s-6);
+  margin-block: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+.hp-trust__list::-webkit-scrollbar {
+  display: none;
+}
+
+.hp-trust__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+  scroll-snap-align: start;
+}
+
+.hp-trust__title {
+  margin-bottom: 4px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--c-carbone);
+}
+
+.hp-trust__list p {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--body-80);
+}
+
+@media (min-width: 48rem) {
+  .hp-trust__list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-8);
+    overflow: visible;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hp-trust__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .hp-trust__list li {
+    padding-inline: var(--s-6);
+  }
+
+  .hp-trust__list li:first-child {
+    padding-left: 0;
+  }
+
+  .hp-trust__list li + li {
+    border-left: 1px solid var(--c-border);
+  }
+}
+
+/* ---- 4. Top attractions (TopAttractions.tsx) ------------------------------ */
+
+.hp .attr__track {
+  grid-auto-columns: calc((100% - var(--s-6)) / 1.15);
+}
+
+@media (min-width: 40rem) {
+  .hp .attr__track {
+    grid-auto-columns: calc((100% - 2 * var(--s-6)) / 2.2);
+  }
+}
+
+@media (min-width: 64rem) {
+  .hp .attr__track {
+    grid-auto-columns: calc((100% - 3 * var(--s-6)) / 3.3);
+  }
+}
+
+.hp .attr-card {
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform 250ms ease-out,
+    box-shadow 250ms ease-out;
+}
+
+.hp .attr-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2);
+}
+
+.hp .attr-card__media img {
+  transition: transform 250ms ease-out;
+}
+
+.hp .attr-card:hover .attr-card__media img {
+  transform: scale(1.04);
+}
+
+.hp .attr-card__name {
+  font-size: 1.375rem;
+}
+
+.hp .attr-card__line {
+  color: var(--body-80);
+}
+
+.hp .attr-card__place {
+  border-radius: 999px;
+}
+
+/* Prev/next: 44px white circles with a hairline; the one at its end hides. */
+.hp .round-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--c-border);
+  background: var(--c-white);
+  color: var(--c-verde-profondo);
+}
+
+.hp .round-btn:hover:not(:disabled) {
+  border-color: var(--c-verde-profondo);
+  background: var(--c-verde-profondo);
+  color: var(--c-white);
+}
+
+.hp .round-btn:disabled {
+  visibility: hidden;
+}
+
+/* Image slots still waiting for a photo: a calm green block with a centred
+   picture icon and the IMG · id label in a small pill (not the yellow box). */
+.hp .img-placeholder {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  background-color: var(--tint-green);
+  background-image: none;
+}
+
+.hp .img-placeholder::before {
+  content: '';
+  width: 40px;
+  height: 40px;
+  background: var(--c-verde-felce);
+  opacity: 0.55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.hp .img-placeholder__tag {
+  align-items: center;
+  max-width: calc(100% - 2 * var(--s-4));
+  margin: 0;
+  padding: 3px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-white);
+  color: var(--c-verde-profondo);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.hp .img-placeholder__tag span {
+  color: var(--c-pietra);
+  font-weight: 500;
+}
+
+/* ---- 5. Services ---------------------------------------------------------- */
+
+.hp-services {
+  background: var(--c-white);
+}
+
+.hp-services__grid {
+  display: grid;
+  gap: var(--s-6);
+}
+
+@media (min-width: 64rem) {
+  .hp-services__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hp-service {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-8) var(--s-6) var(--s-6);
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-card);
+  background: var(--c-white);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform 250ms ease-out,
+    box-shadow 250ms ease-out;
+}
+
+.hp-service::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--c-verde-felce);
+}
+
+.hp-service--red::before {
+  background: var(--c-rosso);
+}
+
+.hp-service h3 {
+  font-size: 1.625rem;
+}
+
+.hp-service > p {
+  color: var(--body-80);
+}
+
+.hp-service:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2);
+}
+
+.hp-service:hover .hp-icon {
+  background: var(--c-verde-profondo);
+  color: var(--c-white);
+}
+
+.hp-checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-2);
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.hp-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.hp-checks .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--c-verde-felce);
+}
+
+.hp-service .hp-link {
+  margin-top: auto;
+}
+
+/* ---- 6. How a booking goes: the dark band --------------------------------- */
+
+.hp-how {
+  padding-block: var(--s-16);
+  background: var(--c-notte);
+  color: var(--c-white);
+}
+
+@media (min-width: 60rem) {
+  .hp-how {
+    padding-block: 6rem;
+  }
+}
+
+.hp-how .eyebrow {
+  color: var(--c-verde-chiaro);
+}
+
+.hp-how h2 {
+  color: var(--c-white);
+}
+
+.hp-how :focus-visible {
+  outline-color: var(--c-verde-chiaro);
+}
+
+.hp-how__track {
+  position: relative;
+}
+
+.hp-how__steps {
+  position: relative;
+  display: grid;
+  gap: var(--s-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hp-how__steps li {
+  position: relative;
+  padding-left: 5.5rem;
+}
+
+.hp-how__num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--c-verde-chiaro);
+  border-radius: 50%;
+  background: var(--c-notte);
+  color: var(--c-white);
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.hp-how__steps h3 {
+  margin: var(--s-2) 0 var(--s-2);
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--c-white);
+}
+
+.hp-how__steps p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.8);
+}
+
+/* The route line: vertical on the left on phones, across behind the
+   numbers on desktop. It draws itself in when the band comes into view. */
+.hp-how__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-verde-chiaro);
+}
+
+.hp-how__line .icon {
+  flex: none;
+}
+
+.hp-how__dash {
+  flex: 1;
+  width: 0;
+  border-left: 2px dashed var(--c-verde-chiaro);
+}
+
+/* Phones: the line runs from above the first number to below the last. */
+@media (max-width: 47.99rem) {
+  .hp-how__track {
+    padding-block: 36px;
+  }
+
+  .hp-how__line {
+    left: 20px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .hp-how__track {
+    padding-top: 0;
+  }
+
+  .hp-how__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-8);
+  }
+
+  .hp-how__steps li {
+    padding: 88px 0 0;
+    text-align: center;
+  }
+
+  .hp-how__num {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .hp-how__line {
+    top: 20px;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    flex-direction: row;
+  }
+
+  .hp-how__dash {
+    width: auto;
+    height: 0;
+    border-left: 0;
+    border-top: 2px dashed var(--c-verde-chiaro);
+  }
+}
+
+.hp-how__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4) var(--s-6);
+  margin-top: var(--s-12);
+}
+
+.hp-how__email {
+  color: var(--c-verde-chiaro);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hp-how__email:hover {
+  color: var(--c-white);
+}
+
+/* ---- 7. Routes ---------------------------------------------------------- */
+
+.hp-routes__grid {
+  display: grid;
+  gap: var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .hp-routes__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .hp-routes__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hp-route {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  border-radius: var(--r-card);
+  background: var(--c-white);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform 250ms ease-out,
+    box-shadow 250ms ease-out;
+}
+
+.hp-route:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2);
+}
+
+.hp-route__title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(3.5rem, 0.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-3);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--c-carbone);
+}
+
+.hp-route__end--to {
+  text-align: right;
+}
+
+.hp-route__motif {
+  width: 100%;
+}
+
+.hp-route__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: auto;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-border);
+}
+
+.hp-route__price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--c-carbone);
+}
+
+.hp-route__price > span:first-child {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--c-pietra);
+}
+
+.hp-route__price .placeholder {
+  font-size: 0.875rem;
+}
+
+.hp .hp-route__btn {
+  height: 44px;
+  padding-inline: var(--s-4);
+  font-size: 0.9375rem;
+}
+
+.hp-routes__note {
+  margin-top: var(--s-6);
+  font-size: 0.875rem;
+}
+
+/* ---- 8. Where we serve (ServiceAreas.tsx) -------------------------------- */
+
+.hp .areas {
+  background: var(--c-white);
+}
+
+.hp .areas__top {
+  display: grid;
+  gap: var(--s-10);
+  margin-bottom: var(--s-12);
+}
+
+@media (min-width: 64rem) {
+  .hp .areas__top {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--s-12);
+  }
+}
+
+.hp .areas .section__head {
+  margin-bottom: var(--s-8);
+}
+
+.hp .stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+}
+
+.hp .stat {
+  gap: var(--s-1);
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.hp .stat:first-child {
+  padding-left: 0;
+}
+
+.hp .stat + .stat {
+  border-left: 1px solid var(--c-border);
+}
+
+.hp .stat__value {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.hp .stat__label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--c-carbone);
+}
+
+.hp-map {
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.hp-map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hp-map__land {
+  fill: var(--tint-green);
+  stroke: var(--c-verde-felce);
+  stroke-opacity: 0.45;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.hp-map__dot {
+  fill: var(--c-verde-felce);
+  stroke: var(--c-white);
+  stroke-width: 2;
+}
+
+.hp-map__pulse {
+  fill: var(--c-verde-felce);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hp-map__label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--c-carbone);
+  paint-order: stroke;
+  stroke: var(--c-white);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hp-map__pulse {
+    animation: hp-pulse 2.4s ease-out infinite;
+    animation-delay: calc(var(--i, 0) * 400ms);
+  }
+}
+
+@keyframes hp-pulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+/* City cards: 3:4, a dark fade at the foot, white name, green link. */
+.hp .area-card__link {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--r-card);
+  background: var(--c-notte);
+}
+
+.hp .area-card__link::after {
+  background: linear-gradient(180deg, transparent 38%, rgb(15 42 30 / 0.85) 100%);
+  opacity: 1;
+  transition: opacity 250ms ease-out;
+}
+
+.hp .area-card__link:hover::after {
+  background-color: transparent;
+  opacity: 0.8;
+}
+
+.hp .area-card__media img {
+  transition: transform 250ms ease-out;
+}
+
+.hp .area-card__link:hover .area-card__media img {
+  transform: scale(1.04);
+}
+
+.hp .area-card__text {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--s-5);
+}
+
+.hp .area-card__name {
+  position: static;
+  display: block;
+  padding: 0;
+  font-size: 1.75rem;
+  text-align: left;
+  color: var(--c-white);
+}
+
+.hp .area-card__name::after {
+  content: none;
+}
+
+.hp .area-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--c-verde-chiaro);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.hp .area-card__more .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 250ms var(--hover-ease);
+}
+
+.hp .area-card__link:hover .area-card__more .icon {
+  transform: translateX(4px);
+}
+
+/* A city waiting for its photo: the green placeholder, with the label at
+   the top so the name and link stay readable at the foot. */
+.hp .area-card__media.img-placeholder {
+  justify-content: flex-start;
+  padding-top: var(--s-8);
+}
+
+/* ---- 9. Fleet (Fleet.tsx) ------------------------------------------------- */
+
+.hp .fleet {
+  background: var(--c-bianco);
+  border-block: 1px solid var(--c-border);
+}
+
+.hp .fleet__tabs {
+  display: inline-flex;
+  gap: 2px;
+  max-width: 100%;
+  margin-bottom: var(--s-6);
+  padding: 4px;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-white);
+}
+
+.hp .fleet__tab {
+  min-height: 40px;
+  margin: 0;
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: 999px;
+  color: var(--c-carbone);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition:
+    background-color 200ms var(--hover-ease),
+    color 200ms var(--hover-ease);
+}
+
+.hp .fleet__tab[aria-selected='true'] {
+  background: var(--c-verde-profondo);
+  color: var(--c-white);
+}
+
+.hp .fleet__tab:focus-visible {
+  outline-offset: 2px;
+}
+
+.hp .fleet__panel {
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  background: var(--c-white);
+  box-shadow: var(--shadow-1);
+}
+
+@media (min-width: 64rem) {
+  .hp .fleet__panel {
+    padding: var(--s-10);
+  }
+}
+
+.hp .fleet__item h3 {
+  font-size: 2rem;
+}
+
+.hp .fleet__badges li {
+  border: 0;
+  background: var(--tint-green);
+  color: var(--c-verde-profondo);
+}
+
+.hp .fleet__desc {
+  color: var(--body-80);
+}
+
+/* The "stage": a soft sky-to-white glow with a floor shadow under the car. */
+.hp .fleet__media {
+  position: relative;
+  padding: var(--s-4);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 42%, var(--sky) 0%, var(--c-white) 72%);
+}
+
+.hp .fleet__track::after {
+  content: none;
+}
+
+.hp .fleet__slide {
+  position: relative;
+  border-radius: 12px;
+}
+
+.hp .fleet__slide::after {
+  content: '';
+  position: absolute;
+  right: 14%;
+  bottom: 6%;
+  left: 14%;
+  height: 7%;
+  background: radial-gradient(closest-side, rgb(15 42 30 / 0.16), transparent);
+  pointer-events: none;
+}
+
+.hp .fleet__nav {
+  margin-top: var(--s-4);
+}
+
+.hp .fleet__thumbs {
+  display: flex;
+  gap: var(--s-3);
+  margin: var(--s-5) 0 0;
+  padding: 2px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.hp .fleet__thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.hp .fleet__thumbs [hidden] {
+  display: none;
+}
+
+.hp .fleet__thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 9.5rem;
+  padding: var(--s-2);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  background: var(--c-white);
+  color: var(--c-carbone);
+  font: 600 0.8125rem/1.3 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 200ms var(--hover-ease),
+    box-shadow 200ms var(--hover-ease);
+}
+
+.hp .fleet__thumb:hover {
+  box-shadow: var(--shadow-1);
+}
+
+.hp .fleet__thumb[aria-pressed='true'] {
+  border-color: var(--c-verde-profondo);
+  box-shadow: inset 0 0 0 1px var(--c-verde-profondo);
+}
+
+.hp .fleet__thumb-media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--tint-green);
+  color: var(--c-verde-felce);
+}
+
+.hp .fleet__thumb-media picture,
+.hp .fleet__thumb-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- 10. FAQ ------------------------------------------------------------- */
+
+.hp-faq {
+  background: var(--c-white);
+}
+
+.hp-faq__grid {
+  display: grid;
+  gap: var(--s-10);
+}
+
+@media (min-width: 64rem) {
+  .hp-faq__grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: var(--s-12);
+  }
+
+  .hp-faq__aside {
+    position: sticky;
+    top: 7.5rem;
+  }
+}
+
+.hp-faq__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.hp-faq__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+  padding: var(--s-6);
+  border-radius: var(--r-card);
+  background: var(--c-bianco);
+}
+
+.hp-faq__card h3 {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.hp-faq__card p {
+  color: var(--body-80);
+}
+
+.hp-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.hp-faq__list details {
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  background: var(--c-white);
+  transition: border-color 200ms var(--hover-ease);
+}
+
+.hp-faq__list details[open] {
+  border-left: 3px solid var(--c-verde-profondo);
+}
+
+.hp-faq__list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  color: var(--c-carbone);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+  list-style: none;
+}
+
+.hp-faq__list summary::-webkit-details-marker {
+  display: none;
+}
+
+.hp-faq__list summary:hover {
+  color: var(--c-verde-profondo);
+}
+
+.hp-faq__chevron {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--tint-green);
+  color: var(--c-verde-profondo);
+  transition: transform 250ms var(--hover-ease);
+}
+
+.hp-faq__chevron .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.hp-faq__list details[open] .hp-faq__chevron {
+  transform: rotate(180deg);
+}
+
+.hp-faq__list details > div {
+  padding: 0 var(--s-5) var(--s-5);
+  color: var(--body-80);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* ---- 11. Closing CTA band ----------------------------------------------- */
+
+.hp-cta {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--s-14);
+  background: linear-gradient(120deg, var(--c-verde-profondo) 0%, var(--c-notte) 78%);
+  color: var(--c-white);
+}
+
+@media (min-width: 60rem) {
+  .hp-cta {
+    padding-block: var(--s-20);
+  }
+}
+
+.hp-cta__swoosh {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(20rem, 50vw);
+  height: auto;
+  aspect-ratio: 420 / 320;
+  opacity: 0.3;
+  transform: translateX(3rem) scaleX(-1);
+}
+
+/* The swoosh can run behind the outline button: give it a solid ground so the
+   stripes never show through the label. */
+.hp-cta .btn--on-dark {
+  background-color: var(--c-notte);
+}
+
+.hp-cta .btn--on-dark:hover {
+  background-color: var(--c-bianco);
+}
+
+.hp-cta__inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-8);
+}
+
+.hp-cta__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  max-width: 36rem;
+}
+
+.hp-cta h2 {
+  color: var(--c-white);
+}
+
+.hp-cta p {
+  color: rgb(255 255 255 / 0.88);
+}
+
+.hp-cta :focus-visible {
+  outline-color: var(--c-verde-chiaro);
+}
+
+/* ---- Motion: reveal on scroll, hover lifts -------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hp[data-motion='on'] [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 400ms ease-out,
+      transform 400ms ease-out;
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+
+  .hp[data-motion='on'] [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Cards keep their hover lift once revealed. */
+  .hp[data-motion='on'] .hp-service.is-in:hover,
+  .hp[data-motion='on'] .hp-route.is-in:hover {
+    transform: translateY(-4px);
+    transition-delay: 0ms;
+  }
+
+  /* The steps band's route line draws from the pin to the car. */
+  .hp[data-motion='on'] .hp-how__line {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.2s ease-out 200ms;
+  }
+
+  .hp[data-motion='on'] .is-in .hp-how__line {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .hp-route:hover .hp-motif__line {
+    animation: hp-dash 600ms linear infinite;
+  }
+
+  .hp-route:hover .hp-motif__end {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
+  .hp[data-motion='on'] .hp-how__line {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-service:hover,
+  .hp-route:hover,
+  .hp .attr-card:hover {
+    transform: none;
+  }
+}

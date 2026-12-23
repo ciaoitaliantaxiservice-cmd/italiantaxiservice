@@ -2,40 +2,63 @@ import Icon from '../Icon';
 import Picture from '../Picture';
 import { ImagePlaceholder, Marker } from '../Placeholders';
 import CarouselScript from '../CarouselScript';
+import ItalyMap from '../ItalyMap';
 import { altFor } from '../../data/image-alt';
 import { t } from '../../data/content';
 import { routes, type Lang } from '../../data/i18n';
 import { serviceAreas, areaPath } from '../../data/service-areas';
 
-// Card widths match .areas__track's grid-auto-columns in components.css.
+// Card widths match .hp .areas__track's grid-auto-columns in home.css.
 const cardSizes =
   '(min-width: 80rem) 296px, (min-width: 64rem) calc((100vw - 3rem - 3rem) / 4), (min-width: 40rem) calc((100vw - 3rem - 2rem) / 2.6), 72vw';
 
-/** Homepage: "Where We Serve" / "Dove operiamo". */
+/**
+ * Homepage: "Where We Serve" / "Dove operiamo". Heading, copy and the three
+ * stats on the left, an illustrated map of Italy on the right, and the
+ * service-area cards as a carousel below. A stat that is a plain number
+ * counts up when it comes into view (HomeScript, data-count).
+ */
 export default function ServiceAreas({ lang }: { lang: Lang }) {
-  const c = t(lang).home.areas;
+  const all = t(lang).home;
+  const c = all.areas;
 
   return (
-    <section className="section section--tint areas" aria-labelledby="areas-heading">
+    <section className="section areas" aria-labelledby="areas-heading">
       <div className="wrap">
-        <div className="section__head">
-          <h2 id="areas-heading" className="accent-title">
-            {c.heading}
-          </h2>
-          <p>{c.lead}</p>
-        </div>
+        <div className="areas__top">
+          <div className="areas__intro">
+            <div className="section__head">
+              <p className="eyebrow">
+                <span className="label">{lang === 'en' ? 'Coverage' : 'Copertura'}</span>
+              </p>
+              <h2 id="areas-heading" className="accent-title">
+                {c.heading}
+              </h2>
+              <p>{c.lead}</p>
+            </div>
 
-        <ul className="stats">
-          {c.stats.map((stat) => (
-            <li className="stat" key={stat.id}>
-              <span className="stat__value">
-                {/* PLACEHOLDER(TEXT:stat-1|stat-2|stat-3) until the figures are confirmed. */}
-                {stat.value ?? <Marker type="TEXT" id={stat.id} note={stat.label} />}
-              </span>
-              <span className="stat__label">{stat.label}</span>
-            </li>
-          ))}
-        </ul>
+            <ul className="stats" data-reveal="">
+              {c.stats.map((stat) => (
+                <li className="stat" key={stat.id}>
+                  <span className="stat__value">
+                    {/* PLACEHOLDER(TEXT:stat-1|stat-2|stat-3) until the figures are confirmed. */}
+                    {stat.value == null ? (
+                      <Marker type="TEXT" id={stat.id} note={stat.label} />
+                    ) : /^\d+$/.test(stat.value) ? (
+                      <span data-count={stat.value}>{stat.value}</span>
+                    ) : (
+                      stat.value
+                    )}
+                  </span>
+                  <span className="stat__label">{stat.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="areas__map" data-reveal="">
+            <ItalyMap lang={lang} label={all.links.mapLabel} />
+          </div>
+        </div>
 
         <div className="carousel" data-carousel="">
           <div className="carousel__bar">
@@ -69,13 +92,15 @@ export default function ServiceAreas({ lang }: { lang: Lang }) {
                         className="area-card__media"
                       />
                     ) : (
-                      <ImagePlaceholder
-                        id={`city-${area.id}`}
-                        note={name}
-                        className="area-card__media img-placeholder--dark"
-                      />
+                      <ImagePlaceholder id={`city-${area.id}`} note={name} className="area-card__media" />
                     )}
-                    <span className="area-card__name">{name}</span>
+                    <span className="area-card__text">
+                      <span className="area-card__name">{name}</span>
+                      <span className="area-card__more" aria-hidden="true">
+                        {all.links.viewTransfers}
+                        <Icon name="arrow-right" />
+                      </span>
+                    </span>
                   </a>
                 </li>
               );

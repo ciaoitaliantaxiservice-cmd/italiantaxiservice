@@ -196,3 +196,22 @@ change its `fallback` in `src/data/attractions.ts`.
 Before building the first attraction page, add the attractions hub
 (`/en/attractions/`, `/it/attrazioni/`): the playbook's rule is that children
 never go live without their hub.
+
+## Homepage: "Frequently requested routes" route cards (`src/components/sections/HomeBody.tsx`, data in `src/data/content/en.ts` and `it.ts` → `home.routes`)
+
+Redesign of 23 Dec 2026: the routes table became cards. Each card's title
+(From → To) should link to its route or airport page once that page exists;
+until then the title is plain text and the card's "Quote this route" button
+fills the instant-quote form. The EN and IT lists are written separately and
+are not the same six routes, so both are listed. URL patterns: playbook §2.2.
+
+| Card (EN / IT) | EN page to create | IT page to create | Status |
+|---|---|---|---|
+| Fiumicino Airport (FCO) → Rome city centre / Aeroporto di Fiumicino → Roma centro | `/en/airport-transfers/rome-fiumicino/rome-city-centre/` | `/it/transfer-aeroporto/roma-fiumicino/roma-centro/` | not linked |
+| Malpensa Airport (MXP) → Milan city centre / Aeroporto di Malpensa → Milano centro | `/en/airport-transfers/milan-malpensa/milan-city-centre/` | `/it/transfer-aeroporto/milano-malpensa/milano-centro/` | not linked |
+| Florence → Siena and Chianti / Firenze → Chianti | `/en/routes/florence-to-siena/` | `/it/tratte/firenze-siena/` | not linked |
+| Naples Airport (NAP) → Positano (EN only) | `/en/airport-transfers/naples-capodichino/positano/` | `/it/transfer-aeroporto/napoli-capodichino/positano/` | not linked |
+| Aeroporto di Napoli → Sorrento (IT only) | `/en/airport-transfers/naples-capodichino/sorrento/` | `/it/transfer-aeroporto/napoli-capodichino/sorrento/` | not linked |
+| Venice Airport (VCE) → Piazzale Roma / Aeroporto di Venezia → Piazzale Roma | `/en/airport-transfers/venice-marco-polo/piazzale-roma/` | `/it/transfer-aeroporto/venezia-marco-polo/piazzale-roma/` | not linked |
+| Rome → Florence (EN only) | `/en/routes/rome-to-florence/` | `/it/tratte/roma-firenze/` | not linked |
+| Milano → Lago di Como (IT only) | `/en/routes/milan-to-lake-como/` | `/it/tratte/milano-lago-di-como/` | not linked |

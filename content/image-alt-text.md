@@ -16,7 +16,7 @@ How to write one:
 
 | Image | English (`/en/`) | Italiano (`/it/`) |
 |---|---|---|
-| `private-chauffeur-transfer-italy` | A smiling chauffeur in a dark suit opens the rear door of a black saloon on a cobbled street of ochre houses with green shutters. | Su una via lastricata tra palazzi color ocra e persiane verdi, un autista sorridente in abito scuro apre la portiera posteriore di una berlina nera. |
+| `private-chauffeur-rome-airport-transfer` | Illustrated chauffeur opening the rear door of a black Mercedes for a passenger in Rome, with the Colosseum and St Peter's Basilica behind | Autista illustrato che apre la portiera di una Mercedes nera a una passeggera a Roma, con il Colosseo e San Pietro sullo sfondo |
 | `italian-chauffeur-service-portrait` | A woman in a dark blazer and green silk scarf stands beside a black saloon on a sunlit street of ochre buildings. | Una donna in blazer scuro e foulard di seta verde, in piedi accanto a una berlina nera in una via assolata tra palazzi color ocra. |
 | `rome-private-transfer-colosseum` | A chauffeur in a dark suit opens the rear door of a black saloon on a cobbled street, the Colosseum glowing in evening light behind. | Su una strada di sampietrini, l’autista in abito scuro apre la portiera posteriore di una berlina nera; alle spalle, il Colosseo nella luce del tramonto. |
 | `milan-private-transfer-duomo-galleria` | Outside the Galleria Vittorio Emanuele II, with the Duomo beyond, a chauffeur holds open the door of a black saloon for a passenger carrying a briefcase. | Davanti alla Galleria Vittorio Emanuele II, con il Duomo sullo sfondo, l’autista tiene aperta la portiera della berlina nera per una passeggera con la valigetta. |

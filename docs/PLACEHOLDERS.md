@@ -8,6 +8,14 @@ Find them in the built site with
 `grep -o 'data-placeholder="[^"]*"' -r dist | sort -u`, and in the source
 with `grep -rn "PLACEHOLDER(" src`.
 
+## Homepage hero illustration
+
+Pages: `/en/` and `/it/`. Source: `src/assets/home/private-chauffeur-rome-airport-transfer.webp`.
+
+| ID | Type | What's needed | Where to fill it | Status |
+|---|---|---|---|---|
+| home-hero-clean | IMG | The same illustration without the "Fiumicino airport transfer · approx. 45 min" card baked in (that text stays English on `/it/`). Once supplied, the card is rebuilt as a real EN/IT element over the image | replace the WebP above, then add the card in `HomeBody.tsx` | open |
+
 ## Homepage: "Where We Serve" / "Dove operiamo"
 
 Pages: `/en/` and `/it/`.
