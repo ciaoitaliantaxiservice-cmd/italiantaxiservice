@@ -3727,28 +3727,58 @@ picture.fleet__photo,
   }
 }
 
-/* 2. Fleet: horizontal cards, photo beside the details. */
+/* 2. Fleet: showroom cards, the whole car on top (the photos are 16:9, so
+   nothing is cropped), details below. Three then two on wide screens. */
 .mi-cars {
   display: grid;
-  gap: var(--s-4);
+  gap: var(--s-5);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .mi-car {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background: var(--c-white);
   border: 1px solid var(--c-border);
-  border-left: 3px solid var(--c-verde-profondo);
+  border-top: 3px solid var(--c-verde-profondo);
   border-radius: var(--radius);
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.mi-car:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
 }
 
 .mi-car__media {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
   background: var(--c-placeholder);
+}
+
+.mi-car__media img {
+  transition: transform 500ms var(--ease);
+}
+
+.mi-car:hover .mi-car__media img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mi-car,
+  .mi-car__media img {
+    transition: none;
+  }
+
+  .mi-car:hover,
+  .mi-car:hover .mi-car__media img {
+    transform: none;
+  }
 }
 
 .mi-car__media picture,
@@ -3860,31 +3890,42 @@ picture.fleet__photo,
 }
 
 @media (min-width: 40rem) {
-  .mi-car {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  }
-
-  .mi-car__media {
-    aspect-ratio: auto;
-    min-height: 100%;
-  }
-
-  /* A tall frame on a 16:9 car photo: keep the front of the car (they all
-     face left). */
-  .mi-car__media img {
-    object-position: 15% 50%;
-  }
-}
-
-@media (min-width: 72rem) {
   .mi-cars {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* An odd last car takes the whole row instead of leaving a gap. */
+  /* An odd last car takes the whole row: photo beside the details. */
   .mi-car:last-child:nth-child(odd) {
     grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* Wide screens: a six-column grid, three cars a row; a row of two (five
+   cars) shares the width, and a lone last car takes the whole row. */
+@media (min-width: 72rem) {
+  .mi-cars {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .mi-car,
+  .mi-car:last-child:nth-child(odd) {
+    grid-column: span 2;
+    display: flex;
+  }
+
+  .mi-car:nth-last-child(2):nth-child(3n + 1),
+  .mi-car:nth-last-child(2):nth-child(3n + 1) + .mi-car {
+    grid-column: span 3;
+  }
+
+  .mi-car:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
   }
 }
 

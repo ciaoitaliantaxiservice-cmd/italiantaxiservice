@@ -117,7 +117,7 @@ export default function MilanBody({ lang }: { lang: Lang }) {
                   <div className="mi-car__media">
                     {/* PLACEHOLDER(IMG:vehicle-{id}) until the photo is in src/assets/ */}
                     {v.photo ? (
-                      <Picture name={v.photo} alt={alt} sizes="(min-width: 72rem) 840px, (min-width: 40rem) 70vw, 100vw" loading="lazy" />
+                      <Picture name={v.photo} alt={alt} sizes="(min-width: 72rem) 620px, (min-width: 40rem) 50vw, 100vw" loading="lazy" />
                     ) : (
                       <ImagePlaceholder id={ph.img} note={v.name.en} />
                     )}
