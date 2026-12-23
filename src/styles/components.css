@@ -3868,6 +3868,12 @@ picture.fleet__photo,
     aspect-ratio: auto;
     min-height: 100%;
   }
+
+  /* A tall frame on a 16:9 car photo: keep the front of the car (they all
+     face left). */
+  .mi-car__media img {
+    object-position: 15% 50%;
+  }
 }
 
 @media (min-width: 72rem) {

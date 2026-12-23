@@ -1837,6 +1837,12 @@ body[data-iq-visible] .mobile-bar {
   border-radius: 12px;
 }
 
+/* The car photos are 16:9 and every car faces left: the 4:3 crop keeps the
+   whole front and trims the rear. */
+.hp .fleet__photo img {
+  object-position: 15% 50%;
+}
+
 .hp .fleet__slide::after {
   content: '';
   position: absolute;

@@ -56,7 +56,7 @@ export interface Vehicle {
 
 export const fleet: Vehicle[] = [
   {
-    // PLACEHOLDER(IMG:vehicle-e-class) PLACEHOLDER(VEHICLE:e-class-pax)
+    // PLACEHOLDER(VEHICLE:e-class-pax)
     // PLACEHOLDER(VEHICLE:e-class-bags) PLACEHOLDER(PRICE:e-class-from)
     id: 'e-class',
     name: { en: 'Mercedes-Benz E-Class', it: 'Mercedes-Benz Classe E' },
@@ -77,9 +77,10 @@ export const fleet: Vehicle[] = [
     suitcases: null,
     priceFrom: null,
     altKey: 'mercedes-e-class-chauffeur-car',
+    photo: 'mercedes-e-class-chauffeur-car',
   },
   {
-    // PLACEHOLDER(IMG:vehicle-5-series) PLACEHOLDER(VEHICLE:5-series-pax)
+    // PLACEHOLDER(VEHICLE:5-series-pax)
     // PLACEHOLDER(VEHICLE:5-series-bags) PLACEHOLDER(PRICE:5-series-from)
     id: '5-series',
     name: { en: 'BMW 5 Series', it: 'BMW Serie 5' },
@@ -100,9 +101,10 @@ export const fleet: Vehicle[] = [
     suitcases: null,
     priceFrom: null,
     altKey: 'bmw-5-series-chauffeur-car',
+    photo: 'bmw-5-series-chauffeur-car',
   },
   {
-    // PLACEHOLDER(IMG:vehicle-s-class) PLACEHOLDER(VEHICLE:s-class-pax)
+    // PLACEHOLDER(VEHICLE:s-class-pax)
     // PLACEHOLDER(VEHICLE:s-class-bags) PLACEHOLDER(PRICE:s-class-from)
     id: 's-class',
     name: { en: 'Mercedes-Benz S-Class', it: 'Mercedes-Benz Classe S' },
@@ -123,9 +125,10 @@ export const fleet: Vehicle[] = [
     suitcases: null,
     priceFrom: null,
     altKey: 'mercedes-s-class-chauffeur-car',
+    photo: 'mercedes-s-class-chauffeur-car',
   },
   {
-    // PLACEHOLDER(IMG:vehicle-7-series) PLACEHOLDER(VEHICLE:7-series-pax)
+    // PLACEHOLDER(VEHICLE:7-series-pax)
     // PLACEHOLDER(VEHICLE:7-series-bags) PLACEHOLDER(PRICE:7-series-from)
     id: '7-series',
     name: { en: 'BMW 7 Series', it: 'BMW Serie 7' },
@@ -146,9 +149,10 @@ export const fleet: Vehicle[] = [
     suitcases: null,
     priceFrom: null,
     altKey: 'bmw-7-series-chauffeur-car',
+    photo: 'bmw-7-series-chauffeur-car',
   },
   {
-    // PLACEHOLDER(IMG:vehicle-v-class) PLACEHOLDER(VEHICLE:v-class-pax)
+    // PLACEHOLDER(VEHICLE:v-class-pax)
     // PLACEHOLDER(VEHICLE:v-class-bags) PLACEHOLDER(PRICE:v-class-from)
     id: 'v-class',
     name: { en: 'Mercedes-Benz V-Class', it: 'Mercedes-Benz Classe V' },
@@ -169,6 +173,7 @@ export const fleet: Vehicle[] = [
     suitcases: null,
     priceFrom: null,
     altKey: 'mercedes-v-class-chauffeur-car',
+    photo: 'mercedes-v-class-chauffeur-car',
   },
 ];
 

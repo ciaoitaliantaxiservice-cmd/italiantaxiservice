@@ -177,6 +177,7 @@ export const romeDestinations: Destination[] = [
       it: 'La fontana barocca più scenografica di Roma: una moneta per tornarci.',
     },
     altKey: 'rome-trevi-fountain',
+    photo: 'rome-trevi-fountain',
   },
   {
     id: 'pantheon',

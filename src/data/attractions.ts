@@ -141,6 +141,7 @@ export const attractions: Attraction[] = [
     fallback: { city: 'rome' },
     rating: 4.7,
     reviews: 534000,
+    photo: 'rome-trevi-fountain',
   },
   {
     id: 'vatican-museums',
@@ -154,6 +155,7 @@ export const attractions: Attraction[] = [
     fallback: { city: 'rome' },
     rating: 4.6,
     reviews: 215000,
+    photo: 'rome-vatican-museums-staircase',
   },
   {
     id: 'milan-duomo',

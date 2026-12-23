@@ -43,16 +43,16 @@ below in `src/assets/` and set `photo` in `src/data/service-areas.ts` or
 | `florence-service-area-duomo` | Terracotta rooftops of Florence with Brunelleschi’s dome rising above them | I tetti in cotto di Firenze con la cupola del Brunelleschi che svetta sopra di loro |
 | `venice-service-area-grand-canal` | A gondola on the Grand Canal in Venice, with palazzi and the domes of Santa Maria della Salute beyond | Una gondola sul Canal Grande a Venezia, con i palazzi e le cupole di Santa Maria della Salute sullo sfondo |
 | `naples-service-area-vesuvius` | The Bay of Naples with boats in the harbour and Mount Vesuvius on the horizon | Il Golfo di Napoli con le barche nel porto e il Vesuvio all’orizzonte |
-| `amalfi-coast-service-area-positano` | Positano’s pastel houses stepping down the cliff to the sea on the Amalfi Coast. | Le case color pastello di Positano che scendono a gradoni verso il mare, in Costiera Amalfitana. |
-| `lake-como-service-area-bellagio` | The lakefront at Bellagio on Lake Como, with villas and mountains across the water. | Il lungolago di Bellagio sul Lago di Como, con ville e montagne sull’altra sponda. |
+| `amalfi-coast-service-area-positano` | Colourful houses of Positano stacked on the cliffs above the sea on the Amalfi Coast | Le case colorate di Positano arroccate sulla scogliera sopra il mare in Costiera Amalfitana |
+| `lake-como-service-area-bellagio` | The lakeside village of Bellagio on Lake Como with mountains behind | Il borgo di Bellagio sulla riva del Lago di Como con le montagne sullo sfondo |
 | `pisa-service-area-leaning-tower` | The Leaning Tower and the cathedral on Piazza dei Miracoli in Pisa | La Torre Pendente e il Duomo in Piazza dei Miracoli a Pisa |
-| `bologna-service-area-two-towers` | Bologna’s Two Towers rising above red-roofed medieval streets. | Le Due Torri di Bologna che svettano sopra le vie medievali dai tetti rossi. |
-| `verona-service-area-arena` | The Roman Arena on Piazza Bra in Verona on a sunny afternoon. | L’Arena romana in piazza Bra a Verona, in un pomeriggio di sole. |
-| `mercedes-s-class-chauffeur-car` | A black Mercedes-Benz S-Class saloon, seen from the front three-quarter angle. | Una berlina Mercedes-Benz Classe S nera, vista di tre quarti dal davanti. |
-| `mercedes-e-class-chauffeur-car` | A black Mercedes-Benz E-Class saloon, seen from the front three-quarter angle. | Una berlina Mercedes-Benz Classe E nera, vista di tre quarti dal davanti. |
-| `bmw-5-series-chauffeur-car` | A black BMW 5 Series saloon, seen from the front three-quarter angle. | Una berlina BMW Serie 5 nera, vista di tre quarti dal davanti. |
-| `bmw-7-series-chauffeur-car` | A black BMW 7 Series saloon, seen from the front three-quarter angle. | Una berlina BMW Serie 7 nera, vista di tre quarti dal davanti. |
-| `mercedes-v-class-chauffeur-car` | A black Mercedes-Benz V-Class van with its sliding door open, showing the leather passenger seats. | Un van Mercedes-Benz Classe V nero con la porta scorrevole aperta, che lascia vedere i sedili in pelle. |
+| `bologna-service-area-two-towers` | The Two Towers, Asinelli and Garisenda, rising above the red rooftops of Bologna | Le Due Torri, Asinelli e Garisenda, che svettano sopra i tetti rossi di Bologna |
+| `verona-service-area-arena` | The Roman Arena in Piazza Bra, Verona, in warm evening light | L’Arena romana in Piazza Bra a Verona, nella calda luce della sera |
+| `mercedes-s-class-chauffeur-car` | Black Mercedes S-Class luxury sedan for first-class chauffeur service in Italy | Mercedes Classe S nera, berlina di lusso per servizio con autista di prima classe in Italia |
+| `mercedes-e-class-chauffeur-car` | Black Mercedes E-Class executive sedan for private chauffeur transfers in Italy | Mercedes Classe E nera, berlina executive per transfer privati con autista in Italia |
+| `bmw-5-series-chauffeur-car` | Black BMW 5 Series business sedan for private chauffeur transfers in Italy | BMW Serie 5 nera, berlina business per transfer privati con autista in Italia |
+| `bmw-7-series-chauffeur-car` | Black BMW 7 Series luxury sedan for private chauffeur service in Italy | BMW Serie 7 nera, berlina di lusso per servizio privato con autista in Italia |
+| `mercedes-v-class-chauffeur-car` | Black Mercedes V-Class luxury van for group and family transfers in Italy | Mercedes Classe V nera, van di lusso per transfer di gruppi e famiglie in Italia |
 
 ## Pending photos (homepage attractions)
 
@@ -67,7 +67,7 @@ The others:
 | `venice-st-marks-square` | St Mark’s Basilica and the Campanile across St Mark’s Square in Venice in early morning light | La Basilica di San Marco e il Campanile in Piazza San Marco a Venezia, nella luce del primo mattino |
 | `capri-faraglioni` | The three Faraglioni rocks rising from the clear blue sea off the coast of Capri | I tre Faraglioni che emergono dal mare azzurro al largo di Capri |
 | `pompeii-ruins-vesuvius` | The columns of the Forum at Pompeii with Mount Vesuvius on the horizon | Le colonne del Foro di Pompei con il Vesuvio all’orizzonte |
-| `rome-vatican-museums-staircase` | The double spiral staircase of the Vatican Museums, seen from above. | La scala elicoidale a doppia spirale dei Musei Vaticani, vista dall’alto. |
+| `rome-vatican-museums-staircase` | The spiral staircase of the Vatican Museums with its ornate bronze balustrade, seen from above | La scala elicoidale dei Musei Vaticani con la balaustra in bronzo decorata, vista dall’alto |
 
 ## Pending photos (Rome page: fleet, destinations, hotels)
 
@@ -76,7 +76,7 @@ Each photo must match its row (or the row is updated with it). File name = key.
 | Key | English | Italiano |
 |---|---|---|
 | `rome-st-peters-basilica-vatican` | St. Peter’s Basilica and its dome seen across St. Peter’s Square in Vatican City. | La Basilica di San Pietro e la cupola viste da Piazza San Pietro, nella Città del Vaticano. |
-| `rome-trevi-fountain` | The Trevi Fountain in Rome, with Neptune at the centre of the Baroque façade. | La Fontana di Trevi a Roma, con Nettuno al centro della facciata barocca. |
+| `rome-trevi-fountain` | The Trevi Fountain in Rome with its marble statues and turquoise water | La Fontana di Trevi a Roma con le sue statue di marmo e l’acqua turchese |
 | `rome-pantheon` | The portico and columns of the Pantheon on Piazza della Rotonda in Rome. | Il pronao e le colonne del Pantheon su Piazza della Rotonda a Roma. |
 | `rome-spanish-steps` | The Spanish Steps climbing to the Trinità dei Monti church in Rome. | La scalinata di Piazza di Spagna che sale alla chiesa di Trinità dei Monti a Roma. |
 | `rome-roman-forum` | Columns and ruins of the Roman Forum below the Palatine Hill in Rome. | Colonne e rovine del Foro Romano ai piedi del Palatino, a Roma. |

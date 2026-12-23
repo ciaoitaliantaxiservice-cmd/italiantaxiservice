@@ -63,19 +63,21 @@ export const serviceAreas: ServiceArea[] = [
     photo: 'naples-service-area-vesuvius',
     focus: '71% 50%',
   },
-  // PLACEHOLDER(IMG:city-amalfi-coast)
   {
     id: 'amalfi-coast',
     slug: { en: 'amalfi-coast', it: 'costiera-amalfitana' },
     name: { en: 'Amalfi Coast', it: 'Costiera Amalfitana' },
     altKey: 'amalfi-coast-service-area-positano',
+    photo: 'amalfi-coast-service-area-positano',
+    focus: '81% 50%',
   },
-  // PLACEHOLDER(IMG:city-lake-como)
   {
     id: 'lake-como',
     slug: { en: 'lake-como', it: 'lago-di-como' },
     name: { en: 'Lake Como', it: 'Lago di Como' },
     altKey: 'lake-como-service-area-bellagio',
+    photo: 'lake-como-service-area-bellagio',
+    focus: '78% 50%',
   },
   {
     id: 'pisa',
@@ -85,19 +87,21 @@ export const serviceAreas: ServiceArea[] = [
     photo: 'pisa-service-area-leaning-tower',
     focus: '78% 50%',
   },
-  // PLACEHOLDER(IMG:city-bologna)
   {
     id: 'bologna',
     slug: { en: 'bologna', it: 'bologna' },
     name: { en: 'Bologna', it: 'Bologna' },
     altKey: 'bologna-service-area-two-towers',
+    photo: 'bologna-service-area-two-towers',
+    focus: '77% 50%',
   },
-  // PLACEHOLDER(IMG:city-verona)
   {
     id: 'verona',
     slug: { en: 'verona', it: 'verona' },
     name: { en: 'Verona', it: 'Verona' },
     altKey: 'verona-service-area-arena',
+    photo: 'verona-service-area-arena',
+    focus: '55% 50%',
   },
 ];
 

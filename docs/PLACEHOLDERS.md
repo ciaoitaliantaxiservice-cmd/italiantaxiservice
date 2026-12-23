@@ -25,10 +25,6 @@ Pages: `/en/` and `/it/`.
 | stat-1 | TEXT | Number of cities and areas served, e.g. "10+" | `home.areas.stats` in `src/data/content/en.ts` and `it.ts` | open |
 | stat-2 | TEXT | Number of airports covered | same | open |
 | stat-3 | TEXT | Years of service | same | open |
-| city-amalfi-coast | IMG | Positano on the Amalfi Coast | `photo` in `src/data/service-areas.ts` | open |
-| city-lake-como | IMG | Bellagio lakefront on Lake Como | same | open |
-| city-bologna | IMG | Bologna’s Two Towers | same | open |
-| city-verona | IMG | The Arena, Piazza Bra | same | open |
 
 **City photo spec:** portrait 4:5 crop (at least 960×1200), WebP, with the
 subject centred, because a dark overlay and the city name sit over the middle.
@@ -44,8 +40,6 @@ alt text: `content/image-alt-text.md`, "Pending photos (homepage attractions)".
 
 | ID | Type | What's needed | Where to fill it | Status |
 |---|---|---|---|---|
-| home-attr-trevi | IMG | The Trevi Fountain, Rome | `photo` in `src/data/attractions.ts` | open |
-| home-attr-vatican-museums | IMG | The Vatican Museums | same | open |
 | home-attr-capri-rating | VERIFY | Google Maps rating and review count of the place itself (the figure supplied, 3.9 from 100 reviews, is a boat tour’s rating) | `rating`, `reviews` in `src/data/attractions.ts` | open |
 | home-attr-uffizi-rating | VERIFY | Google Maps rating and review count of the Uffizi Gallery (the figure supplied, 4.0 from 48, is a guided tour’s) | same | open |
 | home-attr-pompeii-rating | VERIFY | Google Maps rating and review count of the Pompeii archaeological park (the figure supplied, 4.8 from 1.7K, is a day tour’s) | same | open |
@@ -63,7 +57,6 @@ are never added to the JSON-LD.
 
 | ID | Type | What's needed | Status |
 |---|---|---|---|
-| vehicle-e-class, vehicle-5-series, vehicle-s-class, vehicle-7-series, vehicle-v-class | IMG | Photo of each car | open |
 | e-class-pax, 5-series-pax, s-class-pax, 7-series-pax, v-class-pax | VEHICLE | Maximum passengers per car | open |
 | e-class-bags, 5-series-bags, s-class-bags, 7-series-bags, v-class-bags | VEHICLE | Large suitcases per car | open |
 | e-class-from, 5-series-from, s-class-from, 7-series-from, v-class-from | PRICE | One-way "from" price, EUR | open |
@@ -88,7 +81,7 @@ Facts and copy live in `src/data/rome.ts`; each slot there has a
 | loc-rome-fco-from, loc-rome-cia-from, loc-rome-civitavecchia-from, loc-rome-termini-from | PRICE | Fixed fare to central Rome, sedan | open |
 | loc-rome-route-{florence, naples, amalfi-coast, positano, pisa, siena, orvieto, tivoli, civitavecchia}-from | PRICE | One-way "from" price per route, sedan | open |
 | loc-rome-video | IMG | Intro video for "Why riders choose us", 16:9 | open |
-| loc-rome-dest-{vatican, trevi, pantheon, spanish-steps, forum, trastevere, villa-borghese} | IMG | Destination photos, 4:3, at least 960×720, WebP (the Colosseum card uses the existing photo) | open |
+| loc-rome-dest-{vatican, pantheon, spanish-steps, forum, trastevere, villa-borghese} | IMG | Destination photos, 4:3, at least 960×720, WebP (the Colosseum card uses the existing photo) | open |
 | loc-rome-hotel-{hassler, de-russie, eden, st-regis, cavalieri, artemide} | IMG | Hotel photos you have the right to use, 4:3 | open |
 | loc-rome-hotels | VERIFY | Confirm the hotel list and star ratings (no partnership is claimed) | open |
 | loc-rome-faq-waiting | DATA | Free waiting time at the airports, in minutes | open |

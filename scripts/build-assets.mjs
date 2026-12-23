@@ -29,6 +29,9 @@ const WIDTHS = {
   home: [480, 640, 840, 1024, 1260, 1536],
   about: [840, 1024, 1260, 1536],
   locations: [360, 480, 720, 960, 1280],
+  // The five cars, shared by every fleet section (120px thumbs to the 640px
+  // homepage stage, at 2x).
+  fleet: [240, 360, 480, 640, 840, 1260],
 };
 const QUALITY = 80;
 

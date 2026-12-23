@@ -353,6 +353,10 @@ typography rather than an icon.
 | Home attractions: Pompeii | Forum columns and Vesuvius | `src/assets/home/pompeii-ruins-vesuvius.webp` |
 | Home city cards: Rome, Milan, Florence, Naples | Colosseum; Duomo; rooftops and dome; bay and Vesuvius | `src/assets/home/{rome,milan,florence,naples}-service-area-*.webp` |
 | Home city card: Venice (also Venice page, Grand Canal) | gondola, Salute behind | `src/assets/home/venice-service-area-grand-canal.webp` |
+| Home attractions: Trevi Fountain (also Rome page, Trevi) | fountain and façade | `src/assets/home/rome-trevi-fountain.webp` |
+| Home attractions: Vatican Museums | spiral staircase from above | `src/assets/home/rome-vatican-museums-staircase.webp` |
+| Home city cards: Amalfi Coast, Lake Como, Bologna, Verona | Positano; Bellagio; Two Towers; Arena | `src/assets/home/{amalfi-coast,lake-como,bologna,verona}-service-area-*.webp` |
+| Fleet, every page (`photo` in `src/data/fleet.ts`) | the five cars, front three-quarter | `src/assets/fleet/{mercedes-e-class,bmw-5-series,mercedes-s-class,bmw-7-series,mercedes-v-class}-chauffeur-car.webp` |
 
 Since v1.3 every source photo is WebP (converted from the 2.3–3.0 MB PNGs at
 quality 90, now 200–510 KB each) with a descriptive, keyword-bearing file name.
