@@ -32,6 +32,9 @@ const WIDTHS = {
   // The five cars, shared by every fleet section (120px thumbs to the 640px
   // homepage stage, at 2x).
   fleet: [240, 360, 480, 640, 840, 1260],
+  // Rome page destination and hotel carousels: 4:3 cards, 72vw on phones to
+  // about 300px on desktop, at up to 3x.
+  rome: [360, 480, 720, 960, 1280],
 };
 const QUALITY = 80;
 

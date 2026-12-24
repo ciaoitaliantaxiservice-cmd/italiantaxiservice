@@ -81,15 +81,14 @@ Facts and copy live in `src/data/rome.ts`; each slot there has a
 | loc-rome-fco-from, loc-rome-cia-from, loc-rome-civitavecchia-from, loc-rome-termini-from | PRICE | Fixed fare to central Rome, sedan | open |
 | loc-rome-route-{florence, naples, amalfi-coast, positano, pisa, siena, orvieto, tivoli, civitavecchia}-from | PRICE | One-way "from" price per route, sedan | open |
 | loc-rome-video | IMG | Intro video for "Why riders choose us", 16:9 | open |
-| loc-rome-dest-{vatican, pantheon, spanish-steps, forum, trastevere, villa-borghese} | IMG | Destination photos, 4:3, at least 960×720, WebP (the Colosseum card uses the existing photo) | open |
-| loc-rome-hotel-{hassler, de-russie, eden, st-regis, cavalieri, artemide} | IMG | Hotel photos you have the right to use, 4:3 | open |
 | loc-rome-hotels | VERIFY | Confirm the hotel list and star ratings (no partnership is claimed) | open |
 | loc-rome-faq-waiting | DATA | Free waiting time at the airports, in minutes | open |
 | loc-rome-faq-payment | TEXT | Accepted payment methods and deposit policy | open |
 | loc-rome-faq-cancellation | TEXT | Cancellation window and terms | open |
 
-Alt text for every pending photo is already in `content/image-alt-text.md`
-(section "Pending photos (Rome page…)"); the file name is the row key.
+The video's note is in `RomeBody.tsx` (`loc-rome-video`). The destination
+and hotel photos are in `src/assets/rome/`, with alt text in
+`content/image-alt-text.md` (section "Rome page photos").
 
 ## Contact page: `/en/contact/` and `/it/contatti/`
 

@@ -41,6 +41,9 @@ function bookHref(params: Record<string, string>): string {
   return `?${new URLSearchParams(params).toString()}#quote-form`;
 }
 
+/** 4:3 cards in the destination and hotel carousels (.areas__track). */
+const CARD_SIZES = '(min-width: 64rem) 300px, (min-width: 40rem) 40vw, 72vw';
+
 export default function RomeBody({ lang }: { lang: Lang }) {
   const c = romeCopy[lang];
   const romeName = lang === 'en' ? 'Rome' : 'Roma';
@@ -393,11 +396,12 @@ export default function RomeBody({ lang }: { lang: Lang }) {
                         <Picture
                           name={d.photo}
                           alt={alt}
-                          sizes="(min-width: 64rem) 300px, (min-width: 40rem) 40vw, 72vw"
+                          title={d.name[lang]}
+                          sizes={CARD_SIZES}
                           loading="lazy"
+                          style={d.focus ? { objectPosition: d.focus } : undefined}
                         />
                       ) : (
-                        // PLACEHOLDER(IMG:loc-rome-dest-{id})
                         <ImagePlaceholder id={`${ROME_ID}-dest-${d.id}`} note={d.name.en} />
                       )}
                     </span>
@@ -441,13 +445,20 @@ export default function RomeBody({ lang }: { lang: Lang }) {
             data-placeholder={`VERIFY:${ROME_ID}-hotels`}
           >
             {romeHotels.map((h) => {
-              altFor(h.altKey, lang); // the row must exist before the photo does
+              // Generic photo, not the property: alt and title describe the scene.
+              const alt = altFor(h.altKey, lang);
               const dropoff = `${h.name}, ${h.area[lang]}, ${romeName}`;
               return (
                 <li className="rcard hotel-card" key={h.id}>
                   <div className="rcard__media">
-                    {/* PLACEHOLDER(IMG:loc-rome-hotel-{id}) */}
-                    <ImagePlaceholder id={`${ROME_ID}-hotel-${h.id}`} note={h.name} />
+                    <Picture
+                      name={h.altKey}
+                      alt={alt}
+                      title={alt}
+                      sizes={CARD_SIZES}
+                      loading="lazy"
+                      style={h.focus ? { objectPosition: h.focus } : undefined}
+                    />
                   </div>
                   <div className="rcard__body">
                     <p className="hotel-card__type">

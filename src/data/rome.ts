@@ -136,8 +136,8 @@ export const romeNearby: NearbyCity[] = [
 
 // ---------------------------------------------------------------------------
 // Top destinations in Rome. No pages yet, so href="#": see TODO-LINKS.md.
-// Photos: PLACEHOLDER(IMG:loc-rome-dest-{id}), except the Colosseum, which
-// uses the existing photo.
+// Photos: src/assets/rome/ (the Colosseum and Trevi reuse existing photos).
+// `focus` sets object-position for the 4:3 crop of the 16:9 source.
 
 export interface Destination {
   id: string;
@@ -147,6 +147,7 @@ export interface Destination {
   altKey: string;
   /** Existing photo in src/assets (by file name), if there is one. */
   photo?: string;
+  focus?: string;
 }
 
 export const romeDestinations: Destination[] = [
@@ -168,6 +169,7 @@ export const romeDestinations: Destination[] = [
       it: 'La cupola di Michelangelo e la Cappella Sistina, nello Stato più piccolo del mondo.',
     },
     altKey: 'rome-st-peters-basilica-vatican',
+    photo: 'rome-st-peters-basilica-vatican',
   },
   {
     id: 'trevi',
@@ -187,6 +189,8 @@ export const romeDestinations: Destination[] = [
       it: 'Un tempio di quasi 2.000 anni, sotto la più grande cupola in calcestruzzo non armato.',
     },
     altKey: 'rome-pantheon',
+    photo: 'rome-pantheon',
+    focus: '35% 50%',
   },
   {
     id: 'spanish-steps',
@@ -196,6 +200,7 @@ export const romeDestinations: Destination[] = [
       it: 'La scalinata settecentesca che sale a Trinità dei Monti.',
     },
     altKey: 'rome-spanish-steps',
+    photo: 'rome-spanish-steps',
   },
   {
     id: 'forum',
@@ -205,6 +210,8 @@ export const romeDestinations: Destination[] = [
       it: 'Il cuore politico della Roma antica, ai piedi del Palatino.',
     },
     altKey: 'rome-roman-forum',
+    photo: 'rome-roman-forum',
+    focus: '40% 50%',
   },
   {
     id: 'trastevere',
@@ -214,6 +221,7 @@ export const romeDestinations: Destination[] = [
       it: 'Vicoli acciottolati, trattorie coperte d’edera e le serate più vivaci della città.',
     },
     altKey: 'rome-trastevere',
+    photo: 'rome-trastevere',
   },
   {
     id: 'villa-borghese',
@@ -223,29 +231,34 @@ export const romeDestinations: Destination[] = [
       it: 'Il grande parco nel cuore di Roma, con la Galleria Borghese.',
     },
     altKey: 'rome-villa-borghese',
+    photo: 'rome-villa-borghese',
+    focus: '60% 50%',
   },
 ];
 
 // ---------------------------------------------------------------------------
 // Hotels we are often asked to drive to. Listed for convenience only: no
 // partnership is implied. Star ratings to confirm:
-// PLACEHOLDER(VERIFY:loc-rome-hotels). Photos: PLACEHOLDER(IMG:loc-rome-hotel-{id}).
+// PLACEHOLDER(VERIFY:loc-rome-hotels). Photos are generic luxury-hotel scenes,
+// not the listed property, so their alt text and title never name the hotel.
 
 export interface Hotel {
   id: string;
   name: string;
   area: L;
   stars: 4 | 5;
+  /** Alt-text key, and the photo's file name in src/assets/rome/. */
   altKey: string;
+  focus?: string;
 }
 
 export const romeHotels: Hotel[] = [
-  { id: 'hassler', name: 'Hotel Hassler Roma', area: { en: 'Spanish Steps', it: 'Trinità dei Monti' }, stars: 5, altKey: 'rome-hotel-hassler' },
-  { id: 'de-russie', name: 'Hotel de Russie', area: { en: 'Piazza del Popolo', it: 'Piazza del Popolo' }, stars: 5, altKey: 'rome-hotel-de-russie' },
-  { id: 'eden', name: 'Hotel Eden', area: { en: 'Via Veneto', it: 'Via Veneto' }, stars: 5, altKey: 'rome-hotel-eden' },
-  { id: 'st-regis', name: 'The St. Regis Rome', area: { en: 'Piazza della Repubblica', it: 'Piazza della Repubblica' }, stars: 5, altKey: 'rome-hotel-st-regis' },
-  { id: 'cavalieri', name: 'Rome Cavalieri', area: { en: 'Monte Mario', it: 'Monte Mario' }, stars: 5, altKey: 'rome-hotel-cavalieri' },
-  { id: 'artemide', name: 'Hotel Artemide', area: { en: 'Via Nazionale', it: 'Via Nazionale' }, stars: 4, altKey: 'rome-hotel-artemide' },
+  { id: 'hassler', name: 'Hotel Hassler Roma', area: { en: 'Spanish Steps', it: 'Trinità dei Monti' }, stars: 5, altKey: 'rome-hotel-luxury-spanish-steps' },
+  { id: 'de-russie', name: 'Hotel de Russie', area: { en: 'Piazza del Popolo', it: 'Piazza del Popolo' }, stars: 5, altKey: 'rome-hotel-luxury-garden-courtyard' },
+  { id: 'eden', name: 'Hotel Eden', area: { en: 'Via Veneto', it: 'Via Veneto' }, stars: 5, altKey: 'rome-hotel-luxury-facade-via-veneto', focus: '55% 50%' },
+  { id: 'st-regis', name: 'The St. Regis Rome', area: { en: 'Piazza della Repubblica', it: 'Piazza della Repubblica' }, stars: 5, altKey: 'rome-hotel-luxury-entrance-grand' },
+  { id: 'cavalieri', name: 'Rome Cavalieri', area: { en: 'Monte Mario', it: 'Monte Mario' }, stars: 5, altKey: 'rome-hotel-luxury-entrance-dome-view', focus: '15% 50%' },
+  { id: 'artemide', name: 'Hotel Artemide', area: { en: 'Via Nazionale', it: 'Via Nazionale' }, stars: 4, altKey: 'rome-hotel-luxury-facade-city-street' },
 ];
 
 // ---------------------------------------------------------------------------

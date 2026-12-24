@@ -357,6 +357,8 @@ typography rather than an icon.
 | Home attractions: Vatican Museums | spiral staircase from above | `src/assets/home/rome-vatican-museums-staircase.webp` |
 | Home city cards: Amalfi Coast, Lake Como, Bologna, Verona | Positano; Bellagio; Two Towers; Arena | `src/assets/home/{amalfi-coast,lake-como,bologna,verona}-service-area-*.webp` |
 | Fleet, every page (`photo` in `src/data/fleet.ts`) | the five cars, front three-quarter | `src/assets/fleet/{mercedes-e-class,bmw-5-series,mercedes-s-class,bmw-7-series,mercedes-v-class}-chauffeur-car.webp` |
+| Rome page destinations: Vatican, Pantheon, Spanish Steps, Forum, Trastevere, Villa Borghese | St Peter's; portico and obelisk; the steps at golden hour; Temple of Saturn and Colosseum; trattoria lane; lake temple | `src/assets/rome/rome-{st-peters-basilica-vatican,pantheon,spanish-steps,roman-forum,trastevere,villa-borghese}.webp` |
+| Rome page hotels (`altKey` in `src/data/rome.ts`) | generic luxury-hotel scenes, not the listed properties | `src/assets/rome/rome-hotel-luxury-*.webp` |
 
 Since v1.3 every source photo is WebP (converted from the 2.3–3.0 MB PNGs at
 quality 90, now 200–510 KB each) with a descriptive, keyword-bearing file name.

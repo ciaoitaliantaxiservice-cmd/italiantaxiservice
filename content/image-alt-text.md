@@ -69,25 +69,28 @@ The others:
 | `pompeii-ruins-vesuvius` | The columns of the Forum at Pompeii with Mount Vesuvius on the horizon | Le colonne del Foro di Pompei con il Vesuvio all’orizzonte |
 | `rome-vatican-museums-staircase` | The spiral staircase of the Vatican Museums with its ornate bronze balustrade, seen from above | La scala elicoidale dei Musei Vaticani con la balaustra in bronzo decorata, vista dall’alto |
 
-## Pending photos (Rome page: fleet, destinations, hotels)
+## Rome page photos (destinations, hotels)
 
-Each photo must match its row (or the row is updated with it). File name = key.
+Sources in `src/assets/rome/`; Trevi reuses the homepage photo. The hotel
+photos are generic luxury-hotel scenes, not the listed properties, so their
+alt text describes the scene and never names the hotel (the name stays in the
+card heading).
 
 | Key | English | Italiano |
 |---|---|---|
-| `rome-st-peters-basilica-vatican` | St. Peter’s Basilica and its dome seen across St. Peter’s Square in Vatican City. | La Basilica di San Pietro e la cupola viste da Piazza San Pietro, nella Città del Vaticano. |
+| `rome-st-peters-basilica-vatican` | St. Peter’s Basilica and its dome seen across St. Peter’s Square in Vatican City | La Basilica di San Pietro e la sua cupola viste da Piazza San Pietro, nella Città del Vaticano |
 | `rome-trevi-fountain` | The Trevi Fountain in Rome with its marble statues and turquoise water | La Fontana di Trevi a Roma con le sue statue di marmo e l’acqua turchese |
-| `rome-pantheon` | The portico and columns of the Pantheon on Piazza della Rotonda in Rome. | Il pronao e le colonne del Pantheon su Piazza della Rotonda a Roma. |
-| `rome-spanish-steps` | The Spanish Steps climbing to the Trinità dei Monti church in Rome. | La scalinata di Piazza di Spagna che sale alla chiesa di Trinità dei Monti a Roma. |
-| `rome-roman-forum` | Columns and ruins of the Roman Forum below the Palatine Hill in Rome. | Colonne e rovine del Foro Romano ai piedi del Palatino, a Roma. |
-| `rome-trastevere` | An ivy-covered lane with trattoria tables in Trastevere, Rome. | Un vicolo coperto d’edera con i tavoli di una trattoria a Trastevere, Roma. |
-| `rome-villa-borghese` | Tree-lined paths and the lake temple in the Villa Borghese park in Rome. | Viali alberati e il tempietto sul lago nel parco di Villa Borghese a Roma. |
-| `rome-hotel-hassler` | The entrance of Hotel Hassler Roma at the top of the Spanish Steps. | L’ingresso dell’Hotel Hassler Roma in cima a Trinità dei Monti. |
-| `rome-hotel-de-russie` | The garden courtyard of Hotel de Russie near Piazza del Popolo in Rome. | Il giardino interno dell’Hotel de Russie vicino a Piazza del Popolo a Roma. |
-| `rome-hotel-eden` | The façade of Hotel Eden near Via Veneto in Rome. | La facciata dell’Hotel Eden vicino a Via Veneto a Roma. |
-| `rome-hotel-st-regis` | The entrance of The St. Regis Rome near Piazza della Repubblica. | L’ingresso del St. Regis Rome vicino a Piazza della Repubblica. |
-| `rome-hotel-cavalieri` | Rome Cavalieri hotel on Monte Mario, with gardens in front. | L’hotel Rome Cavalieri su Monte Mario, con i giardini davanti. |
-| `rome-hotel-artemide` | The façade of Hotel Artemide on Via Nazionale in Rome. | La facciata dell’Hotel Artemide in Via Nazionale a Roma. |
+| `rome-pantheon` | The portico and columns of the Pantheon on Piazza della Rotonda in Rome | Il pronao e le colonne del Pantheon in Piazza della Rotonda a Roma |
+| `rome-spanish-steps` | The Spanish Steps climbing to the Trinità dei Monti church in Rome | La scalinata di Piazza di Spagna che sale alla chiesa di Trinità dei Monti a Roma |
+| `rome-roman-forum` | Columns and ruins of the Roman Forum below the Palatine Hill in Rome | Colonne e rovine del Foro Romano ai piedi del Palatino, a Roma |
+| `rome-trastevere` | An ivy-covered lane with trattoria tables in Trastevere, Rome | Un vicolo coperto d’edera con i tavoli di una trattoria a Trastevere, Roma |
+| `rome-villa-borghese` | Tree-lined paths and the lake temple in the Villa Borghese park in Rome | Viali alberati e il tempietto sul lago nel parco di Villa Borghese a Roma |
+| `rome-hotel-luxury-spanish-steps` | Elegant hotel entrance near the Spanish Steps in Rome | L’ingresso elegante di un hotel vicino a Piazza di Spagna, a Roma |
+| `rome-hotel-luxury-garden-courtyard` | Tranquil garden courtyard of a luxury hotel in Rome | Il tranquillo cortile con giardino di un hotel di lusso a Roma |
+| `rome-hotel-luxury-facade-via-veneto` | Classic hotel façade on a tree-lined Rome avenue | La facciata classica di un hotel su un viale alberato di Roma |
+| `rome-hotel-luxury-entrance-grand` | Grand luxury hotel entrance in central Rome | Il grande ingresso di un hotel di lusso nel centro di Roma |
+| `rome-hotel-luxury-entrance-dome-view` | Luxury hotel entrance with a glass canopy, a church dome on the Rome skyline in the distance | L’ingresso di un hotel di lusso con pensilina in vetro e, in lontananza, una cupola sul profilo di Roma |
+| `rome-hotel-luxury-facade-city-street` | Boutique luxury hotel façade on a central Rome street | La facciata di un hotel boutique di lusso in una via del centro di Roma |
 
 ## Pending photos (Milan page: destinations, hotels)
 
