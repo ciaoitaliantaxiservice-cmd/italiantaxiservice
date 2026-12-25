@@ -1,7 +1,7 @@
 import Icon from './Icon';
+import EmailButton from './EmailButton';
 import { routes, ui, type Lang } from '../data/i18n';
 import { t } from '../data/content';
-import { emailHref } from '../data/site.mjs';
 
 interface Props {
   lang: Lang;
@@ -11,7 +11,7 @@ interface Props {
   /** The red action: defaults to the Get a quote page's form. */
   quote?: { href: string; label: string };
   /** The email action: defaults to info@ with the usual label. */
-  email?: { href: string; label: string };
+  email?: { address?: string; label?: string };
 }
 
 export default function CtaBand({ lang, heading, body, quote, email }: Props) {
@@ -30,10 +30,7 @@ export default function CtaBand({ lang, heading, body, quote, email }: Props) {
             <Icon name="tag" />
             {quote?.label ?? l.getQuote}
           </a>
-          <a className="btn btn--on-dark btn--lg" href={email?.href ?? emailHref}>
-            <Icon name="mail" />
-            {email?.label ?? l.emailUs}
-          </a>
+          <EmailButton lang={lang} tone="dark" address={email?.address} label={email?.label} />
         </div>
       </div>
     </section>

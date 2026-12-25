@@ -34,11 +34,12 @@ import TabsScript from '../TabsScript';
 import Marked from '../Marked';
 import CityPageScript from '../CityPageScript';
 import { CoastRoad, KmStone, ContourDivider, SeasonWheel } from '../CoastMotifs';
-import { ImagePlaceholder, PricePlaceholder } from '../Placeholders';
+import { ImagePlaceholder } from '../Placeholders';
+import CapacityTable from '../CapacityTable';
 import { RouteMapFigure, RouteMapList } from './RouteMap';
 import { altFor } from '../../data/image-alt';
 import { routes, type Lang } from '../../data/i18n';
-import { bookingHref } from '../../data/site.mjs';
+import { site } from '../../data/site.mjs';
 import { cityById, cityPath } from '../../data/cities';
 import { fleet, type Vehicle } from '../../data/fleet';
 import { amalfiRouteMap } from '../../data/route-maps';
@@ -345,9 +346,8 @@ export default function AmalfiBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
               );
             })}
           </ul>
-          <p className="note ac-note">
-            <RichText text={c.cars.capacity} lang={lang} />
-          </p>
+          {/* Capacity per car: the shared table (src/data/fleet.ts). */}
+          <CapacityTable lang={lang} />
         </div>
       </section>
 
@@ -442,11 +442,6 @@ export default function AmalfiBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
                 </p>
                 <p className="ac-card__line">{t.line[lang]}</p>
                 <div className="ac-card__foot">
-                  <p className="price">
-                    <span>{c.trips.from}</span>{' '}
-                    {/* PLACEHOLDER(PRICE:loc-amalfi-trip-{id}) */}
-                    <PricePlaceholder id={`${AMALFI_ID}-trip-${t.id}`} note={`${t.name.en}, day trip from Amalfi`} />
-                  </p>
                   <a
                     className="btn btn--outline"
                     href={bookHref({ pickup: origin, dropoff: t.dropoff[lang] })}
@@ -797,7 +792,7 @@ export default function AmalfiBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
           heading={c.cta.heading}
           body={c.cta.body}
           quote={{ href: '#quote-form', label: c.cta.book }}
-          email={{ href: bookingHref, label: c.cta.email }}
+          email={{ address: site.emailBooking, label: c.cta.email }}
         />
       </div>
 

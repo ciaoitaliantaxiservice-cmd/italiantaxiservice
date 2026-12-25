@@ -40,8 +40,8 @@ export const FLORENCE_ID = 'loc-florence';
 export const FLORENCE_HERO_PHOTO = 'florence-private-driver-duomo';
 
 // ---------------------------------------------------------------------------
-// Airports, station and cruise port. Fares:
-// PLACEHOLDER(PRICE:loc-florence-{id}-sedan). Airport pages: TODO-LINKS.md.
+// Airports, station and cruise port. No prices: they are not shown (owner decision, 25 Dec 2026).
+// Airport pages: TODO-LINKS.md.
 
 export interface FlorenceGateway {
   id: string;
@@ -56,8 +56,6 @@ export interface FlorenceGateway {
   chips: Record<Lang, string[]>;
   /** What the "Book" button puts in the pickup field. */
   pickup: L;
-  /** Brief for the price placeholder (English, for the tooltip). */
-  priceNote: string;
 }
 
 export const florenceGateways: FlorenceGateway[] = [
@@ -73,7 +71,6 @@ export const florenceGateways: FlorenceGateway[] = [
     facts: { en: '6 km · ~20 min', it: '6 km · ~20 min' },
     chips: { en: ['Meet & greet', 'Flight tracking'], it: ['Accoglienza agli arrivi', 'Monitoraggio volo'] },
     pickup: { en: 'Florence Airport (FLR)', it: 'Aeroporto di Firenze (FLR)' },
-    priceNote: 'FLR to centre, E-Class',
   },
   {
     id: 'psa',
@@ -87,7 +84,6 @@ export const florenceGateways: FlorenceGateway[] = [
     facts: { en: '85 km · ~1 h 10', it: '85 km · ~1 h 10' },
     chips: { en: ['Meet & greet', 'Child seats on request'], it: ['Accoglienza agli arrivi', 'Seggiolini su richiesta'] },
     pickup: { en: 'Pisa Airport (PSA)', it: 'Aeroporto di Pisa (PSA)' },
-    priceNote: 'PSA to Florence, E-Class',
   },
   {
     id: 'blq',
@@ -101,7 +97,6 @@ export const florenceGateways: FlorenceGateway[] = [
     facts: { en: '105 km · ~1 h 20', it: '105 km · ~1 h 20' },
     chips: { en: ['Meet & greet'], it: ['Accoglienza agli arrivi'] },
     pickup: { en: 'Bologna Airport (BLQ)', it: 'Aeroporto di Bologna (BLQ)' },
-    priceNote: 'BLQ to Florence, E-Class',
   },
   {
     id: 'smn',
@@ -115,7 +110,6 @@ export const florenceGateways: FlorenceGateway[] = [
     facts: null,
     chips: { en: ['Platform meeting', 'Luggage help'], it: ['Accoglienza al binario', 'Aiuto con i bagagli'] },
     pickup: { en: 'Santa Maria Novella station (SMN)', it: 'Stazione Santa Maria Novella (SMN)' },
-    priceNote: 'SMN to hotel',
   },
   {
     id: 'livorno',
@@ -132,15 +126,13 @@ export const florenceGateways: FlorenceGateway[] = [
       it: ['Rientro in tempo per l’imbarco [[VERIFY:loc-florence-livorno-policy]]'],
     },
     pickup: { en: 'Livorno cruise port', it: 'Porto crociere di Livorno' },
-    priceNote: 'Livorno to Florence, E-Class',
   },
 ];
 
 // ---------------------------------------------------------------------------
 // Fleet: the shared premium fleet (src/data/fleet.ts). Florence adds its own
-// feature chips and "best for" line per car. Capacities stay the shared
-// [[VEHICLE:{id}-pax]] / [[VEHICLE:{id}-bags]] until confirmed. Prices:
-// PLACEHOLDER(PRICE:loc-florence-{id}-from).
+// feature chips and "best for" line per car. Capacities are the shared
+// figures in src/data/fleet.ts. No prices: they are not shown (owner decision, 25 Dec 2026).
 
 export const florenceFleetExtras: Record<string, { chips: Record<Lang, string[]>; bestFor: L }> = {
   'e-class': {
@@ -303,8 +295,8 @@ export const florenceDestinations: FlorenceDestination[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Day trips (driver waits) and one-way transfers. Prices:
-// PLACEHOLDER(PRICE:loc-florence-trip-{id}). Route pages: TODO-LINKS.md.
+// Day trips (driver waits) and one-way transfers. No prices: they are not shown (owner decision, 25 Dec 2026).
+// Route pages: TODO-LINKS.md.
 
 export interface FlorenceDayTrip {
   id: string;
@@ -548,7 +540,6 @@ const en = {
     eyebrow: 'Arrivals',
     heading: 'Florence airport transfers and station pickups',
     lead: 'Most visitors reach Florence through one of three airports or the main train station. We meet you at all of them.',
-    from: 'From',
     book: 'Book a pickup',
     more: 'See all [Florence airport transfer options](todo:florence-airport-page)',
   },
@@ -588,10 +579,7 @@ const en = {
     eyebrow: 'Fleet',
     heading: 'Our Florence fleet: Mercedes and BMW, nothing less',
     lead: 'Narrow lanes in the centre, motorways to the airports and country roads in Chianti. Each car is chosen for the trip.',
-    passengers: 'passengers',
-    bags: 'suitcases',
     bestFor: 'Best for',
-    from: 'From',
     book: 'Book this car',
   },
   destinations: {
@@ -607,7 +595,6 @@ const en = {
     tabTrips: 'Day trips',
     tabTransfers: 'One-way transfers',
     tripsNote: 'Driver waits while you explore',
-    from: 'From',
     bookTrip: 'Book this trip',
     bookRoute: 'Book this route',
     routePage: 'Route guide',
@@ -731,10 +718,9 @@ const en = {
     heading: 'Ready when you land in Florence',
     body: 'Send your flight, train or address and get a fixed price for your Florence transfer, airport pickup or Tuscany day trip.',
     book: 'Get my fixed price',
-    email: 'Email us',
+    email: 'Email Us',
   },
   /** Sticky phone bar on this page. */
-  bookNow: 'Book now',
 };
 
 export type FlorenceCopy = typeof en;
@@ -793,7 +779,6 @@ const it: FlorenceCopy = {
     eyebrow: 'Arrivi',
     heading: 'Transfer aeroporto a Firenze e accoglienza in stazione',
     lead: 'Quasi tutti arrivano a Firenze da uno dei tre aeroporti o dalla stazione centrale. Vi aspettiamo in ognuno di questi punti.',
-    from: 'Da',
     book: 'Prenotate il ritiro',
     more: 'Scoprite tutti i [transfer dall’aeroporto di Firenze](todo:florence-airport-page)',
   },
@@ -833,10 +818,7 @@ const it: FlorenceCopy = {
     eyebrow: 'Flotta',
     heading: 'La nostra flotta a Firenze: solo Mercedes e BMW',
     lead: 'Vicoli stretti in centro, autostrade per gli aeroporti e strade di campagna nel Chianti. Scegliamo l’auto giusta per ogni viaggio.',
-    passengers: 'passeggeri',
-    bags: 'valigie',
     bestFor: 'Ideale per',
-    from: 'Da',
     book: 'Prenotate quest’auto',
   },
   destinations: {
@@ -852,7 +834,6 @@ const it: FlorenceCopy = {
     tabTrips: 'Gite in giornata',
     tabTransfers: 'Transfer di sola andata',
     tripsNote: 'L’autista vi aspetta',
-    from: 'Da',
     bookTrip: 'Prenotate questa gita',
     bookRoute: 'Prenotate questa tratta',
     routePage: 'Guida alla tratta',
@@ -978,7 +959,6 @@ const it: FlorenceCopy = {
     book: 'Ricevete il prezzo fisso',
     email: 'Scriveteci',
   },
-  bookNow: 'Prenotate ora',
 };
 
 export const florenceCopy: Record<Lang, FlorenceCopy> = { en, it };

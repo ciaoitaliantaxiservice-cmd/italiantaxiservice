@@ -36,11 +36,11 @@ import Marked from '../Marked';
 import CityPageScript from '../CityPageScript';
 import MeetMapScript from '../MeetMapScript';
 import { VesuviusLine, PortIllustration } from '../BayMotifs';
-import { ImagePlaceholder, Marker, PricePlaceholder } from '../Placeholders';
+import { ImagePlaceholder, Marker } from '../Placeholders';
 import { RouteMapFigure, RouteMapList } from './RouteMap';
 import { altFor } from '../../data/image-alt';
 import { routes, type Lang } from '../../data/i18n';
-import { bookingHref } from '../../data/site.mjs';
+import { site } from '../../data/site.mjs';
 import { cityById, cityPath } from '../../data/cities';
 import { fleet } from '../../data/fleet';
 import { naplesRouteMap } from '../../data/route-maps';
@@ -278,11 +278,6 @@ export default function NaplesBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
                           ))}
                         </ul>
                         <div className="np-hub__foot">
-                          <p className="price">
-                            <span>{c.hubs.from}</span>{' '}
-                            {/* PLACEHOLDER(PRICE:loc-naples-{id}-sedan) */}
-                            <PricePlaceholder id={`${NAPLES_ID}-${h.id}-sedan`} note={h.priceNote} />
-                          </p>
                           <a
                             className="btn btn--outline"
                             href={bookHref({ pickup: h.pickup[lang] })}
@@ -378,6 +373,7 @@ export default function NaplesBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
                 <th scope="col">{c.fleet.cols.car}</th>
                 <th scope="col">{c.fleet.cols.pax}</th>
                 <th scope="col">{c.fleet.cols.bags}</th>
+                <th scope="col">{c.fleet.cols.hand}</th>
                 <th scope="col">{c.fleet.cols.best}</th>
                 <td />
               </tr>
@@ -385,6 +381,7 @@ export default function NaplesBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
             <tbody>
               {naplesFleet.map((row) => {
                 const v = fleet.find((f) => f.id === row.id)!;
+                const cap = v.capacity;
                 altFor(v.altKey, lang); // the row must exist before the photo does
                 return (
                   <tr key={row.id}>
@@ -402,14 +399,29 @@ export default function NaplesBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
                         <span className="np-fleet__tier">{v.tier[lang]}</span>
                       </div>
                     </th>
-                    <td data-label={c.fleet.cols.pax}>
-                      <Icon name="users" />
-                      {row.pax[lang]}
-                    </td>
-                    <td data-label={c.fleet.cols.bags}>
-                      <Icon name="luggage" />
-                      {row.bags[lang]}
-                    </td>
+                    {/* Capacity: the shared figures in src/data/fleet.ts. */}
+                    {cap ? (
+                      <>
+                        <td data-label={c.fleet.cols.pax}>
+                          <Icon name="users" />
+                          {cap.passengers.table[lang]}
+                        </td>
+                        <td data-label={c.fleet.cols.bags}>
+                          <Icon name="luggage" />
+                          {cap.suitcases[lang]}
+                        </td>
+                        <td data-label={c.fleet.cols.hand}>
+                          <Icon name="briefcase" />
+                          {cap.handBags.table[lang]}
+                        </td>
+                      </>
+                    ) : (
+                      <td colSpan={3} data-label={c.fleet.cols.pax}>
+                        <Icon name="users" />
+                        {/* PLACEHOLDER(VEHICLE:{id}-capacity) */}
+                        <Marker type="VEHICLE" id={`${v.id}-capacity`} note={v.name.en} />
+                      </td>
+                    )}
                     <td data-label={c.fleet.cols.best}>{row.bestFor[lang]}</td>
                     <td className="np-fleet__book">
                       <a
@@ -511,11 +523,6 @@ export default function NaplesBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
                 <p className={`np-badge np-badge--${t.length}`}>{t.length === 'half' ? c.trips.half : c.trips.full}</p>
                 <h3 className="np-step__name">{t.name[lang]}</h3>
                 <p className="np-step__line">{t.line[lang]}</p>
-                <p className="price np-step__price">
-                  <span>{c.trips.from}</span>{' '}
-                  {/* PLACEHOLDER(PRICE:loc-naples-trip-{id}) */}
-                  <PricePlaceholder id={`${NAPLES_ID}-trip-${t.id}`} note={`${t.name.en}, day trip`} />
-                </p>
                 <a
                   className="btn btn--outline np-step__book"
                   href={bookHref({ pickup: origin, dropoff: t.dropoff[lang] })}
@@ -940,7 +947,7 @@ export default function NaplesBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
         heading={c.cta.heading}
         body={c.cta.body}
         quote={{ href: '#quote-form', label: c.cta.book }}
-        email={{ href: bookingHref, label: c.cta.email }}
+        email={{ address: site.emailBooking, label: c.cta.email }}
       />
 
       <TabsScript />

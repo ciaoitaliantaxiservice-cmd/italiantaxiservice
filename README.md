@@ -755,7 +755,6 @@ grep -rn '\[\[' src/
 
 | Placeholder | File |
 |---|---|
-| `[[PRICE]]` ×6, `[[TARIFFA]]` ×6 — route tables | `content/en.ts`, `content/it.ts` |
 | `[[FOUNDER NAME]]` / `[[NOME DEL FONDATORE]]`, `[[NUMBER]]` / `[[NUMERO]]`, `[[CITIES]]` / `[[CITTÀ]]`, `[[REGIONS]]` / `[[REGIONI]]`, `[[YEAR]]` / `[[ANNO]]` | About story + trust table |
 | `[[OTHER LANGUAGES]]` / `[[ALTRE LINGUE]]`, `[[CITY, COUNTRY]]` / `[[CITTÀ, PAESE]]` | About trust table |
 | `[[INTERVAL]]` / `[[INTERVALLO]]`, `[[DESCRIBE THE VETTING STEPS YOU ACTUALLY PERFORM]]` / `[[DESCRIVERE LE VERIFICHE EFFETTIVAMENTE SVOLTE]]` | About — driver vetting |

@@ -27,13 +27,14 @@ import BookingForm from '../BookingForm';
 import RichText from '../RichText';
 import TabsScript from '../TabsScript';
 import Marked from '../Marked';
-import { ImagePlaceholder, Marker, PricePlaceholder } from '../Placeholders';
+import { ImagePlaceholder, Marker } from '../Placeholders';
 import { RouteMapFigure, RouteMapList } from './RouteMap';
 import { altFor } from '../../data/image-alt';
 import { routes, type Lang } from '../../data/i18n';
-import { bookingHref } from '../../data/site.mjs';
+import { site } from '../../data/site.mjs';
 import { cityById, cityPath } from '../../data/cities';
-import { fleet, vehiclePlaceholderIds, type Vehicle } from '../../data/fleet';
+import { fleet, vehiclePlaceholderIds, capacitySpecs, type Vehicle } from '../../data/fleet';
+import CapacityTable from '../CapacityTable';
 import { florenceRouteMap } from '../../data/route-maps';
 import type { Crumb } from '../../data/schema';
 import {
@@ -169,11 +170,6 @@ export default function FlorenceBody({ lang, crumbs }: { lang: Lang; crumbs: Cru
                   ))}
                 </ul>
                 <div className="fl-board__foot">
-                  <p className="price">
-                    <span>{c.airports.from}</span>{' '}
-                    {/* PLACEHOLDER(PRICE:loc-florence-{id}-sedan) */}
-                    <PricePlaceholder id={`${FLORENCE_ID}-${g.id}-sedan`} note={g.priceNote} />
-                  </p>
                   <a
                     className="btn btn--on-dark"
                     href={bookHref({ pickup: g.pickup[lang] })}
@@ -254,6 +250,7 @@ export default function FlorenceBody({ lang, crumbs }: { lang: Lang; crumbs: Cru
           <ul className="fl-cars">
             {cars.map((v) => {
               const ph = vehiclePlaceholderIds(v);
+              const specs = capacitySpecs(v, lang);
               const extra = florenceFleetExtras[v.id];
               altFor(v.altKey, lang); // the row must exist before the photo does
               return (
@@ -277,20 +274,23 @@ export default function FlorenceBody({ lang, crumbs }: { lang: Lang; crumbs: Cru
                     )}
                   </div>
                   <ul className="fl-car__chips">
-                    <li>
-                      <Icon name="users" />
-                      {/* PLACEHOLDER(VEHICLE:{id}-pax) */}
-                      <span>
-                        {v.passengers ?? <Marker type="VEHICLE" id={ph.pax} />} {c.fleet.passengers}
-                      </span>
-                    </li>
-                    <li>
-                      <Icon name="luggage" />
-                      {/* PLACEHOLDER(VEHICLE:{id}-bags) */}
-                      <span>
-                        {v.suitcases ?? <Marker type="VEHICLE" id={ph.bags} />} {c.fleet.bags}
-                      </span>
-                    </li>
+                    {specs ? (
+                      specs.map((spec) => (
+                        <li key={spec.icon}>
+                          <Icon name={spec.icon} />
+                          <span>
+                            <span className="visually-hidden">{`${spec.label}: `}</span>
+                            {spec.value}
+                          </span>
+                        </li>
+                      ))
+                    ) : (
+                      <li>
+                        <Icon name="users" />
+                        {/* PLACEHOLDER(VEHICLE:{id}-capacity) */}
+                        <Marker type="VEHICLE" id={ph.capacity} note={v.name.en} />
+                      </li>
+                    )}
                     {extra?.chips[lang].map((chip) => (
                       <li key={chip}>
                         <Icon name="check" />
@@ -301,11 +301,6 @@ export default function FlorenceBody({ lang, crumbs }: { lang: Lang; crumbs: Cru
                     ))}
                   </ul>
                   <div className="fl-car__foot">
-                    <p className="price">
-                      <span>{c.fleet.from}</span>{' '}
-                      {/* PLACEHOLDER(PRICE:loc-florence-{id}-from) */}
-                      <PricePlaceholder id={`${FLORENCE_ID}-${v.id}-from`} note={`${v.name.en}, Florence`} />
-                    </p>
                     <a
                       className="btn btn--outline"
                       href={bookHref({ vehicle: v.id })}
@@ -320,6 +315,7 @@ export default function FlorenceBody({ lang, crumbs }: { lang: Lang; crumbs: Cru
               );
             })}
           </ul>
+          <CapacityTable lang={lang} />
         </div>
       </section>
 
@@ -430,11 +426,6 @@ export default function FlorenceBody({ lang, crumbs }: { lang: Lang; crumbs: Cru
                       </div>
                     </dl>
                     <div className="fl-trip__foot">
-                      <p className="price">
-                        <span>{c.trips.from}</span>{' '}
-                        {/* PLACEHOLDER(PRICE:loc-florence-trip-{id}) */}
-                        <PricePlaceholder id={`${FLORENCE_ID}-trip-${t.id}`} note={`${t.name.en}, day trip`} />
-                      </p>
                       <a
                         className="text-link fl-link"
                         href={bookHref({ pickup: florence, dropoff: t.dropoff[lang] })}
@@ -736,7 +727,7 @@ export default function FlorenceBody({ lang, crumbs }: { lang: Lang; crumbs: Cru
         heading={c.cta.heading}
         body={c.cta.body}
         quote={{ href: '#quote-form', label: c.cta.book }}
-        email={{ href: bookingHref, label: c.cta.email }}
+        email={{ address: site.emailBooking, label: c.cta.email }}
       />
     </>
   );

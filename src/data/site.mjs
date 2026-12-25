@@ -65,3 +65,16 @@ export const site = {
 export const emailHref = `mailto:${site.emailInfo}`;
 /** Bookings (booking@). */
 export const bookingHref = `mailto:${site.emailBooking}`;
+
+/** Subject line prefilled by every "Email Us" button. */
+export const quoteSubject = { en: 'Transfer quote request', it: 'Richiesta preventivo transfer' };
+
+/**
+ * mailto: for an "Email Us" button, with the quote subject prefilled.
+ * `address` defaults to info@; the location pages' CTA bands pass booking@.
+ * @param {'en' | 'it'} lang
+ * @param {string} [address]
+ */
+export function emailQuoteHref(lang, address = site.emailInfo) {
+  return `mailto:${address}?subject=${encodeURIComponent(quoteSubject[lang])}`;
+}

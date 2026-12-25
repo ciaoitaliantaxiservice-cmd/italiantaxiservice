@@ -4,17 +4,24 @@
  * sections with one dark band (How a booking goes) and a closing CTA band.
  * Styles: src/styles/home.css, all scoped under .hp so no other page changes.
  *
- * Section grounds, top to bottom: sky→white hero, white trust strip, Bianco
+ * Section grounds, top to bottom: sky→white hero, white "We're growing"
+ * badges and feature cards, white trust strip, Bianco
  * attractions, white services, Notte steps band, Bianco routes, white
  * "Where we serve", Bianco fleet, white FAQ, green CTA band.
  *
- * The copy, headings, FAQ (mirrored in the FAQPage JSON-LD) and every
- * [[PLACEHOLDER]] are unchanged; new labels live in content/en.ts and it.ts
- * (home.instant, home.links).
+ * The copy, headings and FAQ (mirrored in the FAQPage JSON-LD) are
+ * unchanged; new labels live in content/en.ts and it.ts (home.instant,
+ * home.links, home.growing, home.features).
+ *
+ * v2 polish (25 Dec 2026): "We're growing" badges and feature cards under the
+ * quote card (they replace the hero's check pills), no prices anywhere
+ * (owner decision), Email Us pills, the "What's Included" lists and the
+ * capacity table in the fleet section.
  */
 import Icon from '../Icon';
 import Picture from '../Picture';
 import Tricolore from '../Tricolore';
+import EmailButton from '../EmailButton';
 import InstantQuote from '../InstantQuote';
 import HomeScript from '../HomeScript';
 import { RouteMotif, Swoosh } from '../HomeMotifs';
@@ -25,7 +32,6 @@ import { altFor } from '../../data/image-alt';
 import { t } from '../../data/content';
 import { meta } from '../../data/seo';
 import { routes, ui, type Lang } from '../../data/i18n';
-import { emailHref } from '../../data/site.mjs';
 
 const HERO_PHOTO = 'private-chauffeur-rome-airport-transfer';
 
@@ -44,24 +50,24 @@ export default function HomeBody({ lang }: { lang: Lang }) {
       ? {
           to: 'to',
           time: 'Typical time',
-          price: 'From',
           coverage: 'Across Italy',
           services: 'Services',
           how: 'How it works',
           routes: 'Routes',
           why: 'Why us',
           faq: 'FAQ',
+          features: 'What every booking includes',
         }
       : {
           to: 'a',
           time: 'Tempo indicativo',
-          price: 'Da',
           coverage: 'In tutta Italia',
           services: 'Servizi',
           how: 'Come funziona',
           routes: 'Tratte',
           why: 'Perché noi',
           faq: 'Domande',
+          features: 'Cosa comprende ogni prenotazione',
         };
 
   // The accent words of the H1 in green italics (the H1 text itself is unchanged).
@@ -81,17 +87,6 @@ export default function HomeBody({ lang }: { lang: Lang }) {
   const cut = c.heroLead.indexOf('. ');
   const leadFirst = cut < 0 ? c.heroLead : c.heroLead.slice(0, cut + 1);
   const leadRest = cut < 0 ? '' : c.heroLead.slice(cut + 1);
-
-  const pills = (className: string) => (
-    <ul className={`hp-pills ${className}`}>
-      {c.heroTrust.map((item) => (
-        <li key={item}>
-          <Icon name="check" />
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
 
   const quoteHref = `${routes.quote[lang]}#quote-form`;
 
@@ -116,12 +111,8 @@ export default function HomeBody({ lang }: { lang: Lang }) {
                 <Icon name="tag" />
                 {l.getQuote}
               </a>
-              <a className="btn btn--outline" href={emailHref}>
-                <Icon name="mail" />
-                {l.emailUs}
-              </a>
+              <EmailButton lang={lang} />
             </div>
-            {pills('hp-pills--hero')}
           </div>
         </div>
         <figure className="hp-hero__media">
@@ -142,7 +133,44 @@ export default function HomeBody({ lang }: { lang: Lang }) {
 
       {/* 2. Instant quote, floating over the hero's foot. */}
       <InstantQuote lang={lang} />
-      <div className="wrap">{pills('hp-pills--below')}</div>
+
+      {/* 2b. "We're growing": the owner's three figures, a light signal
+          rather than a stats band. Numbers count up once (HomeScript). */}
+      <div className="wrap hp-grow" data-reveal="">
+        <p className="hp-grow__lead">
+          <Icon name="trending-up" />
+          <span>{c.growing.lead}</span>
+        </p>
+        <ul className="hp-grow__list">
+          {c.growing.items.map((item) => (
+            <li className="hp-grow__badge" key={item.label}>
+              <span className="hp-grow__icon">
+                <Icon name={item.icon} />
+              </span>
+              <span className="hp-grow__num">
+                <span data-count={item.value} data-ms="800">
+                  {item.value}
+                </span>
+                {item.suffix}
+              </span>
+              <span className="hp-grow__label">{item.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* 2c. Feature cards: icon tile, title, one line. Swipeable on phones. */}
+      <ul className="wrap hp-feat" aria-label={labels.features}>
+        {c.features.map((f, i) => (
+          <li className={`hp-feat__card${i === 1 ? ' hp-feat__card--red' : ''}`} key={f.title}>
+            <span className="hp-feat__tile">
+              <Icon name={f.icon} />
+            </span>
+            <h3 className="hp-feat__title">{f.title}</h3>
+            <p className="hp-feat__body">{f.body}</p>
+          </li>
+        ))}
+      </ul>
 
       {/* 3. Trust strip. The eyebrow and h2 are kept for the outline and
           screen readers but hidden visually. */}
@@ -192,14 +220,21 @@ export default function HomeBody({ lang }: { lang: Lang }) {
                 </span>
                 <h3>{service.title}</h3>
                 <p>{service.body}</p>
-                <ul className="hp-checks">
-                  {service.points.map((point) => (
-                    <li key={point}>
-                      <Icon name="check" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="hp-incl">
+                  <p className="hp-incl__label" id={`incl-${i}`}>
+                    {k.included}
+                  </p>
+                  <ul className="hp-checks" aria-labelledby={`incl-${i}`}>
+                    {service.points.map((point, j) => (
+                      <li key={point} style={{ ['--j' as string]: j }}>
+                        <span className="hp-checks__tick">
+                          <Icon name="check" />
+                        </span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <a className="hp-link" href={quoteHref} data-iq-prefill="" data-trip={i === 2 ? 'hourly' : 'oneway'}>
                   {k.quoteFor}
                   <span className="visually-hidden">{`: ${service.title}`}</span>
@@ -245,9 +280,8 @@ export default function HomeBody({ lang }: { lang: Lang }) {
               {k.stickyQuote}
               <Icon name="arrow-right" />
             </a>
-            <a className="hp-how__email" href={emailHref}>
-              {k.orEmail}
-            </a>
+            <span className="hp-or">{k.or}</span>
+            <EmailButton lang={lang} tone="dark" />
           </div>
         </div>
       </section>
@@ -283,9 +317,6 @@ export default function HomeBody({ lang }: { lang: Lang }) {
                     {route.time}
                   </p>
                   <div className="hp-route__foot">
-                    <p className="hp-route__price">
-                      <span>{labels.price}</span> <span className="placeholder">{route.price}</span>
-                    </p>
                     <a
                       className="btn btn--outline hp-route__btn"
                       href={href}
@@ -321,10 +352,7 @@ export default function HomeBody({ lang }: { lang: Lang }) {
             <div className="hp-faq__card">
               <h3>{k.stillHeading}</h3>
               <p>{k.stillBody}</p>
-              <a className="btn btn--outline" href={emailHref}>
-                <Icon name="mail" />
-                {l.emailUs}
-              </a>
+              <EmailButton lang={lang} />
             </div>
           </div>
 
@@ -359,10 +387,7 @@ export default function HomeBody({ lang }: { lang: Lang }) {
               <Icon name="tag" />
               {k.stickyQuote}
             </a>
-            <a className="btn btn--on-dark btn--lg" href={emailHref}>
-              <Icon name="mail" />
-              {l.emailUs}
-            </a>
+            <EmailButton lang={lang} tone="dark" />
           </div>
         </div>
       </section>

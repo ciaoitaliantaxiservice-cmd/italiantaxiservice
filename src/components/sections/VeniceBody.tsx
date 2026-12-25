@@ -37,13 +37,14 @@ import Marked from '../Marked';
 import VeniceScript from '../VeniceScript';
 import MeetMapScript from '../MeetMapScript';
 import { WaveEdge, TideEyebrow, GlassPanel } from '../LagoonMotifs';
-import { ImagePlaceholder, Marker, PricePlaceholder } from '../Placeholders';
+import { ImagePlaceholder, Marker } from '../Placeholders';
 import { RouteMapFigure, RouteMapList } from './RouteMap';
 import { altFor } from '../../data/image-alt';
 import { routes, type Lang } from '../../data/i18n';
-import { bookingHref } from '../../data/site.mjs';
+import { site } from '../../data/site.mjs';
 import { cityById, cityPath } from '../../data/cities';
-import { fleet, vehiclePlaceholderIds, type Vehicle } from '../../data/fleet';
+import { fleet, vehiclePlaceholderIds, capacitySpecs, type Vehicle } from '../../data/fleet';
+import CapacityTable from '../CapacityTable';
 import { veniceRouteMap } from '../../data/route-maps';
 import type { Crumb } from '../../data/schema';
 import {
@@ -116,14 +117,6 @@ export default function VeniceBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
           </p>
           <p className="vn-stop__line">{r.line[lang]}</p>
           <div className="vn-stop__foot">
-            <p className="price">
-              <span>{c.trips.from}</span>{' '}
-              {/* PLACEHOLDER(PRICE:loc-venice-trip-{id}) */}
-              <PricePlaceholder
-                id={`${VENICE_ID}-trip-${r.id}`}
-                note={`${r.name.en}, ${kind === 'trip' ? 'day trip' : 'one way'}`}
-              />
-            </p>
             {kind === 'transfer' && (
               // TODO: link route page when created (listed in TODO-LINKS.md)
               <a className="vn-stop__guide" href="#">
@@ -293,11 +286,6 @@ export default function VeniceBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
                     ))}
                   </ul>
                   <div className="vn-ticket__foot">
-                    <p className="price">
-                      <span>{c.airports.from}</span>{' '}
-                      {/* PLACEHOLDER(PRICE:loc-venice-{id}-sedan) */}
-                      <PricePlaceholder id={`${VENICE_ID}-${g.id}-sedan`} note={g.priceNote} />
-                    </p>
                     <a
                       className="btn btn--outline"
                       href={bookHref({ pickup: g.pickup[lang] })}
@@ -351,6 +339,7 @@ export default function VeniceBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
             </div>
             {cars.map((v) => {
               const ph = vehiclePlaceholderIds(v);
+              const specs = capacitySpecs(v, lang);
               const extra = veniceFleetExtras[v.id];
               altFor(v.altKey, lang); // the row must exist before the photo does
               return (
@@ -379,20 +368,23 @@ export default function VeniceBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
                       </p>
                     )}
                     <ul className="vn-chips vn-chips--spec">
-                      <li>
-                        <Icon name="users" />
-                        {/* PLACEHOLDER(VEHICLE:{id}-pax) */}
-                        <span>
-                          {v.passengers ?? <Marker type="VEHICLE" id={ph.pax} />} {c.fleet.passengers}
-                        </span>
-                      </li>
-                      <li>
-                        <Icon name="luggage" />
-                        {/* PLACEHOLDER(VEHICLE:{id}-bags) */}
-                        <span>
-                          {v.suitcases ?? <Marker type="VEHICLE" id={ph.bags} />} {c.fleet.bags}
-                        </span>
-                      </li>
+                      {specs ? (
+                        specs.map((spec) => (
+                          <li key={spec.icon}>
+                            <Icon name={spec.icon} />
+                            <span>
+                              <span className="visually-hidden">{`${spec.label}: `}</span>
+                              {spec.value}
+                            </span>
+                          </li>
+                        ))
+                      ) : (
+                        <li>
+                          <Icon name="users" />
+                          {/* PLACEHOLDER(VEHICLE:{id}-capacity) */}
+                          <Marker type="VEHICLE" id={ph.capacity} note={v.name.en} />
+                        </li>
+                      )}
                       {extra?.chips[lang].map((chip) => (
                         <li key={chip}>
                           <Icon name="check" />
@@ -403,11 +395,6 @@ export default function VeniceBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
                       ))}
                     </ul>
                     <div className="vn-viewer__foot">
-                      <p className="price">
-                        <span>{c.fleet.from}</span>{' '}
-                        {/* PLACEHOLDER(PRICE:loc-venice-{id}-from) */}
-                        <PricePlaceholder id={`${VENICE_ID}-${v.id}-from`} note={`${v.name.en}, Venice`} />
-                      </p>
                       <a
                         className="btn btn--outline"
                         href={bookHref({ vehicle: v.id })}
@@ -423,6 +410,7 @@ export default function VeniceBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
               );
             })}
           </div>
+          <CapacityTable lang={lang} />
         </div>
       </section>
 
@@ -948,7 +936,7 @@ export default function VeniceBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
         heading={c.cta.heading}
         body={c.cta.body}
         quote={{ href: '#quote-form', label: c.cta.book }}
-        email={{ href: bookingHref, label: c.cta.email }}
+        email={{ address: site.emailBooking, label: c.cta.email }}
       />
 
       <TabsScript />

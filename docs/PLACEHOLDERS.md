@@ -1,5 +1,7 @@
 # Placeholders
 
+**Prices are intentionally not shown on the site (decision 2026-12-25). Do not add price placeholders or prices unless Umber explicitly asks.**
+
 Every `[[TYPE:ID]]` still on the site (see `docs/seo-site-expansion-playbook.md` §7).
 The same ID is used in EN and IT, so one fix fills both. Delete a row when
 it is filled.
@@ -20,11 +22,9 @@ Pages: `/en/` and `/it/`. Source: `src/assets/home/private-chauffeur-rome-airpor
 
 Pages: `/en/` and `/it/`.
 
-| ID | Type | What's needed | Where to fill it | Status |
-|---|---|---|---|---|
-| stat-1 | TEXT | Number of cities and areas served, e.g. "10+" | `home.areas.stats` in `src/data/content/en.ts` and `it.ts` | open |
-| stat-2 | TEXT | Number of airports covered | same | open |
-| stat-3 | TEXT | Years of service | same | open |
+The three stats are filled with the owner's figures (25 Dec 2026): 20+
+cities, 30+ airports, 3 years of service, the same as the "We're growing"
+badges under the instant-quote card.
 
 **City photo spec:** portrait 4:5 crop (at least 960×1200), WebP, with the
 subject centred, because a dark overlay and the city name sit over the middle.
@@ -48,18 +48,19 @@ The Colosseum and Duomo di Milano cards use the Rome and Milan location
 photos. Ratings shown are Google Maps figures supplied by the owner on
 3 Dec 2026; refresh them now and then.
 
-## The premium fleet (homepage "Vehicle types", Rome and Milan fleet sections, both booking forms)
+## The premium fleet (homepage "Vehicle types", every location page's fleet section, both booking forms)
 
-Pages: `/en/`, `/it/`, the Rome page and the Milan page. One shared fleet
+Pages: `/en/`, `/it/` and every location page. One shared fleet
 (owner decision, 24 Nov 2026: luxury cars only). All values go in
-`src/data/fleet.ts`, and every page updates from there. Prices and capacities
-are never added to the JSON-LD.
+`src/data/fleet.ts`, and every page updates from there. Capacities are never
+added to the JSON-LD. The capacity table (`CapacityTable.tsx`) and every fleet
+card's spec chips read `capacity` there: the E-Class, 5 Series, S-Class and
+7 Series figures are the owner's (25 Dec 2026). No prices (see the note at
+the top).
 
 | ID | Type | What's needed | Status |
 |---|---|---|---|
-| e-class-pax, 5-series-pax, s-class-pax, 7-series-pax, v-class-pax | VEHICLE | Maximum passengers per car | open |
-| e-class-bags, 5-series-bags, s-class-bags, 7-series-bags, v-class-bags | VEHICLE | Large suitcases per car | open |
-| e-class-from, 5-series-from, s-class-from, 7-series-from, v-class-from | PRICE | One-way "from" price, EUR | open |
+| v-class-capacity | VEHICLE | Mercedes V-Class passengers, large suitcases and hand bags. Shown on its fleet cards (and its row in the Naples table) until supplied; then add `capacity` to the V-Class in `src/data/fleet.ts` and it joins the capacity table | open |
 
 **Vehicle photo spec:** landscape 4:3 (at least 1200×900), WebP. Use the
 actual car (or the same model and colour), front three-quarter view, with a
@@ -73,13 +74,12 @@ vehicle list update from that.
 ## Rome page (`loc-rome`): `/en/locations/rome/` and `/it/localita/roma/`
 
 Facts and copy live in `src/data/rome.ts`; each slot there has a
-`// PLACEHOLDER(TYPE:ID)` comment. Prices and capacities never go into JSON-LD.
+`// PLACEHOLDER(TYPE:ID)` comment. Capacities never go into JSON-LD; no prices
+are shown (see the note at the top).
 
 | ID | Type | What's needed | Status |
 |---|---|---|---|
 | (fleet) | — | The fleet cards use the shared fleet IDs above (`e-class-from`, `v-class-bags`…) | see above |
-| loc-rome-fco-from, loc-rome-cia-from, loc-rome-civitavecchia-from, loc-rome-termini-from | PRICE | Fixed fare to central Rome, sedan | open |
-| loc-rome-route-{florence, naples, amalfi-coast, positano, pisa, siena, orvieto, tivoli, civitavecchia}-from | PRICE | One-way "from" price per route, sedan | open |
 | loc-rome-video | IMG | Intro video for "Why riders choose us", 16:9 | open |
 | loc-rome-hotels | VERIFY | Confirm the hotel list and star ratings (no partnership is claimed) | open |
 | loc-rome-faq-waiting | DATA | Free waiting time at the airports, in minutes | open |
@@ -104,12 +104,10 @@ Copy lives in `contact` in `src/data/content/en.ts` and `it.ts`.
 
 Facts and copy live in `src/data/milan.ts`; each slot there has a
 `// PLACEHOLDER(TYPE:ID)` comment. Fleet slots use the shared fleet IDs above.
-Prices never go into JSON-LD.
+No prices are shown (see the note at the top).
 
 | ID | Type | What's needed | Status |
 |---|---|---|---|
-| loc-milan-mxp-from, loc-milan-lin-from, loc-milan-bgy-from, loc-milan-centrale-from | PRICE | Fixed fare to central Milan, E-Class | open |
-| loc-milan-route-{como, bellagio, stresa, lugano, serravalle, fidenza, franciacorta, turin, verona, venice}-from | PRICE | One-way "from" price per route, E-Class | open |
 | loc-milan-video | IMG | Intro video for "Why us", 16:9 | open |
 | loc-milan-dest-{duomo, galleria, last-supper, navigli, brera, porta-nuova, castello, scala} | IMG | Destination photos, 4:3 (the first tile shows larger), WebP | open |
 | loc-milan-hotel-{four-seasons, park-hyatt, armani, mandarin, bulgari, palazzo-parigi, principe, gallia} | IMG | Hotel photos you have the right to use, square crop | open |
@@ -124,9 +122,9 @@ Alt text for every pending photo is already in `content/image-alt-text.md`
 ## Florence page (`loc-florence`): `/en/locations/florence/` and `/it/localita/firenze/`
 
 Facts and copy live in `src/data/florence.ts` (route map: `src/data/route-maps.ts`);
-each slot has a `// PLACEHOLDER(TYPE:ID)` comment. Fleet capacities use the
-shared fleet IDs above (`e-class-pax`, `v-class-bags`…). Prices never go
-into JSON-LD.
+each slot has a `// PLACEHOLDER(TYPE:ID)` comment. Fleet capacities come from
+the shared fleet data above (`v-class-capacity` until supplied). No prices
+are shown (see the note at the top).
 
 | ID | Type | What's needed | Status |
 |---|---|---|---|
@@ -134,13 +132,10 @@ into JSON-LD.
 | loc-florence-wait | VERIFY | Free waiting minutes at the airports (hero trust chip) | open |
 | response-time | DATA | How soon you reply with a quote (e.g. "2 hours"), under the form heading. Same answer as `contact-response-time` | open |
 | loc-florence-facts | VERIFY | Road km and drive times in the "at a glance" strip | open |
-| loc-florence-flr-sedan, loc-florence-psa-sedan, loc-florence-blq-sedan, loc-florence-smn-sedan, loc-florence-livorno-sedan | PRICE | "From" fare per arrival point, E-Class (PSA also shown in the Pisa Airport guide) | open |
 | loc-florence-livorno-policy | VERIFY | Wording of the ship-time promise for Livorno cruise transfers | open |
 | loc-florence-ztl-hotels | VERIFY | How hotel plate registration works for our cars in the ZTL | open |
 | loc-florence-fleet-wifi | VERIFY | Wi-Fi in the E-Class | open |
-| loc-florence-{e-class, s-class, v-class, 5-series, 7-series}-from | PRICE | "From" price per car in Florence | open |
 | loc-florence-dest-{duomo, accademia, ponte-vecchio, signoria, piazzale, pitti, mercato, santa-croce, medici-chapels} | IMG | Destination photos, portrait/square/landscape crops, WebP; file names and alt text in `content/image-alt-text.md` | open |
-| loc-florence-trip-{siena-sg, chianti, pisa-lucca, orcia, cinque-terre, outlets} | PRICE | Day-trip price, driver waits | open |
 | loc-florence-routes | VERIFY | Road km and drive times for day trips and one-way transfers | open |
 | pricing-inclusions | VERIFY | What the fixed quote includes (tolls, waiting on the day) | open |
 | loc-florence-video | IMG | 16:9 pickup, ride and drop-off video, no sound | open |
@@ -150,10 +145,10 @@ into JSON-LD.
 ## Venice page (`loc-venice`): `/en/locations/venice/` and `/it/localita/venezia/`
 
 Facts and copy live in `src/data/venice.ts` (route map: `src/data/route-maps.ts`);
-each slot has a `// PLACEHOLDER(TYPE:ID)` comment. Fleet capacities use the
-shared fleet IDs above. `response-time`, `pricing-inclusions` and
-`child-seat-policy` are the shared ones listed under Florence. Prices never
-go into JSON-LD.
+each slot has a `// PLACEHOLDER(TYPE:ID)` comment. Fleet capacities come from
+the shared fleet data above. `response-time`, `pricing-inclusions` and
+`child-seat-policy` are the shared ones listed under Florence. No prices are
+shown (see the note at the top).
 
 | ID | Type | What's needed | Status |
 |---|---|---|---|
@@ -163,16 +158,12 @@ go into JSON-LD.
 | loc-venice-station-meet | VERIFY | How the driver meets guests at Santa Lucia station (exit, walk over the Constitution Bridge) | open |
 | loc-venice-cruise-terminal | VERIFY | Which terminal (Marittima, Fusina, Marghera) each cruise line uses in 2027 | open |
 | loc-venice-boat-options | VERIFY | Water bus from Piazzale Roma and the water taxi rank by the bridge (we don't book boats) | open |
-| loc-venice-{vce, tsf, vrn, santa-lucia, mestre, cruise}-sedan | PRICE | "From" fare per arrival point, E-Class | open |
-| loc-venice-{e-class, s-class, v-class, 5-series, 7-series}-from | PRICE | "From" price per car in Venice | open |
 | loc-venice-dest-{basilica, doges-palace, rialto, accademia, guggenheim, salute, bovolo, acqua-alta, fenice, frari} | IMG | Destination photos, 3:2, WebP; file names and alt text in `content/image-alt-text.md` ("Pending photos (Venice page…)") | open |
 | loc-venice-walk-times | VERIFY | Walking minutes from Piazzale Roma to each sight, and free/ticketed | open |
 | loc-venice-exp-{murano, burano, lido, gondola, cicchetti} | IMG | Lagoon and experience photos, 16:10 | open |
 | loc-venice-boat-times | VERIFY | Boat times to Murano, Burano/Torcello and the Lido; gondola ride length | open |
 | loc-venice-climate | VERIFY | Monthly average high / low (°C) and the month flags | open |
 | loc-venice-access-fee | VERIFY | 2027 access-fee calendar and rules (check cda.ve.it): weather callout and FAQ | open |
-| loc-venice-trip-{treviso, padua, jesolo, vicenza, bassano, prosecco, verona, garda, cortina} | PRICE | Day-trip price, driver waits | open |
-| loc-venice-trip-{trieste, bologna, ljubljana, florence, milan, como} | PRICE | One-way price (Ljubljana is cross-border) | open |
 | loc-venice-video | IMG | 21:9 / 16:9 film: arrivals, the causeway and the Piazzale Roma drop-off, no sound, poster image, no autoplay | open |
 | loc-venice-hotel-{gritti, danieli, aman, cipriani, papadopoli, santa-chiara} | IMG | Hotel photos you have the right to use (no logos) | open |
 | loc-venice-hotel-stars | VERIFY | Star rating of each of the six hotels | open |
@@ -184,8 +175,8 @@ go into JSON-LD.
 
 Facts and copy live in `src/data/naples.ts` (route map: `src/data/route-maps.ts`);
 each slot has a `PLACEHOLDER(TYPE:ID)` comment. Fleet photos and capacities
-use the shared fleet IDs above; `response-time` is the shared one. Prices
-never go into JSON-LD.
+come from the shared fleet data above; `response-time` is the shared one. No
+prices are shown (see the note at the top).
 
 | ID | Type | What's needed | Status |
 |---|---|---|---|
@@ -196,12 +187,9 @@ never go into JSON-LD.
 | loc-naples-nap-meeting | VERIFY | Exact meeting point in the NAP arrivals hall | open |
 | loc-naples-afragola | VERIFY | Which fast trains stop only at Afragola | open |
 | loc-naples-cruise-meeting | VERIFY | Where the driver waits at the Stazione Marittima | open |
-| loc-naples-{nap, qsr, fco, centrale, afragola, cruise, beverello, portadimassa}-sedan | PRICE | "From" fare per arrival hub, E-Class (route in the tooltip) | open |
 | loc-naples-ferry-times | VERIFY | Crossing times to Capri, Ischia, Procida and Sorrento | open |
-| fleet-capacity | VEHICLE | Passengers and luggage per car in the Naples comparison table (the copy's figures until confirmed) | open |
 | loc-naples-dest-{spaccanapoli, plebiscito, castel-dell-ovo, castel-nuovo, mann, duomo, galleria-toledo, gesu-santa-chiara, quartieri-spagnoli, chiaia-posillipo} | IMG | Destination photos, WebP; file names and alt text in `content/image-alt-text.md` ("Pending photos (Naples page…)") | open |
 | loc-naples-dropoffs | VERIFY | Car drop-off points and ZTL edges for the ten sights | open |
-| loc-naples-trip-{herculaneum, pompeii, vesuvius, caserta, sorrento, positano, amalfi, ravello} | PRICE | Day-trip price, driver waits | open |
 | loc-naples-pompeii-day | VERIFY | Sample timings of the Pompeii + Vesuvius day | open |
 | loc-naples-climate | VERIFY | Monthly air high / low and sea temperature (°C) | open |
 | loc-naples-video-poster, loc-naples-video | IMG | 4:5 poster (driver opening a door by the Lungomare) and the 30–45 s video, no autoplay | open |
@@ -223,7 +211,6 @@ Fleet photos and capacities use the shared fleet IDs above.
 | loc-amalfi-dropoffs | VERIFY | Where the car stops in each town and for each sight | open |
 | loc-amalfi-town-{positano, praiano, furore, amalfi, atrani, ravello, minori, maiori, cetara, vietri} | IMG | Town photos from the coast road, WebP; names and alt text in `content/image-alt-text.md` ("Pending photos (Amalfi Coast page…)") | open |
 | loc-amalfi-dest-{positano-beach, amalfi-cathedral, villa-rufolo, villa-cimbrone, path-of-the-gods, fiordo-di-furore, emerald-grotto, atrani, marina-di-praia, vietri-cetara} | IMG | Destination photos | open |
-| loc-amalfi-trip-{pompeii, agerola, sorrento, ravello, naples, paestum} | PRICE | Day-trip price from Amalfi, driver waits | open |
 | loc-amalfi-climate | VERIFY | Monthly average high / low (°C) | open |
 | loc-amalfi-ferry-season | VERIFY | Coast ferry season (roughly April to October) | open |
 | loc-amalfi-price-includes | VERIFY | Tolls and fuel included in the quote | open |

@@ -44,11 +44,13 @@ export default function ServiceAreas({ lang }: { lang: Lang }) {
               {c.stats.map((stat) => (
                 <li className="stat" key={stat.id}>
                   <span className="stat__value">
-                    {/* PLACEHOLDER(TEXT:stat-1|stat-2|stat-3) until the figures are confirmed. */}
                     {stat.value == null ? (
                       <Marker type="TEXT" id={stat.id} note={stat.label} />
-                    ) : /^\d+$/.test(stat.value) ? (
-                      <span data-count={stat.value}>{stat.value}</span>
+                    ) : /^\d+\+?$/.test(stat.value) ? (
+                      <>
+                        <span data-count={parseInt(stat.value, 10)}>{parseInt(stat.value, 10)}</span>
+                        {stat.value.endsWith('+') && '+'}
+                      </>
                     ) : (
                       stat.value
                     )}

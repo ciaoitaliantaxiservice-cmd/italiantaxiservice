@@ -9,12 +9,26 @@ export const en = {
       'One car, one driver, one agreed price. We arrange private transfers and chauffeured rides between Italian airports, cities and coastlines, so the travelling part of your trip stops being the part you worry about.',
     /** The words of the H1 (seo.ts → meta.home.en.h1) set in green italics. */
     heroAccent: 'across Italy',
-    heroTrust: [
-      'Available 24/7',
-      'Fixed quote before you book',
-      'Flight and train times tracked',
-      'English-speaking drivers',
-      'Child seats on request',
+    /**
+     * "We're growing" badges under the instant-quote card. The owner's three
+     * figures (25 Dec 2026); never add others. The same figures fill the
+     * "Where We Serve" stats below.
+     */
+    growing: {
+      lead: 'We’re growing',
+      items: [
+        { icon: 'building' as IconName, value: 20, suffix: '+', label: 'cities' },
+        { icon: 'plane' as IconName, value: 30, suffix: '+', label: 'airports' },
+        { icon: 'calendar' as IconName, value: 3, suffix: '', label: 'years of service' },
+      ],
+    },
+    /** The feature cards under the badges (the red tile is the second). */
+    features: [
+      { icon: 'clock' as IconName, title: 'Available 24/7', body: 'Pre-booked rides, day or night' },
+      { icon: 'tag' as IconName, title: 'Fixed Quote Upfront', body: 'No hidden fees or surprises' },
+      { icon: 'plane-landing' as IconName, title: 'Flight & Train Tracking', body: 'Pickup adjusted for delays' },
+      { icon: 'messages' as IconName, title: 'English-Speaking Drivers', body: 'Clear, easy communication' },
+      { icon: 'baby' as IconName, title: 'Child Seats Available', body: 'On request when you book' },
     ],
     /** Tooltip title of the hero illustration (the alt text is in content/image-alt-text.md). */
     heroImageTitle: 'Private chauffeur transfer from Rome airport',
@@ -104,22 +118,25 @@ export const en = {
     routesLead:
       'Indicative journeys to give you a sense of distance and timing. Every quote is built for your exact pickup address and party size.',
     routes: [
-      { from: 'Fiumicino Airport (FCO)', to: 'Rome city centre', time: 'approx. 45 min', price: '[[PRICE]]' },
-      { from: 'Malpensa Airport (MXP)', to: 'Milan city centre', time: 'approx. 50 min', price: '[[PRICE]]' },
-      { from: 'Florence', to: 'Siena and Chianti (full day)', time: 'up to 8 hrs', price: '[[PRICE]]' },
-      { from: 'Naples Airport (NAP)', to: 'Positano', time: 'approx. 1 hr 45 min', price: '[[PRICE]]' },
-      { from: 'Venice Airport (VCE)', to: 'Piazzale Roma', time: 'approx. 25 min', price: '[[PRICE]]' },
-      { from: 'Rome', to: 'Florence (direct)', time: 'approx. 3 hrs 15 min', price: '[[PRICE]]' },
+      { from: 'Fiumicino Airport (FCO)', to: 'Rome city centre', time: 'approx. 45 min' },
+      { from: 'Malpensa Airport (MXP)', to: 'Milan city centre', time: 'approx. 50 min' },
+      { from: 'Florence', to: 'Siena and Chianti (full day)', time: 'up to 8 hrs' },
+      { from: 'Naples Airport (NAP)', to: 'Positano', time: 'approx. 1 hr 45 min' },
+      { from: 'Venice Airport (VCE)', to: 'Piazzale Roma', time: 'approx. 25 min' },
+      { from: 'Rome', to: 'Florence (direct)', time: 'approx. 3 hrs 15 min' },
     ],
     routesNote:
       'Journey times assume normal traffic and are not guarantees. Prices are per vehicle, not per passenger.',
 
     /** Small links and labels used by the redesigned homepage sections. */
     links: {
-      quoteThis: 'Quote this route',
+      quoteThis: 'Quote This Route',
       quoteFor: 'Get a quote for this',
-      orEmail: 'or email us',
-      viewTransfers: 'View transfers',
+      /** Small separator between the red CTA and the Email Us button. */
+      or: 'or',
+      /** Label over the checklist on the "Three ways" cards. */
+      included: 'What’s Included',
+      viewTransfers: 'View Transfers',
       stillHeading: 'Still have a question?',
       stillBody: 'Write to us with your route or your question and a real person replies.',
       mapLabel: 'Map of Italy with the main cities we serve',
@@ -186,17 +203,17 @@ export const en = {
     areas: {
       heading: 'Where We Serve',
       lead: 'From the airport cities to the lakes and the coast, the drivers we send know the roads they work on.',
-      // Values are placeholders until confirmed: [[TEXT:stat-1]], [[TEXT:stat-2]], [[TEXT:stat-3]].
+      // The owner's figures (25 Dec 2026), the same as the "We're growing" badges.
       stats: [
-        { id: 'stat-1', value: null as string | null, label: 'Cities and areas served' },
-        { id: 'stat-2', value: null as string | null, label: 'Airports covered' },
-        { id: 'stat-3', value: null as string | null, label: 'Years of service' },
+        { id: 'stat-1', value: '20+' as string | null, label: 'Cities and areas served' },
+        { id: 'stat-2', value: '30+' as string | null, label: 'Airports covered' },
+        { id: 'stat-3', value: '3' as string | null, label: 'Years of service' },
       ],
       browseHeading: 'Browse by service area',
       carouselLabel: 'Service areas',
       prev: 'Previous service areas',
       next: 'Next service areas',
-      viewAll: 'View all service areas',
+      viewAll: 'View All Service Areas',
     },
 
     fleet: {
@@ -204,10 +221,6 @@ export const en = {
       heading: 'Vehicle types',
       lead: 'Each car is chosen for the route, the luggage and the occasion, and you know which one is coming before you confirm.',
       tabsLabel: 'Vehicle types by trip',
-      passengers: 'Up to {n} passengers',
-      suitcases: '{n} large suitcases',
-      priceFrom: 'From {n}',
-      formatPrice: (n: number) => `€${n.toLocaleString('en-GB')}`,
       bestFor: 'Best for:',
       prev: 'Previous vehicle',
       next: 'Next vehicle',
@@ -307,14 +320,14 @@ export const en = {
       unconfigured: 'This form is not connected yet. Please email us at',
     },
     cards: {
-      emailHeading: 'Email us',
+      emailHeading: 'Email Us',
       emailNote: 'Both addresses reach the same team.',
       hoursHeading: 'Open 24/7',
       hoursBody: 'We answer messages and bookings 24 hours a day, 7 days a week, holidays included.',
       addressHeading: 'Address',
       quoteHeading: 'Need a quote instead?',
       quoteBody: 'For a fixed price on a transfer, send your route and date with our quote form.',
-      quoteCta: 'Get a quote',
+      quoteCta: 'Get a Quote',
     },
     why: {
       eyebrow: 'Why write to us',
@@ -375,7 +388,7 @@ export const en = {
       cardTitle: 'Rome Fiumicino & Ciampino transfers',
       cardBody:
         'Skip the airport taxi rank at Rome Fiumicino: your driver waits in arrivals with a name board, tracks your flight and takes you straight to your door.',
-      cardCta: 'Get a quote',
+      cardCta: 'Get a Quote',
       mapLabel: 'Map of Italy showing the cities and airports we cover',
       citiesLabel: 'Cities we cover',
       airportsLabel: 'Airports we serve',

@@ -19,8 +19,9 @@ import BookingForm from '../BookingForm';
 import CarouselScript from '../CarouselScript';
 import RichText from '../RichText';
 import Marked, { unmarked } from '../Marked';
-import { ImagePlaceholder, Marker, PricePlaceholder } from '../Placeholders';
-import { fleet, vehiclePlaceholderIds } from '../../data/fleet';
+import CapacityTable from '../CapacityTable';
+import { ImagePlaceholder, Marker } from '../Placeholders';
+import { fleet, vehiclePlaceholderIds, capacitySpecs } from '../../data/fleet';
 import { altFor } from '../../data/image-alt';
 import { routes, type Lang } from '../../data/i18n';
 import { cities, cityPath } from '../../data/cities';
@@ -92,6 +93,7 @@ export default function RomeBody({ lang }: { lang: Lang }) {
               // Called for pending photos too, so the alt row must exist first.
               const alt = altFor(v.altKey, lang);
               const ph = vehiclePlaceholderIds(v);
+              const specs = capacitySpecs(v, lang);
               return (
                 <li className="rcard" key={v.id}>
                   <div className="rcard__media">
@@ -111,22 +113,23 @@ export default function RomeBody({ lang }: { lang: Lang }) {
                     <p className="rcard__tier">{v.tier[lang]}</p>
                     <h3 className="rcard__title">{v.name[lang]}</h3>
                     <ul className="chips">
-                      <li>
-                        <Icon name="users" />
-                        <span>
-                          {`${c.fleet.passengers}: `}
-                          {/* PLACEHOLDER(VEHICLE:{id}-pax) */}
-                          {v.passengers ?? <Marker type="VEHICLE" id={ph.pax} />}
-                        </span>
-                      </li>
-                      <li>
-                        <Icon name="luggage" />
-                        <span>
-                          {`${c.fleet.bags}: `}
-                          {/* PLACEHOLDER(VEHICLE:{id}-bags) */}
-                          {v.suitcases ?? <Marker type="VEHICLE" id={ph.bags} />}
-                        </span>
-                      </li>
+                      {specs ? (
+                        specs.map((spec) => (
+                          <li key={spec.icon}>
+                            <Icon name={spec.icon} />
+                            <span>
+                              <span className="visually-hidden">{`${spec.label}: `}</span>
+                              {spec.value}
+                            </span>
+                          </li>
+                        ))
+                      ) : (
+                        <li>
+                          <Icon name="users" />
+                          {/* PLACEHOLDER(VEHICLE:{id}-capacity) */}
+                          <Marker type="VEHICLE" id={ph.capacity} note={v.name.en} />
+                        </li>
+                      )}
                       <li>
                         <Icon name="air-vent" />
                         <span>{c.fleet.ac}</span>
@@ -145,15 +148,6 @@ export default function RomeBody({ lang }: { lang: Lang }) {
                       </ul>
                     </div>
                     <div className="rcard__foot">
-                      <p className="price">
-                        <span>{c.fleet.from}</span>{' '}
-                        {/* PLACEHOLDER(PRICE:{id}-from) */}
-                        {v.priceFrom !== null ? (
-                          `€${v.priceFrom}`
-                        ) : (
-                          <PricePlaceholder id={ph.price} note={`${v.name.en}, one way`} />
-                        )}
-                      </p>
                       <a
                         className="btn btn--outline"
                         href={bookHref({ vehicle: v.id })}
@@ -168,6 +162,7 @@ export default function RomeBody({ lang }: { lang: Lang }) {
               );
             })}
           </ul>
+          <CapacityTable lang={lang} />
           <p className="note rgrid__note">{c.fleet.similar}</p>
         </div>
       </section>
@@ -206,11 +201,6 @@ export default function RomeBody({ lang }: { lang: Lang }) {
                     ))}
                   </ul>
                   <div className="rcard__foot">
-                    <p className="price">
-                      <span>{c.airports.fare}</span>{' '}
-                      {/* PLACEHOLDER(PRICE:loc-rome-{id}-from) */}
-                      <PricePlaceholder id={`${ROME_ID}-${g.id}-from`} note={`${g.name.en} to central Rome, sedan`} />
-                    </p>
                     <a
                       className="btn btn--outline"
                       href={bookHref({ pickup: g.pickup[lang] })}
@@ -256,13 +246,6 @@ export default function RomeBody({ lang }: { lang: Lang }) {
                   <div>
                     <dt>{c.routes.time}</dt>
                     <dd>{r.time[lang]}</dd>
-                  </div>
-                  <div>
-                    <dt>{c.routes.from}</dt>
-                    <dd>
-                      {/* PLACEHOLDER(PRICE:loc-rome-route-{id}-from) */}
-                      <PricePlaceholder id={`${ROME_ID}-route-${r.id}-from`} note={`Rome to ${r.to.en}, sedan, one way`} />
-                    </dd>
                   </div>
                 </dl>
                 <a

@@ -1371,12 +1371,34 @@ html.nav-open .mobile-bar {
   inset: auto 0 0 0;
   z-index: 110;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s-2);
-  padding: 6px var(--gutter) calc(6px + env(safe-area-inset-bottom));
+  padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom));
   background: var(--c-white);
   border-top: 1px solid var(--c-border);
   box-shadow: var(--shadow-bar);
+}
+
+/* Home and location pages (MobileBarScript): the bar slides in once the
+   hero is scrolled past, and steps aside while the footer or a quote form
+   is on screen. Without script it simply stays. */
+.mobile-bar[data-bar='hidden'] {
+  transform: translateY(110%);
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-bar {
+    transition:
+      transform 250ms var(--ease),
+      visibility 0s linear 0s;
+  }
+
+  .mobile-bar[data-bar='hidden'] {
+    transition:
+      transform 250ms var(--ease),
+      visibility 0s linear 250ms;
+  }
 }
 
 .mobile-bar__item {
@@ -1384,13 +1406,14 @@ html.nav-open .mobile-bar {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: calc(var(--mobile-bar-h) - 12px);
+  height: calc(var(--mobile-bar-h) - 16px);
   padding-inline: var(--s-4);
   border: 1.5px solid var(--c-verde-profondo);
-  border-radius: var(--radius);
+  border-radius: 999px;
+  background: var(--c-white);
   color: var(--c-verde-profondo);
   text-decoration: none;
-  font-size: var(--t-small);
+  font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.15;
   /* Long labels ("Richiedi un preventivo") wrap centred, never ragged. */
@@ -1417,7 +1440,7 @@ html.nav-open .mobile-bar {
 }
 
 /* Tablets: the two buttons sit centred at a comfortable width instead of
-   stretching across the screen. */
+   stretching across the screen; the bar no longer hides itself there. */
 @media (min-width: 48rem) {
   .mobile-bar {
     grid-template-columns: repeat(2, minmax(0, 16rem));
@@ -6581,9 +6604,15 @@ picture.fleet__photo,
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 600;
   color: var(--c-verde-profondo);
   text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.attr-card__link:focus-visible {
+  text-decoration: underline;
 }
 
 .attr-card__link::after {
@@ -6602,8 +6631,9 @@ picture.fleet__photo,
   text-decoration: underline;
 }
 
-.attr-card:hover .attr-card__link .icon {
-  transform: translateX(3px);
+.attr-card:hover .attr-card__link .icon,
+.attr-card__link:focus-visible .icon {
+  transform: translateX(4px);
 }
 
 /* Dot pagination (any carousel with [data-carousel-dots]). Each dot is a
@@ -8764,5 +8794,281 @@ picture.fleet__photo,
 
   .vn-stop--end::before {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   v2 polish (25 Dec 2026): the Email Us pill and the capacity table, shared
+   by the homepage and the location pages.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Email Us (EmailButton.tsx): the secondary pill beside the red CTA.
+   Light: Verde Profondo on white (6.8:1). Dark (on Notte Verde): white text
+   (14.6:1) in a Verde Chiaro outline; hover fills Verde Chiaro with Notte
+   text (7.1:1).
+   -------------------------------------------------------------------------- */
+
+.btn-email {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid var(--c-verde-profondo);
+  border-radius: 999px;
+  background: var(--c-white);
+  color: var(--c-verde-profondo);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.btn-email .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.btn-email:hover {
+  background: var(--c-verde-profondo);
+  color: var(--c-white);
+}
+
+.btn-email:focus-visible {
+  outline: 2px solid var(--c-verde-profondo);
+  outline-offset: 3px;
+}
+
+.btn-email--dark {
+  border-color: var(--c-verde-chiaro);
+  background: transparent;
+  color: var(--c-white);
+}
+
+.btn-email--dark .icon {
+  color: var(--c-verde-chiaro);
+}
+
+.btn-email--dark:hover {
+  background: var(--c-verde-chiaro);
+  color: var(--c-notte);
+}
+
+.btn-email--dark:hover .icon {
+  color: var(--c-notte);
+}
+
+.btn-email--dark:focus-visible {
+  outline-color: var(--c-verde-chiaro);
+}
+
+/* The CTA band's two actions: side by side with a 12px gap, stacked full
+   width on phones with the red one on top. */
+.cta-band__actions {
+  align-items: center;
+}
+
+@media (max-width: 39.99rem) {
+  .cta-band__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .cta-band__actions > * {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Capacity table (CapacityTable.tsx). A white card with a Bianco header row;
+   below 40rem each row becomes its own stacked card.
+   Contrast: Verde Profondo on Bianco 6.1:1 and on the green tint 6.0:1;
+   white on Carbone 16.7:1; Pietra notes 5.9:1 or better.
+   -------------------------------------------------------------------------- */
+
+.cap {
+  margin-top: var(--s-10);
+}
+
+.cap__card {
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  background: var(--c-white);
+}
+
+.cap__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--c-carbone);
+}
+
+.cap__table thead th {
+  padding: 14px 20px;
+  background: var(--c-bianco);
+  color: var(--c-verde-profondo);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-align: left;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.cap__th {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 18px;
+}
+
+.cap__th .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.cap__table tbody th,
+.cap__table tbody td {
+  padding: 16px 20px;
+  border-top: 1px solid var(--c-border);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.cap__table tbody .cap__name {
+  font-weight: 700;
+}
+
+/* Icons in body cells are for the stacked cards only. */
+.cap__table tbody td > .icon {
+  display: none;
+}
+
+.cap__pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.cap__pill--business {
+  background: var(--tint-green);
+  color: var(--c-verde-profondo);
+}
+
+.cap__pill--first {
+  background: var(--c-carbone);
+  color: var(--c-white);
+}
+
+.cap__note {
+  max-width: 72ch;
+  margin-top: var(--s-3);
+  color: var(--c-pietra);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 64rem) {
+  .cap__table {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .cap__card {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .cap__table,
+  .cap__table tbody {
+    display: block;
+  }
+
+  .cap__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .cap__table tbody {
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  .cap__table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px var(--s-3);
+    padding: var(--s-4);
+    border: 1px solid var(--c-border);
+    border-radius: 16px;
+    background: var(--c-white);
+  }
+
+  .cap__table tbody th,
+  .cap__table tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .cap__table tbody .cap__name {
+    font-size: 1rem;
+  }
+
+  .cap__table tbody td[data-label] {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9375rem;
+  }
+
+  .cap__table tbody td[data-label]::before {
+    content: attr(data-label);
+    order: 1;
+    color: var(--c-pietra);
+    font-size: 0.875rem;
+  }
+
+  .cap__table tbody td > .icon {
+    display: block;
+    order: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--c-verde-felce);
+  }
+
+  .cap__table tbody td[data-label] > span {
+    order: 2;
+    font-weight: 600;
+    text-align: right;
   }
 }

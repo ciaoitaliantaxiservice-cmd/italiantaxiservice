@@ -21,10 +21,11 @@ import Picture from '../Picture';
 import BookingForm from '../BookingForm';
 import RichText from '../RichText';
 import Marked, { unmarked } from '../Marked';
-import { ImagePlaceholder, Marker, PricePlaceholder } from '../Placeholders';
+import CapacityTable from '../CapacityTable';
+import { ImagePlaceholder, Marker } from '../Placeholders';
 import { altFor } from '../../data/image-alt';
 import { routes, type Lang } from '../../data/i18n';
-import { fleet, vehiclePlaceholderIds } from '../../data/fleet';
+import { fleet, vehiclePlaceholderIds, capacitySpecs } from '../../data/fleet';
 import { km } from '../../data/rome';
 import {
   milanCopy,
@@ -112,6 +113,7 @@ export default function MilanBody({ lang }: { lang: Lang }) {
             {fleet.map((v) => {
               const alt = altFor(v.altKey, lang);
               const ph = vehiclePlaceholderIds(v);
+              const specs = capacitySpecs(v, lang);
               return (
                 <li className="mi-car" key={v.id}>
                   <div className="mi-car__media">
@@ -126,22 +128,28 @@ export default function MilanBody({ lang }: { lang: Lang }) {
                     <p className="mi-car__tier">{v.tier[lang]}</p>
                     <h3 className="mi-car__name">{v.name[lang]}</h3>
                     <dl className="mi-car__specs">
-                      <div>
-                        <dt>
-                          <Icon name="users" />
-                          <span>{c.fleet.passengers}</span>
-                        </dt>
-                        {/* PLACEHOLDER(VEHICLE:{id}-pax) */}
-                        <dd>{v.passengers ?? <Marker type="VEHICLE" id={ph.pax} />}</dd>
-                      </div>
-                      <div>
-                        <dt>
-                          <Icon name="luggage" />
-                          <span>{c.fleet.bags}</span>
-                        </dt>
-                        {/* PLACEHOLDER(VEHICLE:{id}-bags) */}
-                        <dd>{v.suitcases ?? <Marker type="VEHICLE" id={ph.bags} />}</dd>
-                      </div>
+                      {specs ? (
+                        specs.map((spec) => (
+                          <div key={spec.icon}>
+                            <dt>
+                              <Icon name={spec.icon} />
+                              <span>{spec.label}</span>
+                            </dt>
+                            <dd>{spec.value}</dd>
+                          </div>
+                        ))
+                      ) : (
+                        <div>
+                          <dt>
+                            <Icon name="users" />
+                            <span>{c.fleet.capacity}</span>
+                          </dt>
+                          {/* PLACEHOLDER(VEHICLE:{id}-capacity) */}
+                          <dd>
+                            <Marker type="VEHICLE" id={ph.capacity} note={v.name.en} />
+                          </dd>
+                        </div>
+                      )}
                     </dl>
                     <p className="mi-car__desc">{v.description[lang]}</p>
                     <ul className="mi-car__extras">
@@ -160,15 +168,6 @@ export default function MilanBody({ lang }: { lang: Lang }) {
                       ))}
                     </ul>
                     <div className="mi-car__foot">
-                      <p className="price">
-                        <span>{c.fleet.from}</span>{' '}
-                        {/* PLACEHOLDER(PRICE:{id}-from) */}
-                        {v.priceFrom !== null ? (
-                          `€${v.priceFrom}`
-                        ) : (
-                          <PricePlaceholder id={ph.price} note={`${v.name.en}, one way`} />
-                        )}
-                      </p>
                       <a className="text-link mi-link" href={bookHref({ vehicle: v.id })} data-prefill="" data-vehicle={v.id}>
                         {c.fleet.book}
                         <Icon name="arrow-right" />
@@ -179,6 +178,7 @@ export default function MilanBody({ lang }: { lang: Lang }) {
               );
             })}
           </ul>
+          <CapacityTable lang={lang} />
           <p className="note rgrid__note">{c.fleet.similar}</p>
         </div>
       </section>
@@ -210,11 +210,6 @@ export default function MilanBody({ lang }: { lang: Lang }) {
                   </ul>
                 </div>
                 <div className="mi-board__fare">
-                  <p className="price">
-                    <span>{c.airports.fare}</span>{' '}
-                    {/* PLACEHOLDER(PRICE:loc-milan-{id}-from) */}
-                    <PricePlaceholder id={`${MILAN_ID}-${g.id}-from`} note={`${g.name.en} to central Milan, E-Class`} />
-                  </p>
                   <a
                     className="btn btn--on-dark"
                     href={bookHref({ pickup: g.pickup[lang] })}
@@ -263,10 +258,6 @@ export default function MilanBody({ lang }: { lang: Lang }) {
                             {' · '}
                             <span className="visually-hidden">{`${c.routes.time}: `}</span>
                             {r.time[lang]}
-                            {' · '}
-                            {`${c.routes.from} `}
-                            {/* PLACEHOLDER(PRICE:loc-milan-route-{id}-from) */}
-                            <PricePlaceholder id={`${MILAN_ID}-route-${r.id}-from`} note={`Milan to ${r.to.en}, E-Class, one way`} />
                           </span>
                         </div>
                         <a

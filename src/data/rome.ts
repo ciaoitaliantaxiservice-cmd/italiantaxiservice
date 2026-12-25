@@ -25,7 +25,7 @@ export const ROME_ID = 'loc-rome';
 // form's "Vehicle type" options). Its placeholders are tracked there.
 
 // ---------------------------------------------------------------------------
-// Airports, port and station. Fares: PLACEHOLDER(PRICE:loc-rome-{id}-from).
+// Airports, port and station. No fares: prices are not shown (25 Dec 2026).
 
 export interface Gateway {
   id: string;
@@ -91,7 +91,7 @@ export const romeGateways: Gateway[] = [
 
 // ---------------------------------------------------------------------------
 // Popular intercity routes from Rome. Distances and times are typical road
-// figures in normal traffic. Prices: PLACEHOLDER(PRICE:loc-rome-route-{id}-from).
+// figures in normal traffic. No prices: they are not shown (25 Dec 2026).
 // Route pages do not exist yet: see TODO-LINKS.md.
 
 export interface RomeRoute {
@@ -299,12 +299,9 @@ const en = {
     eyebrow: 'Fleet',
     heading: 'Premium chauffeur cars in Rome',
     lead: 'Luxury saloons and a luxury van, each with a professional chauffeur, sized to your group and your luggage. Prices are per vehicle, not per person.',
-    passengers: 'Passengers',
-    bags: 'Bags',
     ac: 'Air conditioning',
     childSeat: 'Child seat on request',
     bestFor: 'Best for',
-    from: 'From',
     book: 'Book this vehicle',
     similar: 'Each car is the model shown or a similar premium model of the same class.',
   },
@@ -312,7 +309,6 @@ const en = {
     eyebrow: 'Airports, port & station',
     heading: 'Rome airport transfers',
     lead: 'Your driver tracks the arrival and waits for you with a name board, at the airports, the cruise port and Termini.',
-    fare: 'Fixed fare',
     book: 'Book a pickup',
   },
   routes: {
@@ -321,7 +317,6 @@ const en = {
     lead: 'Door to door with no changes, luggage in the boot all the way, and stops wherever you like.',
     distance: 'Distance',
     time: 'Approx. time',
-    from: 'From',
     book: 'Book',
     note: 'Typical drive times in normal traffic. Allow extra at rush hour and on summer weekends.',
   },
@@ -424,7 +419,6 @@ const en = {
     book: 'Book now',
   },
   /** Sticky phone bar on this page. */
-  bookNow: 'Book now',
 };
 
 export type RomeCopy = typeof en;
@@ -464,12 +458,9 @@ const it: RomeCopy = {
     eyebrow: 'Flotta',
     heading: 'Auto di lusso con autista a Roma',
     lead: 'Berline di lusso e un van premium, sempre con autista professionista, scelti in base al gruppo e ai bagagli. I prezzi sono per veicolo, non a persona.',
-    passengers: 'Passeggeri',
-    bags: 'Bagagli',
     ac: 'Aria condizionata',
     childSeat: 'Seggiolino su richiesta',
     bestFor: 'Ideale per',
-    from: 'Da',
     book: 'Prenotate questo veicolo',
     similar: 'Ogni auto è il modello indicato o un modello premium equivalente della stessa categoria.',
   },
@@ -477,7 +468,6 @@ const it: RomeCopy = {
     eyebrow: 'Aeroporti, porto e stazione',
     heading: 'Transfer dagli aeroporti di Roma',
     lead: 'L’autista segue l’arrivo e vi aspetta con un cartello col vostro nome: negli aeroporti, al porto crociere e a Termini.',
-    fare: 'Tariffa fissa',
     book: 'Prenotate il ritiro',
   },
   routes: {
@@ -486,7 +476,6 @@ const it: RomeCopy = {
     lead: 'Porta a porta senza cambi, bagagli sempre nel bagagliaio e soste dove volete.',
     distance: 'Distanza',
     time: 'Tempo indicativo',
-    from: 'Da',
     book: 'Prenotate',
     note: 'Tempi di guida tipici con traffico normale. Calcolate un margine nelle ore di punta e nei weekend estivi.',
   },
@@ -588,7 +577,6 @@ const it: RomeCopy = {
     body: 'Inviateci tratta e data del viaggio: rispondiamo con un unico prezzo fisso, pedaggi e attesa inclusi.',
     book: 'Prenotate ora',
   },
-  bookNow: 'Prenotate ora',
 };
 
 export const romeCopy: Record<Lang, RomeCopy> = { en, it };

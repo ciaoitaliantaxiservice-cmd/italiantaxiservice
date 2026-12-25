@@ -6,16 +6,12 @@
    Everything is scoped under .hp (the homepage root), so no other page
    changes. On the homepage only, the owner's brief overrides the playbook's
    "do not change the theme" rule: 16px cards, 10px controls, pill chips,
-   two shadow levels, and three helper tokens. All colours are the brand
-   tokens from global.css; Verde Felce stays for graphics and display type.
+   and two shadow levels. All colours are the brand tokens from global.css
+   (the helper tints and shadows moved there on 25 Dec 2026); Verde Felce
+   stays for graphics and display type.
    ========================================================================== */
 
 .hp {
-  --tint-green: #e8f3ec;
-  --tint-red: #fbeaea;
-  --sky: #eef3ef;
-  --shadow-1: 0 1px 2px rgb(15 42 30 / 0.06), 0 4px 16px rgb(15 42 30 / 0.06);
-  --shadow-2: 0 2px 4px rgb(15 42 30 / 0.08), 0 16px 40px rgb(15 42 30 / 0.12);
   --r-card: 16px;
   --r-ctl: 10px;
   --body-80: rgb(28 31 29 / 0.8); /* Carbone at 80%: 9.6:1 on white */
@@ -266,37 +262,224 @@
   object-position: 55% center;
 }
 
-.hp-pills {
+/* ---- 2b. "We're growing" badges ----------------------------------------- */
+
+/* A light "about us" signal, lighter than the feature cards below it.
+   Carbone on the green tint is 14.9:1; the Verde Felce icons sit on white
+   circles (4.3:1, above the 3:1 for graphics). */
+.hp-grow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-8);
+}
+
+.hp-grow__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-verde-profondo);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.hp-grow__lead .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.hp-grow__list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-2);
+  justify-content: center;
+  gap: var(--s-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.hp-pills li {
+.hp-grow__badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px 5px 8px;
-  border: 1px solid var(--c-border);
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 16px 8px 10px;
   border-radius: 999px;
-  background: var(--c-white);
+  background: var(--tint-green);
   color: var(--c-carbone);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.4;
 }
 
-.hp-pills .icon {
-  width: 16px;
-  height: 16px;
+.hp-grow__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c-white);
   color: var(--c-verde-felce);
 }
 
-.hp-pills--below {
+.hp-grow__icon .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.hp-grow__num {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.hp-grow__label {
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+@media (min-width: 48rem) {
+  .hp-grow {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--s-5);
+  }
+}
+
+/* ---- 2c. Feature cards ---------------------------------------------------- */
+
+/* Phones: a swipe row with the next card peeking in (about 1.3 visible). */
+.hp-feat {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 74%;
+  gap: var(--s-3);
   margin-block: var(--s-6) 0;
+  padding-block: 4px var(--s-2);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+.hp-feat::-webkit-scrollbar {
+  display: none;
+}
+
+.hp-feat__card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-card);
+  background: var(--c-white);
+  box-shadow: var(--shadow-1);
+  scroll-snap-align: start;
+  transition:
+    transform 250ms var(--hover-ease),
+    box-shadow 250ms var(--hover-ease);
+}
+
+/* 44px rounded tile: Verde Felce on the green tint (3.9:1), Rosso on the
+   red tint (4.8:1) for the one accent card. */
+.hp-feat__tile {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--s-3);
+  border-radius: 12px;
+  background: var(--tint-green);
+  color: var(--c-verde-felce);
+  transition:
+    background-color 250ms var(--hover-ease),
+    color 250ms var(--hover-ease);
+}
+
+.hp-feat__tile .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.hp-feat__card--red .hp-feat__tile {
+  background: var(--tint-red);
+  color: var(--c-rosso);
+}
+
+.hp .hp-feat__title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--c-carbone);
+}
+
+.hp-feat__body {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--c-pietra);
+}
+
+@media (min-width: 40rem) {
+  .hp-feat {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4);
+    overflow: visible;
+  }
+
+  .hp-feat__card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Laptops: 3 + 2. */
+@media (min-width: 64rem) {
+  .hp-feat {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .hp-feat__card {
+    grid-column: span 2;
+  }
+
+  .hp-feat__card:nth-child(n + 4),
+  .hp-feat__card:last-child {
+    grid-column: span 3;
+  }
+}
+
+/* Wide screens: all five in one row. */
+@media (min-width: 75rem) {
+  .hp-feat {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .hp-feat__card,
+  .hp-feat__card:nth-child(n + 4),
+  .hp-feat__card:last-child {
+    grid-column: auto;
+  }
+}
+
+@media (hover: hover) and (min-width: 64rem) {
+  .hp-feat__card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-2);
+  }
+
+  .hp-feat__card:hover .hp-feat__tile {
+    background: var(--c-verde-profondo);
+    color: var(--c-white);
+  }
 }
 
 /* Phones: the lead's first sentence only, no hero buttons (the quote card
@@ -338,18 +521,7 @@
   }
 }
 
-/* Phones and tablets: the trust pills move below the quote card. */
-@media (max-width: 63.99rem) {
-  .hp-pills--hero {
-    display: none;
-  }
-}
-
 @media (min-width: 64rem) {
-  .hp-pills--below {
-    display: none;
-  }
-
   .hp-hero {
     min-height: 36rem;
   }
@@ -379,18 +551,6 @@
   /* Never crop the right edge: the illustration's route card sits there. */
   .hp-hero__picture img {
     object-position: 100% 50%;
-  }
-}
-
-/* Laptop screens (up to 928px tall): the pills go under the quote card
-   too, so the hero and the top of the card fit the first screen. */
-@media (min-width: 64rem) and (max-height: 58rem) {
-  .hp-pills--hero {
-    display: none;
-  }
-
-  .hp-pills--below {
-    display: flex;
   }
 }
 
@@ -1239,12 +1399,35 @@ body[data-iq-visible] .mobile-bar {
   background: var(--c-rosso);
 }
 
-.hp-service h3 {
-  font-size: 1.625rem;
+/* Title: 12px under the icon circle, 10px over the summary (card gap 16). */
+.hp .hp-service h3 {
+  margin: -4px 0 -6px;
+  font-size: 1.75rem;
+  font-weight: 600;
 }
 
+/* The summary stays quiet (Carbone 85%, 12.3:1) so the list stands out. */
 .hp-service > p {
-  color: var(--body-80);
+  font-size: 1rem;
+  color: rgb(28 31 29 / 0.85);
+}
+
+/* "What's Included": a hairline, a small label, then the highlights. */
+.hp-incl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-border);
+}
+
+.hp-incl__label {
+  color: var(--c-verde-profondo);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .hp-service:hover {
@@ -1260,26 +1443,49 @@ body[data-iq-visible] .mobile-bar {
 .hp-checks {
   display: flex;
   flex-direction: column;
-  gap: var(--s-2);
+  gap: 10px;
   margin: 0 0 var(--s-2);
   padding: 0;
   list-style: none;
+  color: var(--c-carbone);
   font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.4;
 }
 
+/* Long items wrap under the text, not under the circle. */
 .hp-checks li {
   display: flex;
   align-items: flex-start;
-  gap: var(--s-2);
+  gap: 10px;
 }
 
-.hp-checks .icon {
+/* 22px tinted circle with a Verde Felce tick (3.9:1). */
+.hp-checks__tick {
+  display: grid;
   flex: none;
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: -1px;
+  border-radius: 50%;
+  background: var(--tint-green);
   color: var(--c-verde-felce);
+  transition:
+    background-color 200ms var(--hover-ease),
+    color 200ms var(--hover-ease);
+  transition-delay: calc(var(--j, 0) * 40ms);
+}
+
+.hp-checks__tick .icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.25;
+}
+
+.hp-service:hover .hp-checks__tick {
+  background: var(--c-verde-felce);
+  color: var(--c-white);
 }
 
 .hp-service .hp-link {
@@ -1348,13 +1554,25 @@ body[data-iq-visible] .mobile-bar {
   line-height: 1;
 }
 
+/* Step titles stand apart from their text: 19px bold white with a short
+   Verde Chiaro bar under each. */
 .hp-how__steps h3 {
-  margin: var(--s-2) 0 var(--s-2);
+  margin: var(--s-2) 0 var(--s-3);
   font-family: var(--font-sans);
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   font-weight: 700;
   line-height: 1.35;
   color: var(--c-white);
+}
+
+.hp-how__steps h3::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: var(--c-verde-chiaro);
 }
 
 .hp-how__steps p {
@@ -1413,6 +1631,10 @@ body[data-iq-visible] .mobile-bar {
     text-align: center;
   }
 
+  .hp-how__steps h3::after {
+    margin-inline: auto;
+  }
+
   .hp-how__num {
     left: 50%;
     transform: translateX(-50%);
@@ -1439,19 +1661,40 @@ body[data-iq-visible] .mobile-bar {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--s-4) var(--s-6);
+  gap: var(--s-3);
   margin-top: var(--s-12);
 }
 
-.hp-how__email {
-  color: var(--c-verde-chiaro);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+/* The small "or" between the red CTA and Email Us: white at 70% on Notte
+   (9.6:1), Pietra on light grounds. */
+.hp-or {
+  color: rgb(255 255 255 / 0.7);
+  font-size: 0.875rem;
 }
 
-.hp-how__email:hover {
-  color: var(--c-white);
+/* Phones: the two buttons stack full width, red on top. */
+@media (max-width: 39.99rem) {
+  .hp-how__cta,
+  .hp-cta .btn-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hp-how__cta > .btn,
+  .hp-how__cta > .btn-email,
+  .hp-cta .btn-row > * {
+    width: 100%;
+  }
+
+  .hp-or {
+    text-align: center;
+  }
+}
+
+.hp-hero__actions,
+.hp-cta .btn-row {
+  align-items: center;
+  gap: var(--s-3);
 }
 
 /* ---- 7. Routes ---------------------------------------------------------- */
@@ -1514,43 +1757,27 @@ body[data-iq-visible] .mobile-bar {
   width: 100%;
 }
 
+/* No prices (owner decision, 25 Dec 2026): the foot is the button alone,
+   right-aligned, and full width on phones. margin-top: auto keeps the
+   cards' feet level. */
 .hp-route__foot {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-3);
+  justify-content: flex-end;
   margin-top: auto;
   padding-top: var(--s-4);
   border-top: 1px solid var(--c-border);
 }
 
-.hp-route__price {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  font-family: var(--font-serif);
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.1;
-  color: var(--c-carbone);
-}
-
-.hp-route__price > span:first-child {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--c-pietra);
-}
-
-.hp-route__price .placeholder {
-  font-size: 0.875rem;
-}
-
 .hp .hp-route__btn {
   height: 44px;
-  padding-inline: var(--s-4);
+  padding-inline: var(--s-5);
   font-size: 0.9375rem;
+}
+
+@media (max-width: 39.99rem) {
+  .hp .hp-route__btn {
+    width: 100%;
+  }
 }
 
 .hp-routes__note {
@@ -1607,6 +1834,7 @@ body[data-iq-visible] .mobile-bar {
 
 .hp .stat__value {
   font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-variant-numeric: lining-nums;
 }
 
 .hp .stat__label {
@@ -1684,15 +1912,25 @@ body[data-iq-visible] .mobile-bar {
   background: var(--c-notte);
 }
 
+/* A strong fade at the foot, so the name and the chip stay readable on the
+   brightest photos (Milan's Duomo, Venice's sky). It stays on hover. */
 .hp .area-card__link::after {
-  background: linear-gradient(180deg, transparent 38%, rgb(15 42 30 / 0.85) 100%);
-  opacity: 1;
-  transition: opacity 250ms ease-out;
+  background: linear-gradient(to top, rgb(15 42 30 / 0.92) 0%, rgb(15 42 30 / 0.6) 35%, transparent 65%);
 }
 
 .hp .area-card__link:hover::after {
   background-color: transparent;
-  opacity: 0.8;
+}
+
+/* The whole card is the link: a 2px Verde Chiaro ring outside it. The
+   track gets room above and below so the ring is not clipped. */
+.hp .areas__track {
+  padding-block: 6px;
+}
+
+.hp .area-card__link:focus-visible {
+  outline: 2px solid var(--c-verde-chiaro);
+  outline-offset: 3px;
 }
 
 .hp .area-card__media img {
@@ -1709,7 +1947,8 @@ body[data-iq-visible] .mobile-bar {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: flex-start;
+  gap: var(--s-2);
   padding: var(--s-5);
 }
 
@@ -1720,28 +1959,45 @@ body[data-iq-visible] .mobile-bar {
   font-size: 1.75rem;
   text-align: left;
   color: var(--c-white);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.35);
 }
 
 .hp .area-card__name::after {
   content: none;
 }
 
+/* "View Transfers": a white pill under the name, Verde Profondo text
+   (7.2:1 on white, whatever the photo). Hover and focus fill it green. */
 .hp .area-card__more {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  color: var(--c-verde-chiaro);
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--c-white);
+  color: var(--c-verde-profondo);
   font-size: 0.875rem;
   font-weight: 700;
+  line-height: 1.3;
+  transition:
+    background-color 250ms var(--hover-ease),
+    color 250ms var(--hover-ease);
 }
 
 .hp .area-card__more .icon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   transition: transform 250ms var(--hover-ease);
 }
 
-.hp .area-card__link:hover .area-card__more .icon {
+.hp .area-card__link:hover .area-card__more,
+.hp .area-card__link:focus-visible .area-card__more {
+  background: var(--c-verde-profondo);
+  color: var(--c-white);
+}
+
+.hp .area-card__link:hover .area-card__more .icon,
+.hp .area-card__link:focus-visible .area-card__more .icon {
   transform: translateX(4px);
 }
 
@@ -2156,6 +2412,7 @@ body[data-iq-visible] .mobile-bar {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hp-feat__card:hover,
   .hp-service:hover,
   .hp-route:hover,
   .hp .attr-card:hover {

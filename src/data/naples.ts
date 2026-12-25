@@ -36,7 +36,7 @@ export const NAPLES_ID = 'loc-naples';
 export const NAPLES_HERO_PHOTO = 'naples-private-transfer-vesuvius';
 
 // ---------------------------------------------------------------------------
-// Hub switcher: Airport / Train / Port. Fares: PLACEHOLDER(PRICE:loc-naples-{id}-sedan).
+// Hub switcher: Airport / Train / Port. No prices: they are not shown (owner decision, 25 Dec 2026).
 
 export type HubGroup = 'air' | 'rail' | 'sea';
 
@@ -55,7 +55,6 @@ export interface NaplesHub {
   facts: L;
   /** What the "Book" button puts in the pickup field. */
   pickup: L;
-  priceNote: string;
 }
 
 export const naplesHubs: NaplesHub[] = [
@@ -79,7 +78,6 @@ export const naplesHubs: NaplesHub[] = [
     },
     facts: { en: '7 km · ~20 min', it: '7 km · ~20 min' },
     pickup: { en: 'Naples Airport (NAP)', it: 'Aeroporto di Napoli (NAP)' },
-    priceNote: 'NAP to centre, E-Class',
   },
   {
     id: 'qsr',
@@ -98,7 +96,6 @@ export const naplesHubs: NaplesHub[] = [
     },
     facts: { en: '75 km · ~1 h', it: '75 km · ~1 h' },
     pickup: { en: 'Salerno Airport (QSR)', it: 'Aeroporto di Salerno (QSR)' },
-    priceNote: 'QSR to Naples, E-Class',
   },
   {
     id: 'fco',
@@ -117,7 +114,6 @@ export const naplesHubs: NaplesHub[] = [
     },
     facts: { en: '235 km · ~2 h 45', it: '235 km · ~2 h 45' },
     pickup: { en: 'Rome Fiumicino Airport (FCO)', it: 'Aeroporto di Roma Fiumicino (FCO)' },
-    priceNote: 'FCO to Naples, E-Class',
   },
   {
     id: 'centrale',
@@ -136,7 +132,6 @@ export const naplesHubs: NaplesHub[] = [
     },
     facts: { en: '3 km · ~10 min to the centre', it: '3 km · ~10 min dal centro' },
     pickup: { en: 'Napoli Centrale station', it: 'Stazione Napoli Centrale' },
-    priceNote: 'Centrale to hotel',
   },
   {
     id: 'afragola',
@@ -155,7 +150,6 @@ export const naplesHubs: NaplesHub[] = [
     },
     facts: { en: '15 km · ~25 min to the centre', it: '15 km · ~25 min dal centro' },
     pickup: { en: 'Napoli Afragola station', it: 'Stazione Napoli Afragola' },
-    priceNote: 'Afragola to centre',
   },
   {
     id: 'cruise',
@@ -177,7 +171,6 @@ export const naplesHubs: NaplesHub[] = [
     },
     facts: { en: '0.5 km to Municipio', it: '0,5 km da Municipio' },
     pickup: { en: 'Naples cruise terminal (Stazione Marittima)', it: 'Terminal crociere di Napoli (Stazione Marittima)' },
-    priceNote: 'cruise port to Pompeii',
   },
   {
     id: 'beverello',
@@ -196,7 +189,6 @@ export const naplesHubs: NaplesHub[] = [
     },
     facts: { en: '7 km from NAP · ~25 min', it: '7 km da NAP · ~25 min' },
     pickup: { en: 'Molo Beverello, Naples', it: 'Molo Beverello, Napoli' },
-    priceNote: 'NAP to Molo Beverello',
   },
   {
     id: 'portadimassa',
@@ -215,20 +207,19 @@ export const naplesHubs: NaplesHub[] = [
     },
     facts: { en: '1 km from Beverello', it: '1 km dal Beverello' },
     pickup: { en: 'Calata Porta di Massa, Naples', it: 'Calata Porta di Massa, Napoli' },
-    priceNote: 'NAP to Porta di Massa',
   },
 ];
 
 // ---------------------------------------------------------------------------
-// Fleet comparison table. Capacities and "best for" are the copy file's,
-// all under [[VEHICLE:fleet-capacity]] until confirmed per car.
+// Fleet comparison table: capacities come from src/data/fleet.ts (the shared
+// capacity figures); "best for" is this page's own.
 
-export const naplesFleet: { id: string; pax: L; bags: L; bestFor: L }[] = [
-  { id: 'e-class', pax: { en: 'up to 3', it: 'fino a 3' }, bags: { en: '2 large + 2 small', it: '2 grandi + 2 piccoli' }, bestFor: { en: 'Airport runs and couples', it: 'Transfer aeroporto e coppie' } },
-  { id: '5-series', pax: { en: 'up to 3', it: 'fino a 3' }, bags: { en: '2 large + 2 small', it: '2 grandi + 2 piccoli' }, bestFor: { en: 'Business trips and city transfers', it: 'Viaggi di lavoro e transfer in città' } },
-  { id: 's-class', pax: { en: 'up to 3', it: 'fino a 3' }, bags: { en: '2 large + 2 small', it: '2 grandi + 2 piccoli' }, bestFor: { en: 'VIP arrivals and special occasions', it: 'Arrivi VIP e occasioni speciali' } },
-  { id: '7-series', pax: { en: 'up to 3', it: 'fino a 3' }, bags: { en: '2 large + 2 small', it: '2 grandi + 2 piccoli' }, bestFor: { en: 'Executive travel in full comfort', it: 'Viaggi executive in pieno comfort' } },
-  { id: 'v-class', pax: { en: 'up to 7', it: 'fino a 7' }, bags: { en: '6 large + carry-ons', it: '6 grandi + bagagli a mano' }, bestFor: { en: 'Families, groups and the Amalfi Coast with luggage', it: 'Famiglie, gruppi e Costiera con valigie' } },
+export const naplesFleet: { id: string; bestFor: L }[] = [
+  { id: 'e-class', bestFor: { en: 'Airport runs and couples', it: 'Transfer aeroporto e coppie' } },
+  { id: '5-series', bestFor: { en: 'Business trips and city transfers', it: 'Viaggi di lavoro e transfer in città' } },
+  { id: 's-class', bestFor: { en: 'VIP arrivals and special occasions', it: 'Arrivi VIP e occasioni speciali' } },
+  { id: '7-series', bestFor: { en: 'Executive travel in full comfort', it: 'Viaggi executive in pieno comfort' } },
+  { id: 'v-class', bestFor: { en: 'Families, groups and the Amalfi Coast with luggage', it: 'Famiglie, gruppi e Costiera con valigie' } },
 ];
 
 // ---------------------------------------------------------------------------
@@ -381,8 +372,8 @@ export const naplesDestinations: NaplesDestination[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Bay day trips (stepper) and one-way rides. Prices: PLACEHOLDER(PRICE:
-// loc-naples-trip-{id}). Positano, Amalfi and Ravello link to the Amalfi
+// Bay day trips (stepper) and one-way rides. No prices: they are not shown (owner decision, 25 Dec 2026).
+// Positano, Amalfi and Ravello link to the Amalfi
 // Coast page.
 
 export interface NaplesTrip {
@@ -678,7 +669,6 @@ const en = {
     groups: { air: 'Airport', rail: 'Train', sea: 'Port' },
     waits: 'Where your driver waits',
     tips: 'Tips',
-    from: 'From €',
     book: 'Book a pickup here',
     more: 'See all [Naples airport transfer options](todo:naples-airport-page)',
     note: 'Approximate road figures [[VERIFY:loc-naples-distances]]',
@@ -705,9 +695,9 @@ const en = {
     heading: 'Our cars for Naples and the Bay',
     lead: 'Every car is a recent Mercedes or BMW with air conditioning, Wi-Fi and bottled water. Pick the one that fits your group and your luggage.',
     caption: 'Our cars compared by passengers, luggage and best use',
-    cols: { car: 'Car', pax: 'Passengers', bags: 'Luggage', best: 'Best for' },
+    cols: { car: 'Car', pax: 'Max passengers', bags: 'Large suitcases', hand: 'Hand bags', best: 'Best for' },
     book: 'Book',
-    note: 'Capacities: [[VEHICLE:fleet-capacity | confirm per car]]',
+    note: '*A 4th passenger is possible with lighter luggage. Tell us your party size and bags when you ask for a quote and we’ll suggest the right car.',
   },
   destinations: {
     eyebrow: 'Sights',
@@ -723,7 +713,6 @@ const en = {
     half: 'Half day',
     full: 'Full day',
     book: 'Book this trip',
-    from: 'From €',
     amalfi: 'More on the Amalfi Coast',
     oneWayHeading: 'One-way rides from Naples',
     destination: 'Destination',
@@ -861,9 +850,8 @@ const en = {
     heading: 'Ready when you land in Naples',
     body: 'Tell us your flight, train or ship. We’ll send a fixed price and be waiting when you arrive.',
     book: 'Get my fixed price',
-    email: 'Email us',
+    email: 'Email Us',
   },
-  bookNow: 'Book now',
 };
 
 export type NaplesCopy = typeof en;
@@ -925,7 +913,6 @@ const it: NaplesCopy = {
     groups: { air: 'Aeroporto', rail: 'Treno', sea: 'Porto' },
     waits: 'Dove vi aspetta',
     tips: 'Consigli',
-    from: 'Da €',
     book: 'Prenotate il ritiro qui',
     more: 'Tutte le opzioni di [transfer dall’aeroporto di Napoli](todo:naples-airport-page)',
     note: 'Distanze stradali indicative [[VERIFY:loc-naples-distances]]',
@@ -952,9 +939,9 @@ const it: NaplesCopy = {
     heading: 'Le nostre auto per Napoli e il Golfo',
     lead: 'Ogni auto è una Mercedes o BMW recente, con aria condizionata, Wi-Fi e acqua a bordo. Scegliete quella adatta al vostro gruppo e ai vostri bagagli.',
     caption: 'Le nostre auto a confronto per passeggeri, bagagli e uso ideale',
-    cols: { car: 'Auto', pax: 'Passeggeri', bags: 'Bagagli', best: 'Ideale per' },
+    cols: { car: 'Auto', pax: 'Passeggeri max', bags: 'Valigie grandi', hand: 'Bagagli a mano', best: 'Ideale per' },
     book: 'Prenotate',
-    note: 'Capienza: [[VEHICLE:fleet-capacity]]',
+    note: '*Un 4° passeggero è possibile con bagagli leggeri. Indicateci quante persone e quanti bagagli avete quando richiedete un preventivo e vi consigliamo l’auto giusta.',
   },
   destinations: {
     eyebrow: 'Da vedere',
@@ -970,7 +957,6 @@ const it: NaplesCopy = {
     half: 'Mezza giornata',
     full: 'Giornata intera',
     book: 'Prenotate questa gita',
-    from: 'Da €',
     amalfi: 'Scoprite la Costiera Amalfitana',
     oneWayHeading: 'Transfer di sola andata da Napoli',
     destination: 'Destinazione',
@@ -1110,7 +1096,6 @@ const it: NaplesCopy = {
     book: 'Ricevete il prezzo fisso',
     email: 'Scriveteci',
   },
-  bookNow: 'Prenotate ora',
 };
 
 export const naplesCopy: Record<Lang, NaplesCopy> = { en, it };

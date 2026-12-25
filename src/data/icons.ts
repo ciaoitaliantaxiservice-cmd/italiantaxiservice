@@ -81,4 +81,5 @@ export type IconName =
   // Homepage instant quote
   | 'minus' // passenger stepper: fewer
   | 'arrow-up-down' // swap pickup and destination
-  | 'send'; // send the quote request
+  | 'send' // send the quote request
+  | 'trending-up'; // homepage: "We're growing"

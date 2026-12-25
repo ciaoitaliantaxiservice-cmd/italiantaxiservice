@@ -1,12 +1,12 @@
-import type { ReactNode } from 'react';
 import Icon from '../Icon';
 import Picture from '../Picture';
 import { ImagePlaceholder, Marker } from '../Placeholders';
 import FleetScript from '../FleetScript';
+import CapacityTable from '../CapacityTable';
 import { altFor } from '../../data/image-alt';
 import { t } from '../../data/content';
 import { routes, type Lang } from '../../data/i18n';
-import { fleet, fleetCategories, vehiclePlaceholderIds } from '../../data/fleet';
+import { fleet, fleetCategories, vehiclePlaceholderIds, capacitySpecs } from '../../data/fleet';
 
 // The slide is ~84% of the media column (the next car peeks in beside it).
 const slideSizes = '(min-width: 80rem) 600px, (min-width: 64rem) 48vw, 84vw';
@@ -18,19 +18,10 @@ const slideSizes = '(min-width: 80rem) 600px, (min-width: 64rem) 48vw, 84vw';
 const NO_JS_CSS =
   '.fleet__tabs,.fleet__nav,.fleet__thumbs{display:none}.fleet__copy{display:flex;flex-direction:column;gap:var(--s-10)}.fleet__item{visibility:visible;opacity:1;transform:none}';
 
-/** "Up to {n} passengers" with {n} filled by text or a placeholder marker. */
-function fill(template: string, value: ReactNode): ReactNode {
-  const [before, after = ''] = template.split('{n}');
-  return (
-    <>
-      {before}
-      {value}
-      {after}
-    </>
-  );
-}
-
-/** Homepage: "Vehicle types" / "La nostra flotta". */
+/**
+ * Homepage: "Vehicle types" / "La nostra flotta". The spec badges and the
+ * capacity table under the viewer both read src/data/fleet.ts (capacity).
+ */
 export default function Fleet({ lang }: { lang: Lang }) {
   const c = t(lang).home.fleet;
   const tabs = fleetCategories.filter((cat) => fleet.some((v) => v.categories.includes(cat.id)));
@@ -75,6 +66,7 @@ export default function Fleet({ lang }: { lang: Lang }) {
           <div className="fleet__copy">
             {fleet.map((v) => {
               const ids = vehiclePlaceholderIds(v);
+              const specs = capacitySpecs(v, lang);
               return (
                 <article
                   key={v.id}
@@ -84,23 +76,23 @@ export default function Fleet({ lang }: { lang: Lang }) {
                   data-state={v.id === activeId ? 'active' : 'after'}
                 >
                   <ul className="fleet__badges">
-                    <li>
-                      <Icon name="users" />
-                      <span>{fill(c.passengers, v.passengers ?? <Marker type="VEHICLE" id={ids.pax} />)}</span>
-                    </li>
-                    <li>
-                      <Icon name="luggage" />
-                      <span>{fill(c.suitcases, v.suitcases ?? <Marker type="VEHICLE" id={ids.bags} />)}</span>
-                    </li>
-                    <li>
-                      <Icon name="tag" />
-                      <span>
-                        {fill(
-                          c.priceFrom,
-                          v.priceFrom != null ? c.formatPrice(v.priceFrom) : <Marker type="PRICE" id={ids.price} />
-                        )}
-                      </span>
-                    </li>
+                    {specs ? (
+                      specs.map((spec) => (
+                        <li key={spec.icon}>
+                          <Icon name={spec.icon} />
+                          <span>
+                            <span className="visually-hidden">{`${spec.label}: `}</span>
+                            {spec.value}
+                          </span>
+                        </li>
+                      ))
+                    ) : (
+                      <li>
+                        <Icon name="users" />
+                        {/* PLACEHOLDER(VEHICLE:{id}-capacity) until the figures are supplied */}
+                        <Marker type="VEHICLE" id={ids.capacity} note={v.name.en} />
+                      </li>
+                    )}
                   </ul>
 
                   <h3>{v.name[lang]}</h3>
@@ -219,6 +211,8 @@ export default function Fleet({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ul>
+
+        <CapacityTable lang={lang} className="fleet__capacity" />
       </div>
 
       <noscript dangerouslySetInnerHTML={{ __html: `<style>${NO_JS_CSS}</style>` }} />

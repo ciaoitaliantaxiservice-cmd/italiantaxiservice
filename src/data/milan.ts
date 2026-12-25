@@ -29,7 +29,7 @@ type L = Record<Lang, string>;
 export const MILAN_ID = 'loc-milan';
 
 // ---------------------------------------------------------------------------
-// Airports and the main station. Fares: PLACEHOLDER(PRICE:loc-milan-{id}-from).
+// Airports and the main station. No fares: prices are not shown (25 Dec 2026).
 // Airport pages are not built yet: see TODO-LINKS.md.
 
 export const milanGateways: Gateway[] = [
@@ -84,8 +84,8 @@ export const milanGateways: Gateway[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Intercity routes and day trips, grouped. Prices:
-// PLACEHOLDER(PRICE:loc-milan-route-{id}-from). Route pages: TODO-LINKS.md.
+// Intercity routes and day trips, grouped. No prices (not shown, 25 Dec 2026).
+// Route pages: TODO-LINKS.md.
 
 export type MilanRouteGroup = 'lakes' | 'outlets' | 'cities';
 
@@ -278,12 +278,10 @@ const en = {
     eyebrow: 'Premium fleet',
     heading: 'Luxury chauffeur cars in Milan',
     lead: 'Business and first-class saloons and a luxury van, each driven by a professional chauffeur. One price per vehicle, not per person.',
-    passengers: 'Passengers',
-    bags: 'Bags',
+    capacity: 'Capacity',
     ac: 'Air conditioning',
     childSeat: 'Child seat on request',
     bestFor: 'Best for',
-    from: 'From',
     book: 'Book this car',
     similar: 'Each car is the model shown or a similar premium model of the same class.',
   },
@@ -291,7 +289,6 @@ const en = {
     eyebrow: 'Airports & station',
     heading: 'Milan airport taxi service',
     lead: 'A taxi transfer from Milan airport with a chauffeur who tracks your flight, waits in arrivals with your name and takes you straight to your door. Bergamo included.',
-    fare: 'Fixed fare to central Milan',
     book: 'Book a pickup',
   },
   routes: {
@@ -300,7 +297,6 @@ const en = {
     lead: 'Lakes, outlets and cities across the north, door to door, with stops wherever you like.',
     distance: 'Distance',
     time: 'Approx. time',
-    from: 'From',
     book: 'Book',
     note: 'Typical drive times in normal traffic. Allow extra at rush hour, on Friday evenings and on summer weekends towards the lakes. Lugano is in Switzerland: bring a passport or ID card.',
   },
@@ -423,7 +419,6 @@ const en = {
     book: 'Book now',
   },
   /** Sticky phone bar on this page. */
-  bookNow: 'Book now',
 };
 
 export type MilanCopy = typeof en;
@@ -463,12 +458,10 @@ const it: MilanCopy = {
     eyebrow: 'Flotta premium',
     heading: 'Auto di lusso con autista a Milano',
     lead: 'Berline business e di rappresentanza e un van di lusso, sempre con autista professionista. Un prezzo per veicolo, non a persona.',
-    passengers: 'Passeggeri',
-    bags: 'Bagagli',
+    capacity: 'Capienza',
     ac: 'Aria condizionata',
     childSeat: 'Seggiolino su richiesta',
     bestFor: 'Ideale per',
-    from: 'Da',
     book: 'Prenotate quest’auto',
     similar: 'Ogni auto è il modello indicato o un modello premium equivalente della stessa categoria.',
   },
@@ -476,7 +469,6 @@ const it: MilanCopy = {
     eyebrow: 'Aeroporti e stazione',
     heading: 'Taxi dagli aeroporti di Milano',
     lead: 'Un transfer dall’aeroporto con autista che segue il volo, vi aspetta agli arrivi con il vostro nome e vi porta fino alla porta. Anche da Bergamo Orio al Serio.',
-    fare: 'Tariffa fissa per il centro di Milano',
     book: 'Prenotate il ritiro',
   },
   routes: {
@@ -485,7 +477,6 @@ const it: MilanCopy = {
     lead: 'Laghi, outlet e città del Nord, porta a porta, con soste dove volete.',
     distance: 'Distanza',
     time: 'Tempo indicativo',
-    from: 'Da',
     book: 'Prenotate',
     note: 'Tempi di guida tipici con traffico normale. Calcolate un margine nelle ore di punta, il venerdì sera e nei weekend estivi verso i laghi. Lugano è in Svizzera: portate passaporto o carta d’identità.',
   },
@@ -607,7 +598,6 @@ const it: MilanCopy = {
     body: 'Inviateci tratta e data del viaggio: rispondiamo con un unico prezzo fisso, pedaggi e attesa inclusi.',
     book: 'Prenotate ora',
   },
-  bookNow: 'Prenotate ora',
 };
 
 export const milanCopy: Record<Lang, MilanCopy> = { en, it };

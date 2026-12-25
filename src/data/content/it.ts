@@ -14,12 +14,26 @@ export const it = {
       'Un’auto, un autista, una tariffa concordata prima di partire. Organizziamo transfer privati e servizi con autista fra aeroporti, città e coste italiane, con un preventivo scritto e nessun supplemento a sorpresa alla fine del viaggio.',
     /** Le parole dell’H1 (seo.ts → meta.home.it.h1) in corsivo verde. */
     heroAccent: 'in tutta Italia',
-    heroTrust: [
-      'Attivi 24 ore su 24',
-      'Tariffa fissa concordata',
-      'Monitoraggio di voli e treni',
-      'Autisti della zona',
-      'Fattura su richiesta',
+    /**
+     * I badge "Stiamo crescendo" sotto il modulo di preventivo. Le tre cifre
+     * del titolare (25 dic 2026); non aggiungetene altre. Le stesse cifre
+     * compaiono nelle statistiche di "Dove operiamo".
+     */
+    growing: {
+      lead: 'Stiamo crescendo',
+      items: [
+        { icon: 'building' as IconName, value: 20, suffix: '+', label: 'città' },
+        { icon: 'plane' as IconName, value: 30, suffix: '+', label: 'aeroporti' },
+        { icon: 'calendar' as IconName, value: 3, suffix: '', label: 'anni di servizio' },
+      ],
+    },
+    /** Le schede dei vantaggi sotto i badge (la seconda ha il riquadro rosso). */
+    features: [
+      { icon: 'clock' as IconName, title: 'Disponibili 24/7', body: 'Corse prenotate, giorno e notte' },
+      { icon: 'tag' as IconName, title: 'Preventivo fisso', body: 'Nessun costo nascosto o sorpresa' },
+      { icon: 'plane-landing' as IconName, title: 'Monitoraggio voli e treni', body: 'Ritiro adattato ai ritardi' },
+      { icon: 'messages' as IconName, title: 'Autisti che parlano inglese', body: 'Comunicazione chiara e semplice' },
+      { icon: 'baby' as IconName, title: 'Seggiolini disponibili', body: 'Su richiesta al momento della prenotazione' },
     ],
     /** Titolo (tooltip) dell’illustrazione dell’hero; l’alt è in content/image-alt-text.md. */
     heroImageTitle: 'Transfer privato con autista dall’aeroporto di Roma',
@@ -96,12 +110,12 @@ export const it = {
         body: 'Punto di ritiro, destinazione, data, ora e numero di passeggeri. Dal modulo o con una breve email.',
       },
       {
-        title: 'Riceve un preventivo scritto',
+        title: 'Ricevete un preventivo scritto',
         body: 'Una cifra sola che comprende vettura, autista, pedaggi e attesa inclusa. Se qualcosa può farla salire, lo diciamo prima.',
       },
       {
         title: 'Confermate e ce ne occupiamo noi',
-        body: 'Il giorno prima riceve nome e numero dell’autista, più un referente da chiamare se cambia qualcosa.',
+        body: 'Il giorno prima ricevete nome e numero dell’autista, più un referente da chiamare se cambia qualcosa.',
       },
     ],
 
@@ -109,12 +123,12 @@ export const it = {
     routesLead:
       'Alcuni esempi per dare un’idea di distanze e tempi. Ogni preventivo viene costruito sull’indirizzo esatto di ritiro e sul numero di persone.',
     routes: [
-      { from: 'Aeroporto di Fiumicino (FCO)', to: 'Roma centro', time: 'circa 45 min', price: '[[TARIFFA]]' },
-      { from: 'Aeroporto di Malpensa (MXP)', to: 'Milano centro', time: 'circa 50 min', price: '[[TARIFFA]]' },
-      { from: 'Milano', to: 'Lago di Como', time: 'circa 1 h 15', price: '[[TARIFFA]]' },
-      { from: 'Aeroporto di Napoli (NAP)', to: 'Sorrento', time: 'circa 1 h 15', price: '[[TARIFFA]]' },
-      { from: 'Firenze', to: 'Chianti (giornata intera)', time: 'fino a 8 h', price: '[[TARIFFA]]' },
-      { from: 'Aeroporto di Venezia (VCE)', to: 'Piazzale Roma', time: 'circa 25 min', price: '[[TARIFFA]]' },
+      { from: 'Aeroporto di Fiumicino (FCO)', to: 'Roma centro', time: 'circa 45 min' },
+      { from: 'Aeroporto di Malpensa (MXP)', to: 'Milano centro', time: 'circa 50 min' },
+      { from: 'Milano', to: 'Lago di Como', time: 'circa 1 h 15' },
+      { from: 'Aeroporto di Napoli (NAP)', to: 'Sorrento', time: 'circa 1 h 15' },
+      { from: 'Firenze', to: 'Chianti (giornata intera)', time: 'fino a 8 h' },
+      { from: 'Aeroporto di Venezia (VCE)', to: 'Piazzale Roma', time: 'circa 25 min' },
     ],
     routesNote:
       'I tempi indicati valgono in condizioni di traffico normali e non sono garantiti. Le tariffe sono per vettura e non per passeggero.',
@@ -123,7 +137,10 @@ export const it = {
     links: {
       quoteThis: 'Preventivo per questa tratta',
       quoteFor: 'Chiedete un preventivo',
-      orEmail: 'oppure scriveteci',
+      /** Piccolo separatore fra il pulsante rosso e "Scriveteci". */
+      or: 'oppure',
+      /** Etichetta sopra l’elenco delle schede dei servizi. */
+      included: 'Cosa è incluso',
       viewTransfers: 'Vedete i transfer',
       stillHeading: 'Avete ancora una domanda?',
       stillBody: 'Scriveteci la tratta o la domanda: vi risponde una persona vera.',
@@ -191,11 +208,11 @@ export const it = {
     areas: {
       heading: 'Dove operiamo',
       lead: 'Dalle città con aeroporto ai laghi e alla costa: gli autisti che vi mandiamo conoscono bene le strade su cui lavorano.',
-      // Valori segnaposto finché non sono confermati: [[TEXT:stat-1]], [[TEXT:stat-2]], [[TEXT:stat-3]].
+      // Le cifre del titolare (25 dic 2026), le stesse dei badge "Stiamo crescendo".
       stats: [
-        { id: 'stat-1', value: null as string | null, label: 'Città e zone servite' },
-        { id: 'stat-2', value: null as string | null, label: 'Aeroporti coperti' },
-        { id: 'stat-3', value: null as string | null, label: 'Anni di servizio' },
+        { id: 'stat-1', value: '20+' as string | null, label: 'Città e zone servite' },
+        { id: 'stat-2', value: '30+' as string | null, label: 'Aeroporti coperti' },
+        { id: 'stat-3', value: '3' as string | null, label: 'Anni di servizio' },
       ],
       browseHeading: 'Cerca per zona',
       carouselLabel: 'Zone servite',
@@ -209,10 +226,6 @@ export const it = {
       heading: 'La nostra flotta',
       lead: 'Scegliamo ogni auto in base al percorso, ai bagagli e all’occasione, e saprete quale arriva prima di confermare.',
       tabsLabel: 'Veicoli per tipo di viaggio',
-      passengers: 'Fino a {n} passeggeri',
-      suitcases: '{n} valigie grandi',
-      priceFrom: 'Da {n}',
-      formatPrice: (n: number) => `€ ${n.toLocaleString('it-IT')}`,
       bestFor: 'Ideale per:',
       prev: 'Veicolo precedente',
       next: 'Veicolo successivo',

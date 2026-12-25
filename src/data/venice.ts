@@ -54,8 +54,8 @@ export const VENICE_ID = 'loc-venice';
 export const VENICE_HERO_PHOTO = 'venezia-transfer-piazzale-roma';
 
 // ---------------------------------------------------------------------------
-// Airports, stations and cruise terminals: the ticket-stub cards. Fares:
-// PLACEHOLDER(PRICE:loc-venice-{id}-sedan). Airport pages: TODO-LINKS.md.
+// Airports, stations and cruise terminals: the ticket-stub cards.
+// No prices: they are not shown (owner decision, 25 Dec 2026). Airport pages: TODO-LINKS.md.
 
 export interface VeniceGateway {
   id: string;
@@ -70,8 +70,6 @@ export interface VeniceGateway {
   chips: Record<Lang, string[]>;
   /** What the "Book" button puts in the pickup field. */
   pickup: L;
-  /** Brief for the price placeholder (English, for the tooltip). */
-  priceNote: string;
 }
 
 export const veniceGateways: VeniceGateway[] = [
@@ -87,7 +85,6 @@ export const veniceGateways: VeniceGateway[] = [
     facts: { en: '13 km · ~20 min', it: '13 km · ~20 min' },
     chips: { en: ['Meet & greet', 'Flight tracking'], it: ['Accoglienza agli arrivi', 'Monitoraggio volo'] },
     pickup: { en: 'Venice Marco Polo Airport (VCE)', it: 'Aeroporto Marco Polo (VCE)' },
-    priceNote: 'VCE to Piazzale Roma, E-Class',
   },
   {
     id: 'tsf',
@@ -101,7 +98,6 @@ export const veniceGateways: VeniceGateway[] = [
     facts: { en: '40 km · ~35 min', it: '40 km · ~35 min' },
     chips: { en: ['Meet & greet', 'Child seats on request'], it: ['Accoglienza agli arrivi', 'Seggiolini su richiesta'] },
     pickup: { en: 'Treviso Airport (TSF)', it: 'Aeroporto di Treviso (TSF)' },
-    priceNote: 'TSF to Piazzale Roma, E-Class',
   },
   {
     id: 'vrn',
@@ -115,7 +111,6 @@ export const veniceGateways: VeniceGateway[] = [
     facts: { en: '120 km · ~1 h 20', it: '120 km · ~1 h 20' },
     chips: { en: ['Meet & greet'], it: ['Accoglienza agli arrivi'] },
     pickup: { en: 'Verona Airport (VRN)', it: 'Aeroporto di Verona (VRN)' },
-    priceNote: 'VRN to Piazzale Roma, E-Class',
   },
   {
     id: 'santa-lucia',
@@ -129,7 +124,6 @@ export const veniceGateways: VeniceGateway[] = [
     facts: { en: '5 min on foot', it: '5 min a piedi' },
     chips: { en: ['Meeting at the exit', 'Luggage help'], it: ['Accoglienza all’uscita', 'Aiuto con i bagagli'] },
     pickup: { en: 'Venezia Santa Lucia station', it: 'Stazione Venezia Santa Lucia' },
-    priceNote: 'Santa Lucia (via Piazzale Roma) to destination',
   },
   {
     id: 'mestre',
@@ -143,7 +137,6 @@ export const veniceGateways: VeniceGateway[] = [
     facts: { en: '9 km · ~15 min', it: '9 km · ~15 min' },
     chips: { en: ['Kerbside pickup', 'Luggage help'], it: ['Ritiro davanti alla stazione', 'Aiuto con i bagagli'] },
     pickup: { en: 'Venezia Mestre station', it: 'Stazione Venezia Mestre' },
-    priceNote: 'Mestre station to destination',
   },
   {
     id: 'cruise',
@@ -157,15 +150,13 @@ export const veniceGateways: VeniceGateway[] = [
     facts: { en: '1–15 km · 5–25 min', it: '1–15 km · 5–25 min' },
     chips: { en: ['Quayside meeting', 'Airport connections'], it: ['Accoglienza in banchina', 'Coincidenze con l’aeroporto'] },
     pickup: { en: 'Venice cruise terminal', it: 'Terminal crociere di Venezia' },
-    priceNote: 'Cruise terminal to VCE, E-Class',
   },
 ];
 
 // ---------------------------------------------------------------------------
 // Fleet: the shared premium fleet (src/data/fleet.ts), shown as a tabbed
 // viewer. Venice adds its own chips and "best for" line per car. Capacities
-// stay the shared [[VEHICLE:{id}-pax]] / [[VEHICLE:{id}-bags]] until confirmed.
-// Prices: PLACEHOLDER(PRICE:loc-venice-{id}-from).
+// are the shared figures in src/data/fleet.ts. No prices: they are not shown (owner decision, 25 Dec 2026).
 
 export const veniceFleetExtras: Record<string, { chips: Record<Lang, string[]>; bestFor: L }> = {
   'e-class': {
@@ -504,8 +495,8 @@ export const monthFlagIcon: Record<MonthFlag, IconName> = {
 export const VENICE_ACCESS_FEE_URL = 'https://cda.ve.it/';
 
 // ---------------------------------------------------------------------------
-// Day trips (driver waits) and one-way rides: the route ribbon. Prices:
-// PLACEHOLDER(PRICE:loc-venice-trip-{id}). Route pages: TODO-LINKS.md.
+// Day trips (driver waits) and one-way rides: the route ribbon.
+// No prices: they are not shown (owner decision, 25 Dec 2026). Route pages: TODO-LINKS.md.
 
 export interface VeniceRide {
   id: string;
@@ -928,7 +919,6 @@ const en = {
     eyebrow: 'Arrivals',
     heading: 'Venice airport, station and cruise port transfers',
     lead: 'Three airports, two stations and the cruise terminals. We meet you at each one, with the distance and drive time from Piazzale Roma.',
-    from: 'From',
     book: 'Book a pickup',
     more: 'See all [Venice airport transfer options](todo:venice-airport-page)',
     note: 'Road distances and typical drive times from Piazzale Roma [[VERIFY:loc-venice-distances]]',
@@ -938,10 +928,7 @@ const en = {
     heading: 'Our Venice fleet: Mercedes and BMW, nothing less',
     lead: 'Cruise luggage, airport runs and long days in the mountains. Pick a car to see what it carries.',
     tabsLabel: 'Choose a car',
-    passengers: 'passengers',
-    bags: 'suitcases',
     bestFor: 'Best for',
-    from: 'From',
     book: 'Book this car',
   },
   destinations: {
@@ -999,7 +986,6 @@ const en = {
     tabTrips: 'Day trips',
     tabTransfers: 'One-way rides',
     tripsNote: 'Driver waits while you explore',
-    from: 'From',
     book: 'Book this ride',
     routePage: 'Route guide',
     crossBorder: 'Cross-border',
@@ -1124,10 +1110,9 @@ const en = {
     heading: 'Ready when you land in Venice',
     body: 'Send your flight, train or ship and get a fixed price to Piazzale Roma, the cruise terminal or anywhere in the Veneto.',
     book: 'Get my fixed price',
-    email: 'Email us',
+    email: 'Email Us',
   },
   /** Sticky phone bar on this page. */
-  bookNow: 'Book now',
 };
 
 export type VeniceCopy = typeof en;
@@ -1218,7 +1203,6 @@ const it: VeniceCopy = {
     eyebrow: 'Arrivi',
     heading: 'Transfer da aeroporto, stazione e porto crociere a Venezia',
     lead: 'Tre aeroporti, due stazioni e i terminal crociere. Vi aspettiamo in ognuno, con distanza e tempo di guida da Piazzale Roma.',
-    from: 'Da',
     book: 'Prenotate il ritiro',
     more: 'Scoprite tutti i [transfer dall’aeroporto di Venezia](todo:venice-airport-page)',
     note: 'Distanze stradali e tempi di guida indicativi da Piazzale Roma [[VERIFY:loc-venice-distances]]',
@@ -1228,10 +1212,7 @@ const it: VeniceCopy = {
     heading: 'La nostra flotta a Venezia: solo Mercedes e BMW',
     lead: 'Bagagli da crociera, transfer aeroporto e lunghe giornate in montagna. Scegliete un’auto per vedere cosa porta.',
     tabsLabel: 'Scegliete un’auto',
-    passengers: 'passeggeri',
-    bags: 'valigie',
     bestFor: 'Ideale per',
-    from: 'Da',
     book: 'Prenotate quest’auto',
   },
   destinations: {
@@ -1289,7 +1270,6 @@ const it: VeniceCopy = {
     tabTrips: 'Gite in giornata',
     tabTransfers: 'Transfer di sola andata',
     tripsNote: 'L’autista vi aspetta',
-    from: 'Da',
     book: 'Prenotate questo viaggio',
     routePage: 'Guida alla tratta',
     crossBorder: 'Oltre confine',
@@ -1416,7 +1396,6 @@ const it: VeniceCopy = {
     book: 'Ricevete il prezzo fisso',
     email: 'Scriveteci',
   },
-  bookNow: 'Prenotate ora',
 };
 
 export const veniceCopy: Record<Lang, VeniceCopy> = { en, it };

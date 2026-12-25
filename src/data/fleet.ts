@@ -1,4 +1,5 @@
 import type { Lang } from './i18n';
+import type { IconName } from './icons';
 
 /**
  * The one fleet, shared by every page: the homepage "Vehicle types" section,
@@ -8,9 +9,13 @@ import type { Lang } from './i18n';
  * decision, 24 Nov 2026): Mercedes-Benz E-Class, S-Class and V-Class, BMW
  * 5 Series and 7 Series. Add or remove a car here and every page follows.
  *
- * Unknown facts stay `null` and render as visible placeholders
- * ([[VEHICLE:s-class-bags]], [[PRICE:s-class-from]]…). Fill them in with real
- * numbers only; they never reach the JSON-LD. Tracked in docs/PLACEHOLDERS.md.
+ * Capacity (owner's figures, 25 Dec 2026) is in `capacity`: the one source
+ * for the capacity table (CapacityTable.tsx) and every fleet card's spec
+ * chips. A car without confirmed figures has no `capacity` and shows
+ * [[VEHICLE:{id}-capacity]] instead (the V-Class, for now). Never a guess.
+ *
+ * No prices: prices are intentionally not shown on the site (owner decision,
+ * 25 Dec 2026; see docs/PLACEHOLDERS.md).
  * Each car is "or similar": the model class is promised, not a specific car.
  */
 
@@ -22,6 +27,31 @@ export const fleetCategories: { id: FleetCategory; label: Record<Lang, string> }
   { id: 'groups', label: { en: 'Small groups', it: 'Piccoli gruppi' } },
   { id: 'events', label: { en: 'Events', it: 'Eventi' } },
 ];
+
+/** The class pill in the capacity table: Business or First Class. */
+export type VehicleClass = 'business' | 'first';
+
+export const vehicleClassLabel: Record<VehicleClass, string> = {
+  business: 'Business',
+  first: 'First Class',
+};
+
+/**
+ * Confirmed capacity. `table` strings are the capacity table's cells (the
+ * asterisk points at its footnote); `short` strings are the fleet cards'
+ * spec chips.
+ */
+export interface Capacity {
+  cls: VehicleClass;
+  passengers: { table: Record<Lang, string>; short: Record<Lang, string> };
+  suitcases: Record<Lang, string>;
+  handBags: { table: Record<Lang, string>; short: Record<Lang, string> };
+}
+
+const STANDARD_SALOON_BAGS = {
+  table: { en: '2 carry-on bags', it: '2 bagagli a mano' },
+  short: { en: '2 carry-on', it: '2 a mano' },
+};
 
 export interface Vehicle {
   /** Stable id: the ?vehicle= value on the booking link and the placeholder prefix. */
@@ -39,12 +69,10 @@ export interface Vehicle {
   bestFor: Record<Lang, string>;
   /** Short "best for" tags for the location-page cards. */
   bestTags: Record<Lang, string[]>;
-  /** Maximum passengers. null until confirmed. */
+  /** Standard passengers: prefilled in the quote form by the "Book" buttons. null until confirmed. */
   passengers: number | null;
-  /** Large suitcases. null until confirmed. */
-  suitcases: number | null;
-  /** One-way "from" price in EUR. null until confirmed. Never a guess. */
-  priceFrom: number | null;
+  /** Confirmed capacity; absent until the owner supplies the figures. */
+  capacity?: Capacity;
   /**
    * Photo: file name in src/assets/ (no extension) once it exists. Until then
    * the slide shows a placeholder. `altKey` is the row in
@@ -56,8 +84,6 @@ export interface Vehicle {
 
 export const fleet: Vehicle[] = [
   {
-    // PLACEHOLDER(VEHICLE:e-class-pax)
-    // PLACEHOLDER(VEHICLE:e-class-bags) PLACEHOLDER(PRICE:e-class-from)
     id: 'e-class',
     name: { en: 'Mercedes-Benz E-Class', it: 'Mercedes-Benz Classe E' },
     tier: { en: 'Business saloon', it: 'Berlina business' },
@@ -73,15 +99,17 @@ export const fleet: Vehicle[] = [
       it: 'Transfer aeroportuali, tratte fra città, coppie e piccole famiglie',
     },
     bestTags: { en: ['Airport', 'City', 'Business'], it: ['Aeroporto', 'Città', 'Lavoro'] },
-    passengers: null,
-    suitcases: null,
-    priceFrom: null,
+    passengers: 3,
+    capacity: {
+      cls: 'business',
+      passengers: { table: { en: '3 (4 max*)', it: '3 (4 max*)' }, short: { en: '3 (4 max)', it: '3 (4 max)' } },
+      suitcases: { en: '2', it: '2' },
+      handBags: STANDARD_SALOON_BAGS,
+    },
     altKey: 'mercedes-e-class-chauffeur-car',
     photo: 'mercedes-e-class-chauffeur-car',
   },
   {
-    // PLACEHOLDER(VEHICLE:5-series-pax)
-    // PLACEHOLDER(VEHICLE:5-series-bags) PLACEHOLDER(PRICE:5-series-from)
     id: '5-series',
     name: { en: 'BMW 5 Series', it: 'BMW Serie 5' },
     tier: { en: 'Business saloon', it: 'Berlina business' },
@@ -97,15 +125,17 @@ export const fleet: Vehicle[] = [
       it: 'Trasferte di lavoro e lunghe percorrenze fra città',
     },
     bestTags: { en: ['Business', 'Long distance'], it: ['Lavoro', 'Lunghe tratte'] },
-    passengers: null,
-    suitcases: null,
-    priceFrom: null,
+    passengers: 3,
+    capacity: {
+      cls: 'business',
+      passengers: { table: { en: '3 (4 max*)', it: '3 (4 max*)' }, short: { en: '3 (4 max)', it: '3 (4 max)' } },
+      suitcases: { en: '2', it: '2' },
+      handBags: STANDARD_SALOON_BAGS,
+    },
     altKey: 'bmw-5-series-chauffeur-car',
     photo: 'bmw-5-series-chauffeur-car',
   },
   {
-    // PLACEHOLDER(VEHICLE:s-class-pax)
-    // PLACEHOLDER(VEHICLE:s-class-bags) PLACEHOLDER(PRICE:s-class-from)
     id: 's-class',
     name: { en: 'Mercedes-Benz S-Class', it: 'Mercedes-Benz Classe S' },
     tier: { en: 'First-class saloon', it: 'Berlina di rappresentanza' },
@@ -121,15 +151,20 @@ export const fleet: Vehicle[] = [
       it: 'Ospiti VIP, dirigenti, matrimoni e arrivi da voli intercontinentali',
     },
     bestTags: { en: ['VIP', 'Executives', 'Weddings'], it: ['VIP', 'Dirigenti', 'Matrimoni'] },
-    passengers: null,
-    suitcases: null,
-    priceFrom: null,
+    passengers: 3,
+    capacity: {
+      cls: 'first',
+      passengers: {
+        table: { en: '3 (2 with center console)', it: '3 (2 con bracciolo centrale)' },
+        short: { en: '3 (2 with console)', it: '3 (2 con bracciolo)' },
+      },
+      suitcases: { en: '2', it: '2' },
+      handBags: STANDARD_SALOON_BAGS,
+    },
     altKey: 'mercedes-s-class-chauffeur-car',
     photo: 'mercedes-s-class-chauffeur-car',
   },
   {
-    // PLACEHOLDER(VEHICLE:7-series-pax)
-    // PLACEHOLDER(VEHICLE:7-series-bags) PLACEHOLDER(PRICE:7-series-from)
     id: '7-series',
     name: { en: 'BMW 7 Series', it: 'BMW Serie 7' },
     tier: { en: 'First-class saloon', it: 'Berlina di rappresentanza' },
@@ -145,15 +180,20 @@ export const fleet: Vehicle[] = [
       it: 'Dirigenti, occasioni speciali e arrivi da voli intercontinentali',
     },
     bestTags: { en: ['Executives', 'Events', 'Long-haul'], it: ['Dirigenti', 'Eventi', 'Voli lunghi'] },
-    passengers: null,
-    suitcases: null,
-    priceFrom: null,
+    passengers: 3,
+    capacity: {
+      cls: 'first',
+      passengers: {
+        table: { en: '3 (2 with center console)', it: '3 (2 con bracciolo centrale)' },
+        short: { en: '3 (2 with console)', it: '3 (2 con bracciolo)' },
+      },
+      suitcases: { en: '2 (up to 3)', it: '2 (fino a 3)' },
+      handBags: STANDARD_SALOON_BAGS,
+    },
     altKey: 'bmw-7-series-chauffeur-car',
     photo: 'bmw-7-series-chauffeur-car',
   },
   {
-    // PLACEHOLDER(VEHICLE:v-class-pax)
-    // PLACEHOLDER(VEHICLE:v-class-bags) PLACEHOLDER(PRICE:v-class-from)
     id: 'v-class',
     name: { en: 'Mercedes-Benz V-Class', it: 'Mercedes-Benz Classe V' },
     tier: { en: 'Luxury van', it: 'Van di lusso' },
@@ -169,9 +209,8 @@ export const fleet: Vehicle[] = [
       it: 'Famiglie, piccoli gruppi, eventi e tanti bagagli',
     },
     bestTags: { en: ['Families', 'Groups', 'Events'], it: ['Famiglie', 'Gruppi', 'Eventi'] },
+    // PLACEHOLDER(VEHICLE:v-class-capacity): no figures supplied yet.
     passengers: null,
-    suitcases: null,
-    priceFrom: null,
     altKey: 'mercedes-v-class-chauffeur-car',
     photo: 'mercedes-v-class-chauffeur-car',
   },
@@ -180,11 +219,37 @@ export const fleet: Vehicle[] = [
 /** Placeholder ids, shared by EN and IT (see docs/PLACEHOLDERS.md). */
 export const vehiclePlaceholderIds = (v: Vehicle) => ({
   img: `vehicle-${v.id}`,
-  pax: `${v.id}-pax`,
-  bags: `${v.id}-bags`,
-  price: `${v.id}-from`,
+  capacity: `${v.id}-capacity`,
 });
 
 export function vehicleById(id: string): Vehicle | undefined {
   return fleet.find((v) => v.id === id);
+}
+
+/** One spec chip on a fleet card: icon, its spoken label and the value shown. */
+export interface CapacitySpec {
+  icon: IconName;
+  label: string;
+  value: string;
+}
+
+const specLabels: Record<Lang, { passengers: string; suitcases: string; handBags: string }> = {
+  en: { passengers: 'Passengers', suitcases: 'Large suitcases', handBags: 'Hand bags' },
+  it: { passengers: 'Passeggeri', suitcases: 'Valigie grandi', handBags: 'Bagagli a mano' },
+};
+
+/**
+ * The spec chips every fleet card shows (passengers, suitcases, hand bags),
+ * read from `capacity` so they always match the capacity table. null when the
+ * car has no confirmed figures: the card shows its capacity placeholder.
+ */
+export function capacitySpecs(v: Vehicle, lang: Lang): CapacitySpec[] | null {
+  const cap = v.capacity;
+  if (!cap) return null;
+  const l = specLabels[lang];
+  return [
+    { icon: 'users', label: l.passengers, value: cap.passengers.short[lang] },
+    { icon: 'luggage', label: l.suitcases, value: cap.suitcases[lang] },
+    { icon: 'briefcase', label: l.handBags, value: cap.handBags.short[lang] },
+  ];
 }

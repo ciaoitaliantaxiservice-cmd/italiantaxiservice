@@ -109,7 +109,7 @@ function routePage(kind: Exclude<PageKind, 'city' | 'rome' | 'milan' | 'florence
     crumbsInHero: kind === 'contact',
     // The homepage has its own instant-quote card: the phone bar's red
     // action scrolls to it (and hides while it is on screen).
-    book: kind === 'home' ? { href: '#instant-quote', label: t(lang).home.links.stickyQuote } : undefined,
+    book: kind === 'home' ? { href: '#instant-quote', label: ui[lang].getQuote } : undefined,
   };
 }
 
@@ -139,7 +139,7 @@ function romePage(city: City, lang: Lang): PageDef {
       faqSchema(c.faq.items.map((f) => ({ q: f.q, a: withoutMarkers(f.a) }))),
     ],
     city,
-    book: { href: '#quote-form', label: c.bookNow },
+    book: { href: '#quote-form', label: ui[lang].getQuote },
   };
 }
 
@@ -169,7 +169,7 @@ function milanPage(city: City, lang: Lang): PageDef {
       faqSchema(c.faq.items.map((f) => ({ q: f.q, a: withoutMarkers(f.a) }))),
     ],
     city,
-    book: { href: '#quote-form', label: c.bookNow },
+    book: { href: '#quote-form', label: ui[lang].getQuote },
   };
 }
 
@@ -200,7 +200,7 @@ function florencePage(city: City, lang: Lang): PageDef {
       faqSchema(c.faq.items.map((f) => ({ q: f.q, a: withoutMarkers(f.a) }))),
     ],
     city,
-    book: { href: '#quote-form', label: c.bookNow },
+    book: { href: '#quote-form', label: ui[lang].getQuote },
     crumbsInHero: true,
   };
 }
@@ -232,7 +232,7 @@ function venicePage(city: City, lang: Lang): PageDef {
       faqSchema(c.faq.items.map((f) => ({ q: f.q, a: withoutMarkers(f.a) }))),
     ],
     city,
-    book: { href: '#quote-form', label: c.bookNow },
+    book: { href: '#quote-form', label: ui[lang].getQuote },
     crumbsInHero: true,
   };
 }
@@ -245,7 +245,7 @@ function fullCityPage(
   kind: 'naples' | 'amalfi',
   city: City,
   lang: Lang,
-  c: { meta: { title: string; description: string; ogTitle: string; ogDescription: string }; faq: { items: { q: string; a: string }[] }; bookNow: string },
+  c: { meta: { title: string; description: string; ogTitle: string; ogDescription: string }; faq: { items: { q: string; a: string }[] } },
   service: (lang: Lang, path: string) => unknown
 ): PageDef {
   const path = cityPath(city, lang);
@@ -272,7 +272,7 @@ function fullCityPage(
       faqSchema(c.faq.items.map((f) => ({ q: f.q, a: withoutMarkers(f.a) }))),
     ],
     city,
-    book: { href: '#quote-form', label: c.bookNow },
+    book: { href: '#quote-form', label: ui[lang].getQuote },
     crumbsInHero: true,
   };
 }

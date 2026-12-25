@@ -764,6 +764,19 @@
   }
 }
 
+/* Tablets: with the hand-bags column (25 Dec 2026) the thumbnails would push
+   the table past the screen, so they drop out until 64rem. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .np-fleet__thumb {
+    display: none;
+  }
+
+  .np-fleet th,
+  .np-fleet td {
+    padding-inline: var(--s-3);
+  }
+}
+
 /* ---- 6. Bento grid -------------------------------------------------------- */
 
 .np-bento {

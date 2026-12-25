@@ -87,6 +87,7 @@ import {
   Minus,
   ArrowUpDown,
   Send,
+  TrendingUp,
 } from 'lucide-react';
 import type { IconName } from '../data/icons';
 
@@ -164,6 +165,7 @@ const ICONS = {
   'minus': Minus,
   'arrow-up-down': ArrowUpDown,
   'send': Send,
+  'trending-up': TrendingUp,
 } satisfies Record<IconName, LucideIcon>;
 
 interface Props {

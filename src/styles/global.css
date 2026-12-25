@@ -98,7 +98,16 @@
   --icon-size: 1.5rem; /* 24, Lucide's native grid */
 
   /* Height of the sticky mobile action bar, so content can clear it */
-  --mobile-bar-h: 3.5rem; /* 56: 44px buttons + 6px padding above and below */
+  --mobile-bar-h: 4rem; /* 64: 48px buttons + 8px padding above and below */
+
+  /* Helper tints and the two card shadows, first drawn for the homepage
+     redesign and shared site-wide since the v2 polish (25 Dec 2026): the
+     Email Us pill and the capacity table use them on every page. */
+  --tint-green: #e8f3ec;
+  --tint-red: #fbeaea;
+  --sky: #eef3ef;
+  --shadow-1: 0 1px 2px rgb(15 42 30 / 0.06), 0 4px 16px rgb(15 42 30 / 0.06);
+  --shadow-2: 0 2px 4px rgb(15 42 30 / 0.08), 0 16px 40px rgb(15 42 30 / 0.12);
 }
 
 @media (min-width: 48rem) {

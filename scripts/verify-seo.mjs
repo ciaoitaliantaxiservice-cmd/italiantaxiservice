@@ -8,7 +8,8 @@
  *   3. exactly one <h1>, and no skipped heading levels
  *   4. a self-referencing canonical that matches the page's own URL
  *   5. hreflang sets that are reciprocal and contain exactly one x-default
- *   6. JSON-LD that parses, and contains no licence/rating/price claims
+ *   6. JSON-LD that parses, and contains no licence/rating/price claims;
+ *      no € amounts or [[PRICE]] markers in visible copy either
  *   7. no noindex URL present in sitemap.xml, and every sitemap URL exists
  *   8. no "NCC" or licence wording anywhere in the rendered copy
  *   9. unique titles, descriptions and H1s across all indexable pages
@@ -192,8 +193,9 @@ for (const file of files) {
       continue;
     }
     const text = JSON.stringify(parsed);
-    for (const banned of ['aggregateRating', 'reviewCount', 'ratingValue', 'priceRange']) {
-      if (text.includes(banned)) fail(name, `JSON-LD contains banned property "${banned}"`);
+    // No prices anywhere (owner decision, 25 Dec 2026): no price or offer nodes either.
+    for (const banned of ['aggregateRating', 'reviewCount', 'ratingValue', 'priceRange', '"offers"', '"price"', 'priceCurrency', 'priceSpecification']) {
+      if (text.includes(banned)) fail(name, `JSON-LD contains banned property ${banned}`);
     }
     if (/licen[cs]e/i.test(text)) fail(name, 'JSON-LD mentions a licence');
     if (text.includes('[[') && !text.includes('FAQPage')) {
@@ -203,6 +205,10 @@ for (const file of files) {
 
   // ---- licence / NCC wording in visible copy -----------------------------
   const visible = body.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ');
+
+  // ---- no prices in visible copy (owner decision, 25 Dec 2026) -----------
+  if (body.includes('data-placeholder="PRICE:')) fail(name, 'renders a [[PRICE]] placeholder');
+  if (/€|\bEUR\s?\d|\d\s?EUR\b/.test(visible)) fail(name, 'shows a price (€ or EUR) in visible copy');
   if (/\bNCC\b/.test(visible)) {
     fail(name, 'rendered copy contains "NCC" (a licence category — use "private transfers")');
   }

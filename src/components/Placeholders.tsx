@@ -32,7 +32,8 @@ export default function Placeholders({ text }: { text: string }) {
  * lists every one still in the built site. Tracked in docs/PLACEHOLDERS.md.
  * Never use these in JSON-LD, <title>, meta descriptions or alt text.
  */
-export type MarkerType = 'IMG' | 'PRICE' | 'VEHICLE' | 'TEXT' | 'DATA' | 'VERIFY';
+// No PRICE type: prices are intentionally not shown (owner decision, 25 Dec 2026).
+export type MarkerType = 'IMG' | 'VEHICLE' | 'TEXT' | 'DATA' | 'VERIFY';
 
 export function Marker({ type, id, note }: { type: MarkerType; id: string; note?: string }) {
   return (
@@ -67,18 +68,5 @@ export function ImagePlaceholder({
         <span>{note}</span>
       </span>
     </div>
-  );
-}
-
-/**
- * A price that is not set yet, drawn inside the real price layout as
- * "From €—" (playbook §7.2: prices render inline as a tag). Carries
- * data-placeholder="PRICE:id", like every other marker.
- */
-export function PricePlaceholder({ id, note }: { id: string; note?: string }) {
-  return (
-    <span className="placeholder price-ph" data-placeholder={`PRICE:${id}`} title={note}>
-      €—
-    </span>
   );
 }

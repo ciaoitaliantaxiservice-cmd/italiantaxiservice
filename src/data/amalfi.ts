@@ -333,7 +333,7 @@ export const amalfiDestinations: CoastDestination[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Day-trip postcards (from Amalfi). Prices: PLACEHOLDER(PRICE:loc-amalfi-trip-{id}).
+// Day-trip postcards (from Amalfi). No prices: they are not shown (owner decision, 25 Dec 2026).
 
 export const amalfiTrips: { id: string; name: L; km: number; time: L; line: L; dropoff: L; naplesLink?: boolean }[] = [
   {
@@ -549,7 +549,6 @@ const en = {
       { id: 'special', title: 'For a special trip', cars: ['s-class', '7-series'], body: 'Extra legroom and quiet for the long run from Rome or a honeymoon arrival.', note: 'allow a few extra minutes on the tightest hairpins.' },
       { id: 'group', title: 'For families and groups', cars: ['v-class'], body: 'Up to 7 passengers and serious luggage space.', note: 'our most booked car for the coast, because nobody wants to split a group in two cars.' },
     ],
-    capacity: 'Capacities: [[VEHICLE:fleet-capacity]]',
   },
   destinations: {
     eyebrow: 'Sights',
@@ -566,7 +565,6 @@ const en = {
     lead: 'Stay on the coast, see more of Campania. The button fills in your booking form.',
     fromAmalfi: 'from Amalfi',
     book: 'Book this trip',
-    from: 'From €',
     naples: 'Our Naples page',
     note: '[[VERIFY:loc-amalfi-distances]]',
   },
@@ -654,9 +652,8 @@ const en = {
     heading: 'Your coast transfer, sorted',
     body: 'Tell us where you land and where you’re staying. We’ll send a fixed price and take care of the road.',
     book: 'Get my fixed price',
-    email: 'Email us',
+    email: 'Email Us',
   },
-  bookNow: 'Book now',
 };
 
 export type AmalfiCopy = typeof en;
@@ -747,7 +744,6 @@ const it: AmalfiCopy = {
       { id: 'special', title: 'Per un viaggio speciale', cars: ['s-class', '7-series'], body: 'Più spazio e silenzio per il lungo viaggio da Roma o un arrivo in luna di miele.', note: 'qualche minuto in più sui tornanti più stretti.' },
       { id: 'group', title: 'Famiglie e gruppi', cars: ['v-class'], body: 'Fino a 7 passeggeri e tanto spazio per i bagagli.', note: 'la più richiesta in Costiera, perché nessuno vuole dividere il gruppo in due auto.' },
     ],
-    capacity: 'Capienza: [[VEHICLE:fleet-capacity]]',
   },
   destinations: {
     eyebrow: 'Da vedere',
@@ -764,7 +760,6 @@ const it: AmalfiCopy = {
     lead: 'Restate in Costiera e scoprite il resto della Campania. Il pulsante compila il modulo per voi.',
     fromAmalfi: 'da Amalfi',
     book: 'Prenotate questa gita',
-    from: 'Da €',
     naples: 'La nostra pagina su Napoli',
     note: '[[VERIFY:loc-amalfi-distances]]',
   },
@@ -854,7 +849,6 @@ const it: AmalfiCopy = {
     book: 'Ricevete il prezzo fisso',
     email: 'Scriveteci',
   },
-  bookNow: 'Prenotate ora',
 };
 
 export const amalfiCopy: Record<Lang, AmalfiCopy> = { en, it };

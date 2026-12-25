@@ -24,6 +24,7 @@ Expansion order: **1. Location pages** (one at a time) → **2. Route pages** �
 >    - **§6.1:** use two trust badges, fixed price and meet & greet, plus a third that makes no licence claim (for example 24/7 service).
 > 2. **Titles use the full brand name.** The suffix is "| Ciao Italian Taxi Service", never a shortened form. Longer titles are accepted: §5.2's 50–60 character target is a guide, and the build check allows up to 75.
 > 3. **No phone number, `tel:` link or WhatsApp** anywhere on the site, so there's no secondary phone CTA. Contact goes through the quote form, info@ (enquiries) and booking@ (bookings).
+> 4. **No prices anywhere (owner decision, 25 December 2026).** No amounts, no "from €" chips, no price columns and no `[[PRICE:…]]` placeholders on any page, in EN or IT, and no `offers`, `price` or `priceRange` in JSON-LD. This overrides every price instruction below (§6 "from € [PRICE]" cards, §7's `PRICE` type, the price placeholder rules). Wording about *how* we price, with no amount ("fixed price before you book", "no hidden fees"), is fine. Add prices only if Umber explicitly asks. `scripts/verify-seo.mjs` enforces this.
 
 ---
 

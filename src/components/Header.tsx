@@ -3,7 +3,8 @@ import LangSwitch from './LangSwitch';
 import Icon from './Icon';
 import HeaderMenu from './HeaderMenu';
 import { routes, navOrder, navIcons, ui, type Lang, type RouteKey } from '../data/i18n';
-import { site, emailHref } from '../data/site.mjs';
+import { site, emailQuoteHref } from '../data/site.mjs';
+import EmailButton from './EmailButton';
 
 interface Props {
   lang: Lang;
@@ -25,7 +26,7 @@ export default function Header({ lang, current, altPaths }: Props) {
       <div className="utility-bar">
         <div className="wrap utility-bar__inner">
           <span className="utility-bar__note">{l.utilityNote}</span>
-          <a className="utility-bar__email" href={emailHref}>
+          <a className="utility-bar__email" href={emailQuoteHref(lang)}>
             <Icon name="mail" />
             <span>{l.emailUs}</span>
           </a>
@@ -105,10 +106,7 @@ export default function Header({ lang, current, altPaths }: Props) {
                 <Icon name="tag" />
                 {l.getQuote}
               </a>
-              <a className="btn btn--outline" href={emailHref}>
-                <Icon name="mail" />
-                {l.emailUs}
-              </a>
+              <EmailButton lang={lang} />
             </div>
           </nav>
         </div>

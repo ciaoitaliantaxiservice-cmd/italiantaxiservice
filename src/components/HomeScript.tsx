@@ -11,7 +11,7 @@
  *   or under prefers-reduced-motion nothing is ever hidden. The same .is-in
  *   class starts the steps band's route line and the map's pins.
  * - Count-up: a [data-count] number counts up from 0 when it comes into
- *   view. Only real numbers are marked; placeholders are left alone.
+ *   view (over data-ms, default 1200ms). Only real numbers are marked.
  */
 import { useEffect } from 'react';
 
@@ -24,10 +24,11 @@ export default function HomeScript() {
     root.dataset.motion = 'on';
     const count = (el: HTMLElement) => {
       const target = Number(el.dataset.count);
+      const ms = Number(el.dataset.ms) || 1200;
       if (!Number.isFinite(target)) return;
       const start = performance.now();
       const tick = (now: number) => {
-        const t = Math.min(1, (now - start) / 1200);
+        const t = Math.min(1, (now - start) / ms);
         el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
         if (t < 1) requestAnimationFrame(tick);
       };
