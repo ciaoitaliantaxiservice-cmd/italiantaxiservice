@@ -9,10 +9,11 @@ import type { IconName } from './icons';
  * decision, 24 Nov 2026): Mercedes-Benz E-Class, S-Class and V-Class, BMW
  * 5 Series and 7 Series. Add or remove a car here and every page follows.
  *
- * Capacity (owner's figures, 25 Dec 2026) is in `capacity`: the one source
- * for the capacity table (CapacityTable.tsx) and every fleet card's spec
- * chips. A car without confirmed figures has no `capacity` and shows
- * [[VEHICLE:{id}-capacity]] instead (the V-Class, for now). Never a guess.
+ * Capacity (owner's figures, 25 Dec 2026, V-Class included) is in
+ * `capacity`: the one source for the capacity table (CapacityTable.tsx) and
+ * every fleet card's spec chips. A car without confirmed figures has no
+ * `capacity` and shows [[VEHICLE:{id}-capacity]]; a missing hand-bag count is
+ * `handBags: null` and shows [[VEHICLE:{id}-hand-bags]]. Never a guess.
  *
  * No prices: prices are intentionally not shown on the site (owner decision,
  * 25 Dec 2026; see docs/PLACEHOLDERS.md).
@@ -28,12 +29,13 @@ export const fleetCategories: { id: FleetCategory; label: Record<Lang, string> }
   { id: 'events', label: { en: 'Events', it: 'Eventi' } },
 ];
 
-/** The class pill in the capacity table: Business or First Class. */
-export type VehicleClass = 'business' | 'first';
+/** The class pill in the capacity table: Business, First Class or Luxury Van. */
+export type VehicleClass = 'business' | 'first' | 'van';
 
-export const vehicleClassLabel: Record<VehicleClass, string> = {
-  business: 'Business',
-  first: 'First Class',
+export const vehicleClassLabel: Record<VehicleClass, Record<Lang, string>> = {
+  business: { en: 'Business', it: 'Business' },
+  first: { en: 'First Class', it: 'First Class' },
+  van: { en: 'Luxury Van', it: 'Van di lusso' },
 };
 
 /**
@@ -45,7 +47,8 @@ export interface Capacity {
   cls: VehicleClass;
   passengers: { table: Record<Lang, string>; short: Record<Lang, string> };
   suitcases: Record<Lang, string>;
-  handBags: { table: Record<Lang, string>; short: Record<Lang, string> };
+  /** null until the owner gives the count: shows [[VEHICLE:{id}-hand-bags]]. */
+  handBags: { table: Record<Lang, string>; short: Record<Lang, string> } | null;
 }
 
 const STANDARD_SALOON_BAGS = {
@@ -209,8 +212,16 @@ export const fleet: Vehicle[] = [
       it: 'Famiglie, piccoli gruppi, eventi e tanti bagagli',
     },
     bestTags: { en: ['Families', 'Groups', 'Events'], it: ['Famiglie', 'Gruppi', 'Eventi'] },
-    // PLACEHOLDER(VEHICLE:v-class-capacity): no figures supplied yet.
+    // Owner's figures (25 Dec 2026): 7 passengers, 4 large suitcases.
+    // PLACEHOLDER(VEHICLE:v-class-hand-bags) until the hand-bag count is given.
+    // No quote-form prefill: a V-Class party can be anything from 4 to 7.
     passengers: null,
+    capacity: {
+      cls: 'van',
+      passengers: { table: { en: '7', it: '7' }, short: { en: '7', it: '7' } },
+      suitcases: { en: '4', it: '4' },
+      handBags: null,
+    },
     altKey: 'mercedes-v-class-chauffeur-car',
     photo: 'mercedes-v-class-chauffeur-car',
   },
@@ -220,17 +231,22 @@ export const fleet: Vehicle[] = [
 export const vehiclePlaceholderIds = (v: Vehicle) => ({
   img: `vehicle-${v.id}`,
   capacity: `${v.id}-capacity`,
+  handBags: `${v.id}-hand-bags`,
 });
 
 export function vehicleById(id: string): Vehicle | undefined {
   return fleet.find((v) => v.id === id);
 }
 
-/** One spec chip on a fleet card: icon, its spoken label and the value shown. */
+/**
+ * One spec chip on a fleet card: icon, its spoken label and the value shown.
+ * `placeholder` (a VEHICLE id) replaces the value while the figure is missing.
+ */
 export interface CapacitySpec {
   icon: IconName;
   label: string;
   value: string;
+  placeholder?: string;
 }
 
 const specLabels: Record<Lang, { passengers: string; suitcases: string; handBags: string }> = {
@@ -250,6 +266,8 @@ export function capacitySpecs(v: Vehicle, lang: Lang): CapacitySpec[] | null {
   return [
     { icon: 'users', label: l.passengers, value: cap.passengers.short[lang] },
     { icon: 'luggage', label: l.suitcases, value: cap.suitcases[lang] },
-    { icon: 'briefcase', label: l.handBags, value: cap.handBags.short[lang] },
+    cap.handBags
+      ? { icon: 'briefcase', label: l.handBags, value: cap.handBags.short[lang] }
+      : { icon: 'briefcase', label: l.handBags, value: '', placeholder: `${v.id}-hand-bags` },
   ];
 }

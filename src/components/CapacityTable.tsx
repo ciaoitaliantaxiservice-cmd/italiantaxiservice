@@ -1,4 +1,5 @@
 import Icon from './Icon';
+import { Marker } from './Placeholders';
 import { fleet, vehicleClassLabel } from '../data/fleet';
 import type { Lang } from '../data/i18n';
 
@@ -6,8 +7,9 @@ import type { Lang } from '../data/i18n';
  * The vehicle capacity table (owner's figures, 25 Dec 2026), shown wherever
  * the fleet appears: the homepage "Vehicle types" section and the fleet
  * section of every location page. Rows come from src/data/fleet.ts, so every
- * page shows the same numbers; a car without confirmed `capacity` (the
- * V-Class, for now) is left out. No price column: prices are not shown.
+ * page shows the same numbers; a car without confirmed `capacity` is left
+ * out, and a missing hand-bag count shows its [[VEHICLE:{id}-hand-bags]]
+ * marker. No price column: prices are not shown.
  *
  * One real <table> for search engines and screen readers. Below 40rem CSS
  * turns each row into a stacked card (name and class pill on top, then three
@@ -75,7 +77,7 @@ export default function CapacityTable({ lang, className }: { lang: Lang; classNa
                     {v.name[lang]}
                   </th>
                   <td className="cap__cls">
-                    <span className={`cap__pill cap__pill--${cap.cls}`}>{vehicleClassLabel[cap.cls]}</span>
+                    <span className={`cap__pill cap__pill--${cap.cls}`}>{vehicleClassLabel[cap.cls][lang]}</span>
                   </td>
                   <td data-label={c.passengers}>
                     <Icon name="users" />
@@ -87,7 +89,14 @@ export default function CapacityTable({ lang, className }: { lang: Lang; classNa
                   </td>
                   <td data-label={c.handBags}>
                     <Icon name="briefcase" />
-                    <span>{cap.handBags.table[lang]}</span>
+                    <span>
+                      {cap.handBags ? (
+                        cap.handBags.table[lang]
+                      ) : (
+                        // PLACEHOLDER(VEHICLE:{id}-hand-bags)
+                        <Marker type="VEHICLE" id={`${v.id}-hand-bags`} note={v.name.en} />
+                      )}
+                    </span>
                   </td>
                 </tr>
               );

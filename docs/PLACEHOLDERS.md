@@ -55,12 +55,12 @@ Pages: `/en/`, `/it/` and every location page. One shared fleet
 `src/data/fleet.ts`, and every page updates from there. Capacities are never
 added to the JSON-LD. The capacity table (`CapacityTable.tsx`) and every fleet
 card's spec chips read `capacity` there: the E-Class, 5 Series, S-Class and
-7 Series figures are the owner's (25 Dec 2026). No prices (see the note at
+7 Series figures are the owner's (25 Dec 2026), the V-Class's 25 Dec 2026. No prices (see the note at
 the top).
 
 | ID | Type | What's needed | Status |
 |---|---|---|---|
-| v-class-capacity | VEHICLE | Mercedes V-Class passengers, large suitcases and hand bags. Shown on its fleet cards (and its row in the Naples table) until supplied; then add `capacity` to the V-Class in `src/data/fleet.ts` and it joins the capacity table | open |
+| v-class-hand-bags | VEHICLE | Mercedes V-Class hand bags / carry-ons (passengers 7 and large suitcases 4 are the owner's, 25 Dec 2026). Shown in the capacity table, the V-Class fleet cards and the Naples table until supplied; then set `handBags` on the V-Class in `src/data/fleet.ts` | open |
 
 **Vehicle photo spec:** landscape 4:3 (at least 1200×900), WebP. Use the
 actual car (or the same model and colour), front three-quarter view, with a
@@ -79,7 +79,7 @@ are shown (see the note at the top).
 
 | ID | Type | What's needed | Status |
 |---|---|---|---|
-| (fleet) | — | The fleet cards use the shared fleet IDs above (`e-class-from`, `v-class-bags`…) | see above |
+| (fleet) | — | The fleet cards use the shared fleet data above (`v-class-hand-bags` until supplied) | see above |
 | loc-rome-video | IMG | Intro video for "Why riders choose us", 16:9 | open |
 | loc-rome-hotels | VERIFY | Confirm the hotel list and star ratings (no partnership is claimed) | open |
 | loc-rome-faq-waiting | DATA | Free waiting time at the airports, in minutes | open |
@@ -123,7 +123,7 @@ Alt text for every pending photo is already in `content/image-alt-text.md`
 
 Facts and copy live in `src/data/florence.ts` (route map: `src/data/route-maps.ts`);
 each slot has a `// PLACEHOLDER(TYPE:ID)` comment. Fleet capacities come from
-the shared fleet data above (`v-class-capacity` until supplied). No prices
+the shared fleet data above (`v-class-hand-bags` until supplied). No prices
 are shown (see the note at the top).
 
 | ID | Type | What's needed | Status |

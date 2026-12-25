@@ -119,7 +119,7 @@ export default function RomeBody({ lang }: { lang: Lang }) {
                             <Icon name={spec.icon} />
                             <span>
                               <span className="visually-hidden">{`${spec.label}: `}</span>
-                              {spec.value}
+                              {spec.placeholder ? <Marker type="VEHICLE" id={spec.placeholder} note={v.name.en} /> : spec.value}
                             </span>
                           </li>
                         ))

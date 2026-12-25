@@ -412,7 +412,12 @@ export default function NaplesBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
                         </td>
                         <td data-label={c.fleet.cols.hand}>
                           <Icon name="briefcase" />
-                          {cap.handBags.table[lang]}
+                          {cap.handBags ? (
+                            cap.handBags.table[lang]
+                          ) : (
+                            // PLACEHOLDER(VEHICLE:{id}-hand-bags)
+                            <Marker type="VEHICLE" id={`${v.id}-hand-bags`} note={v.name.en} />
+                          )}
                         </td>
                       </>
                     ) : (

@@ -135,7 +135,7 @@ export default function MilanBody({ lang }: { lang: Lang }) {
                               <Icon name={spec.icon} />
                               <span>{spec.label}</span>
                             </dt>
-                            <dd>{spec.value}</dd>
+                            <dd>{spec.placeholder ? <Marker type="VEHICLE" id={spec.placeholder} note={v.name.en} /> : spec.value}</dd>
                           </div>
                         ))
                       ) : (

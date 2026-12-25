@@ -280,7 +280,7 @@ export default function FlorenceBody({ lang, crumbs }: { lang: Lang; crumbs: Cru
                           <Icon name={spec.icon} />
                           <span>
                             <span className="visually-hidden">{`${spec.label}: `}</span>
-                            {spec.value}
+                            {spec.placeholder ? <Marker type="VEHICLE" id={spec.placeholder} note={v.name.en} /> : spec.value}
                           </span>
                         </li>
                       ))
