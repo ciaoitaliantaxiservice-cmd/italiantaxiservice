@@ -60,7 +60,7 @@ the top).
 
 | ID | Type | What's needed | Status |
 |---|---|---|---|
-| v-class-hand-bags | VEHICLE | Mercedes V-Class hand bags / carry-ons (passengers 7 and large suitcases 4 are the owner's, 25 Dec 2026). Shown in the capacity table, the V-Class fleet cards and the Naples table until supplied; then set `handBags` on the V-Class in `src/data/fleet.ts` | open |
+| v-class-hand-bags | VEHICLE | Mercedes V-Class hand bags / carry-ons: 2 carry-on bags (owner, 26 Dec 2026), set in `src/data/fleet.ts` | done |
 
 **Vehicle photo spec:** landscape 4:3 (at least 1200×900), WebP. Use the
 actual car (or the same model and colour), front three-quarter view, with a
@@ -79,7 +79,7 @@ are shown (see the note at the top).
 
 | ID | Type | What's needed | Status |
 |---|---|---|---|
-| (fleet) | — | The fleet cards use the shared fleet data above (`v-class-hand-bags` until supplied) | see above |
+| (fleet) | — | The fleet cards use the shared fleet data above (all capacity figures confirmed) | done |
 | loc-rome-video | IMG | Intro video for "Why riders choose us", 16:9 | open |
 | loc-rome-hotels | VERIFY | Confirm the hotel list and star ratings (no partnership is claimed) | open |
 | loc-rome-faq-waiting | DATA | Free waiting time at the airports, in minutes | open |
@@ -123,7 +123,7 @@ Alt text for every pending photo is already in `content/image-alt-text.md`
 
 Facts and copy live in `src/data/florence.ts` (route map: `src/data/route-maps.ts`);
 each slot has a `// PLACEHOLDER(TYPE:ID)` comment. Fleet capacities come from
-the shared fleet data above (`v-class-hand-bags` until supplied). No prices
+the shared fleet data above (all capacity figures confirmed). No prices
 are shown (see the note at the top).
 
 | ID | Type | What's needed | Status |
@@ -166,7 +166,7 @@ shown (see the note at the top).
 | loc-venice-access-fee | VERIFY | 2027 access-fee calendar and rules (check cda.ve.it): weather callout and FAQ | open |
 | loc-venice-video | IMG | 21:9 / 16:9 film: arrivals, the causeway and the Piazzale Roma drop-off, no sound, poster image, no autoplay | open |
 | loc-venice-hotel-{gritti, danieli, aman, cipriani, papadopoli, santa-chiara} | IMG | Hotel photos you have the right to use (no logos) | open |
-| loc-venice-hotel-stars | VERIFY | Star rating of each of the six hotels | open |
+| loc-venice-hotel-stars | VERIFY | Removed: no star ratings are shown for these hotels (owner, 26 Dec 2026) | removed |
 | loc-venice-hotel-access | VERIFY | Each hotel's access: own jetty / boat only / walk from Piazzale Roma | open |
 | loc-venice-ride-hailing | VERIFY | FAQ answer on ride-hailing apps in Venice (no brand named) | open |
 | loc-venice-meeting-bay | VERIFY | The exact Piazzale Roma bay the driver uses, and the photo sent with bookings | open |
@@ -194,7 +194,7 @@ prices are shown (see the note at the top).
 | loc-naples-climate | VERIFY | Monthly air high / low and sea temperature (°C) | open |
 | loc-naples-video-poster, loc-naples-video | IMG | 4:5 poster (driver opening a door by the Lungomare) and the 30–45 s video, no autoplay | open |
 | loc-naples-hotel-{vesuvio, santa-lucia, excelsior, romeo, alabardieri, santa-chiara, san-francesco, terminus} | IMG | Hotel photos you have the right to use (no logos) | open |
-| loc-naples-hotel-stars | VERIFY | Star rating of each of the eight hotels | open |
+| loc-naples-hotel-stars | VERIFY | Removed: no star ratings are shown for these hotels (owner, 26 Dec 2026) | removed |
 | loc-naples-price-includes | VERIFY | What the fixed quote includes (FAQ: tolls, fuel, waiting at arrivals) | open |
 | loc-naples-port-map | VERIFY | Pin positions on the port map (Beverello, Stazione Marittima, Porta di Massa, Municipio) | open |
 | loc-naples-port-map-static | IMG | Optional static picture of the port shown before the live map loads | open |
@@ -217,7 +217,7 @@ Fleet photos and capacities use the shared fleet IDs above.
 | loc-amalfi-porter | VERIFY | Porter service on request, and where | open |
 | loc-amalfi-video-poster | IMG | 21:9 poster, car on a coast-road bend (video brief as Naples, no autoplay) | open |
 | loc-amalfi-hotel-{le-sirenuse, san-pietro, villa-franca, palazzo-murat, anantara-convento, santa-caterina, caruso, palazzo-avino, villa-cimbrone, casa-angelina} | IMG | Hotel photos you have the right to use (no logos) | open |
-| loc-amalfi-hotel-stars | VERIFY | Star rating of each of the ten hotels | open |
+| loc-amalfi-hotel-stars | VERIFY | Removed: no star ratings are shown for these hotels (owner, 26 Dec 2026) | removed |
 | loc-amalfi-hotel-access | VERIFY | The car stop for each hotel | open |
 | loc-amalfi-convento-name | VERIFY | Current name of the Anantara Convento di Amalfi Grand Hotel (formerly NH Collection) | open |
 | loc-amalfi-cimbrone-access | VERIFY | Villa Cimbrone access: tunnel stop, walk and porter | open |

@@ -689,8 +689,8 @@ export const veniceTransfers: VeniceRide[] = [
 // ---------------------------------------------------------------------------
 // Hotels. Listed for convenience only: no partnership is implied, no hotel
 // logo or photo is used without permission, and no boat is booked by us.
-// Star ratings and each hotel's access wait for a check
-// (PLACEHOLDER(VERIFY:loc-venice-hotel-stars), PLACEHOLDER(VERIFY:loc-venice-hotel-access)).
+// No star ratings are shown (owner, 26 Dec 2026). Each hotel's access waits
+// for a check: PLACEHOLDER(VERIFY:loc-venice-hotel-access).
 // Photos: PLACEHOLDER(IMG:loc-venice-hotel-{id}).
 
 export interface VeniceHotel {
@@ -1028,7 +1028,6 @@ const en = {
     arrival: 'Arrival by',
     arrivalBoat: 'Boat to the hotel jetty',
     arrivalWalk: 'Walk from Piazzale Roma',
-    stars: 'Stars [[VERIFY:loc-venice-hotel-stars]]',
     book: 'Book a transfer to this hotel',
     listNote: 'Listed for convenience only, with no partnership implied. Hotel access to be confirmed [[VERIFY:loc-venice-hotel-access]].',
   },
@@ -1312,7 +1311,6 @@ const it: VeniceCopy = {
     arrival: 'Arrivo',
     arrivalBoat: 'In barca al pontile dell’hotel',
     arrivalWalk: 'A piedi da Piazzale Roma',
-    stars: 'Stelle [[VERIFY:loc-venice-hotel-stars]]',
     book: 'Prenotate il transfer per questo hotel',
     listNote: 'Elenco a puro titolo di comodità, senza alcuna partnership. Accesso agli hotel da confermare [[VERIFY:loc-venice-hotel-access]].',
   },

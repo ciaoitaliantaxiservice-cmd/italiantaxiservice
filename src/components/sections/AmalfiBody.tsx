@@ -664,8 +664,6 @@ export default function AmalfiBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
             ))}
           </div>
           <p className="note ac-note">
-            <Icon name="star" /> <RichText text={c.hotels.stars} lang={lang} />
-            {' · '}
             <RichText text={c.hotels.note} lang={lang} />
           </p>
         </div>

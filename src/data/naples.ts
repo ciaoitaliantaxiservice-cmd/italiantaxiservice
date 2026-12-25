@@ -776,7 +776,6 @@ const en = {
     heading: 'Top ==Hotels== in Naples',
     lead: 'We drive to all of them every week. Tap any hotel to book a transfer straight to its door.',
     book: 'Book a transfer to this hotel',
-    stars: 'Stars [[VERIFY:loc-naples-hotel-stars]]',
     listNote: 'Listed for convenience only, with no partnership implied.',
   },
   nearby: {
@@ -1020,7 +1019,6 @@ const it: NaplesCopy = {
     heading: 'Top ==Hotel== a Napoli',
     lead: 'Li raggiungiamo tutti ogni settimana. Scegliete il vostro hotel e prenotate il transfer fino alla porta.',
     book: 'Prenotate un transfer per questo hotel',
-    stars: 'Stelle [[VERIFY:loc-naples-hotel-stars]]',
     listNote: 'Elenco solo indicativo, senza alcuna collaborazione.',
   },
   nearby: {

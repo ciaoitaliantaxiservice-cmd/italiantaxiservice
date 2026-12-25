@@ -739,12 +739,6 @@ export default function VeniceBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
                       </span>
                     </p>
                     <p className="vn-hotel__note">{h.note[lang]}</p>
-                    <p className="vn-hotel__stars">
-                      <Icon name="star" />
-                      <span>
-                        <RichText text={c.hotels.stars} lang={lang} />
-                      </span>
-                    </p>
                     <a
                       className="btn btn--outline vn-hotel__book"
                       href={bookHref({ dropoff })}

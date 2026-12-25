@@ -9,7 +9,7 @@ import type { IconName } from './icons';
  * decision, 24 Nov 2026): Mercedes-Benz E-Class, S-Class and V-Class, BMW
  * 5 Series and 7 Series. Add or remove a car here and every page follows.
  *
- * Capacity (owner's figures, 25 Dec 2026, V-Class included) is in
+ * Capacity (owner's figures, 25-26 Dec 2026, V-Class included) is in
  * `capacity`: the one source for the capacity table (CapacityTable.tsx) and
  * every fleet card's spec chips. A car without confirmed figures has no
  * `capacity` and shows [[VEHICLE:{id}-capacity]]; a missing hand-bag count is
@@ -212,15 +212,15 @@ export const fleet: Vehicle[] = [
       it: 'Famiglie, piccoli gruppi, eventi e tanti bagagli',
     },
     bestTags: { en: ['Families', 'Groups', 'Events'], it: ['Famiglie', 'Gruppi', 'Eventi'] },
-    // Owner's figures (25 Dec 2026): 7 passengers, 4 large suitcases.
-    // PLACEHOLDER(VEHICLE:v-class-hand-bags) until the hand-bag count is given.
+    // Owner's figures: 7 passengers (25 Dec 2026); up to 7 large suitcases
+    // and 2 carry-on bags, the same as the saloons (26 Dec 2026).
     // No quote-form prefill: a V-Class party can be anything from 4 to 7.
     passengers: null,
     capacity: {
       cls: 'van',
       passengers: { table: { en: '7', it: '7' }, short: { en: '7', it: '7' } },
-      suitcases: { en: '4', it: '4' },
-      handBags: null,
+      suitcases: { en: 'Up to 7', it: 'Fino a 7' },
+      handBags: STANDARD_SALOON_BAGS,
     },
     altKey: 'mercedes-v-class-chauffeur-car',
     photo: 'mercedes-v-class-chauffeur-car',

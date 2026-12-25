@@ -775,11 +775,7 @@ export default function NaplesBody({ lang, crumbs }: { lang: Lang; crumbs: Crumb
               </div>
             ))}
           </div>
-          <p className="note np-note">
-            <Icon name="star" /> <RichText text={c.hotels.stars} lang={lang} />
-            {' · '}
-            {c.hotels.listNote}
-          </p>
+          <p className="note np-note">{c.hotels.listNote}</p>
         </div>
       </section>
 

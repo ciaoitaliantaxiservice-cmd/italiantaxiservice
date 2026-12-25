@@ -611,7 +611,6 @@ const en = {
     tabsLabel: 'Hotels by town',
     stop: 'Car stops at',
     book: 'Book a transfer to this hotel',
-    stars: 'Stars [[VERIFY:loc-amalfi-hotel-stars]]',
     note: 'Car stop for each hotel [[VERIFY:loc-amalfi-hotel-access]] · Listed for convenience only, with no partnership implied.',
   },
   nearby: {
@@ -806,7 +805,6 @@ const it: AmalfiCopy = {
     tabsLabel: 'Hotel per paese',
     stop: 'Sosta',
     book: 'Prenotate un transfer per questo hotel',
-    stars: 'Stelle [[VERIFY:loc-amalfi-hotel-stars]]',
     note: 'Punto di sosta per ogni hotel [[VERIFY:loc-amalfi-hotel-access]] · Elenco solo indicativo, senza alcuna collaborazione.',
   },
   nearby: {
